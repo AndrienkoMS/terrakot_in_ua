@@ -1,0 +1,20 @@
+{
+  // Cloudflare Workers configuration for the terrakot.in.ua site.
+  // The "name" MUST match the Worker name in the Cloudflare dashboard,
+  // otherwise the Workers Builds deploy will fail.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "dry-limit-0d7c",
+  "compatibility_date": "2026-12-03",
+
+  // Worker code that handles the contact form API.
+  "main": "./src/index.js",
+
+  "assets": {
+    // Everything inside ./public is served as the static site.
+    "directory": "./public",
+    // Binding so the Worker can fall back to static assets.
+    "binding": "ASSETS",
+    // /api/* always goes to the Worker; everything else is served as a static asset.
+    "run_worker_first": ["/api/*"]
+  }
+}

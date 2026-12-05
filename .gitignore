@@ -1,0 +1,12 @@
+# Wrangler local state
+.wrangler
+
+# Local environment variables / secrets
+.dev.vars.example
+
+# Dependencies (not needed for a pure static site, but harmless)
+node_modules
+
+# OS files
+.DS_Store
+Thumbs.db
