@@ -1,0 +1,25 @@
+# Security Headers for TerraKot
+# Applied by Cloudflare Pages/Workers
+
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-XSS-Protection: 1; mode=block
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.telegram.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://api.telegram.org;
+
+# Cache static assets
+/public/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache HTML for shorter time
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# No cache for API
+/api/*
+  Cache-Control: no-store, no-cache, must-revalidate, proxy-revalidate
+  Access-Control-Allow-Origin: https://terrakot.in.ua
+  Access-Control-Allow-Methods: POST, OPTIONS
+  Access-Control-Allow-Headers: Content-Type

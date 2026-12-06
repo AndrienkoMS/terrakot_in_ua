@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f0fdfa"/>
+      <stop offset="100%" style="stop-color:#ecfdf5"/>
+    </linearGradient>
+  </defs>
+  <rect width="560" height="420" fill="url(#bgGrad2)"/>
+  <g transform="translate(280, 210)">
+    <!-- Left person - Iryna -->
+    <g transform="translate(-100, 0)">
+      <circle cx="0" cy="-60" r="50" fill="#0d9488" opacity="0.15"/>
+      <circle cx="0" cy="-60" r="35" fill="#0d9488"/>
+      <ellipse cx="0" cy="30" rx="45" ry="50" fill="#0d9488" opacity="0.1"/>
+      <text x="0" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#0d9488">Ірина</text>
+      <text x="0" y="135" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Візова експерт</text>
+    </g>
+    <!-- Right person - Anna -->
+    <g transform="translate(100, 0)">
+      <circle cx="0" cy="-60" r="50" fill="#f59e0b" opacity="0.15"/>
+      <circle cx="0" cy="-60" r="35" fill="#f59e0b"/>
+      <ellipse cx="0" cy="30" rx="45" ry="50" fill="#f59e0b" opacity="0.1"/>
+      <text x="0" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#f59e0b">Анна</text>
+      <text x="0" y="135" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Тревел-менеджер</text>
+    </g>
+    <!-- Connecting line -->
+    <line x1="-55" y1="-60" x2="55" y2="-60" stroke="#0d9488" stroke-width="2" stroke-dasharray="8,4" opacity="0.5"/>
+    <text x="0" y="-80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#0d9488" font-weight="500">Команда TerraKot</text>
+  </g>
+</svg>

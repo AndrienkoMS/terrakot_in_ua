@@ -3,206 +3,559 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Тестова сторінка: Cloudflare Workers</title>
-  <meta name="description" content="Тестова сторінка для перевірки деплою сайту на Cloudflare Workers">
-  <meta name="robots" content="noindex, nofollow">
-  <meta property="og:title" content="Тестова сторінка">
-  <meta property="og:description" content="Перевірка деплою на Cloudflare Workers.">
+  <meta name="theme-color" content="#0d9488">
+  <title>TerraKot — Візи, подорожі, перетин кордону. Консультації та повний супровід</title>
+  <meta name="description" content="TerraKot — професійні консультації з віз до США, Великої Британії, Канади, Сингапуру, країн Шенгену. 10+ років досвіду. Разова консультація $100, повний супровід $200. Організація подорожей.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://terrakot.in.ua/">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
-  <style>
-    :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --text: #1b2430;
-      --muted: #5d6877;
-      --line: #dde2e8;
-      --ok: #0f8a5f;
-      --accent: #1f5eff;
-      --err: #c0392b;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #12161c;
-        --surface: #1a2029;
-        --text: #e9edf2;
-        --muted: #9aa5b3;
-        --line: #2c3541;
-        --ok: #3ecf8e;
-        --accent: #6c97ff;
-        --err: #ff6b5e;
+  <meta property="og:title" content="TerraKot — Візи, подорожі, перетин кордону">
+  <meta property="og:description" content="Професійні консультації з віз до США, UK, Канади, Сингапуру, Шенгену. 10+ років досвіду. Разова консультація $100, повний супровід $200.">
+  <meta property="og:image" content="https://terrakot.in.ua/images/og-home.svg">
+  <meta property="og:url" content="https://terrakot.in.ua/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TerraKot — Візи, подорожі, перетин кордону">
+  <meta name="twitter:description" content="Професійні консультації з віз до США, UK, Канади, Сингапуру, Шенгену. 10+ років досвіду.">
+  <meta name="twitter:image" content="https://terrakot.in.ua/images/og-home.svg">
+  <link rel="preconnect" href="https://api.telegram.org">
+  <link rel="dns-prefetch" href="https://api.telegram.org">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "TerraKot",
+    "description": "Професійні консультації з віз та організація подорожей. 10+ років досвіду.",
+    "url": "https://terrakot.in.ua",
+    "telephone": "+380501234567",
+    "email": "info@terrakot.in.ua",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "UA",
+      "addressLocality": "Київ"
+    },
+    "priceRange": "$$",
+    "currenciesAccepted": "USD, UAH",
+    "paymentAccepted": "Cash, Credit Card, Bank Transfer",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "10:00",
+        "closes": "19:00"
       }
-    }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      line-height: 1.55;
-    }
-    main {
-      width: 100%;
-      max-width: 560px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 32px 28px;
-    }
-    h1 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.25; }
-    h2 { margin: 32px 0 12px; font-size: 1.15rem; }
-    p { margin: 0 0 20px; color: var(--muted); }
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 20px;
-      color: var(--ok);
-      font-weight: 600;
-    }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); }
-    dl { margin: 0 0 24px; border-top: 1px solid var(--line); }
-    .row {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    dt { color: var(--muted); }
-    dd { margin: 0; text-align: right; word-break: break-all; font-weight: 500; }
-    button {
-      font: inherit;
-      font-weight: 600;
-      color: #fff;
-      background: var(--accent);
-      border: 0;
-      border-radius: 8px;
-      padding: 10px 18px;
-      cursor: pointer;
-    }
-    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    button[disabled] { opacity: .6; cursor: default; }
-    #click-result { margin-left: 12px; color: var(--muted); }
-
-    /* Contact form */
-    form { display: grid; gap: 12px; margin-top: 8px; }
-    label { display: grid; gap: 6px; font-size: .92rem; color: var(--muted); }
-    input, textarea {
-      font: inherit;
-      color: var(--text);
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 10px 12px;
-      width: 100%;
-    }
-    textarea { min-height: 110px; resize: vertical; }
-    input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
-    .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-    #form-status { margin: 4px 0 0; font-size: .92rem; min-height: 1.2em; }
-    #form-status.ok { color: var(--ok); }
-    #form-status.err { color: var(--err); }
-  </style>
+    ],
+    "sameAs": [
+      "https://t.me/terrakot_channel"
+    ],
+    "knowsAbout": ["Visa consultation", "Travel planning", "Border crossing", "USA visa", "UK visa", "Canada visa", "Schengen visa", "Singapore visa"]
+  }
+  </script>
 </head>
 <body>
-  <main>
-    <div class="status"><span class="dot" aria-hidden="true"></span>Сайт працює</div>
-    <h1>Деплой на Cloudflare Workers пройшов успішно</h1>
-    <p>2026.05.12 21:56 Чекаю на Іру вдома</p>
-    <p>Це тестова сторінка. Якщо ти бачиш її за своєю адресою, хостинг налаштований правильно, і можна переходити до справжнього сайту.</p>
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="container header__inner">
+      <a href="/" class="header__logo" aria-label="TerraKot — головна">
+        <img src="/images/logo-white.svg" alt="" class="header__logo-img" width="44" height="44">
+        <span class="header__logo-text">TerraKot</span>
+      </a>
+      <nav class="header__nav" aria-label="Основна навігація">
+        <a href="#services" class="header__nav-link">Послуги</a>
+        <a href="#about" class="header__nav-link">Про нас</a>
+        <a href="#countries" class="header__nav-link">Країни</a>
+        <a href="#contact" class="header__nav-link">Контакти</a>
+      </nav>
+      <a href="#contact" class="header__cta btn btn--primary">Отримати консультацію</a>
+      <button class="header__menu-btn" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="header__menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
 
-    <dl>
-      <div class="row"><dt>Адреса</dt><dd id="host">…</dd></div>
-      <div class="row"><dt>Протокол</dt><dd id="proto">…</dd></div>
-      <div class="row"><dt>Час завантаження</dt><dd id="time">…</dd></div>
-      <div class="row"><dt>JavaScript</dt><dd id="js">вимкнений</dd></div>
-    </dl>
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Мобільне меню" hidden>
+    <button class="mobile-menu__close" aria-label="Закрити меню">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <nav class="mobile-menu__nav" aria-label="Навігація">
+      <a href="#services" class="mobile-menu__link">Послуги</a>
+      <a href="#about" class="mobile-menu__link">Про нас</a>
+      <a href="#countries" class="mobile-menu__link">Країни</a>
+      <a href="#contact" class="mobile-menu__link">Контакти</a>
+    </nav>
+    <div class="mobile-menu__cta">
+      <a href="#contact" class="btn btn--primary btn--lg">Отримати консультацію</a>
+      <a href="tel:+380501234567" class="btn btn--secondary btn--lg">Зателефонувати</a>
+    </div>
+  </div>
 
-    <button type="button" id="btn">Перевірити JavaScript</button>
-    <span id="click-result" aria-live="polite"></span>
-
-    <h2>Зворотний зв'язок</h2>
-    <form id="contact-form" novalidate>
-      <label>
-        Ім'я *
-        <input name="name" type="text" required autocomplete="name" maxlength="100">
-      </label>
-      <label>
-        Email або телефон
-        <input name="contact" type="text" autocomplete="email" maxlength="200">
-      </label>
-      <label>
-        Повідомлення *
-        <textarea name="message" required maxlength="2000"></textarea>
-      </label>
-
-      <!-- Honeypot: приховане поле, люди його не бачать, боти заповнюють -->
-      <div class="honeypot" aria-hidden="true">
-        <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+  <main id="main" role="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__bg"></div>
+      <div class="hero__bg-pattern"></div>
+      <div class="container hero__content">
+        <div class="hero__text">
+          <span class="hero__badge">10+ років досвіду</span>
+          <h1 id="hero-title" class="hero__title">Візи, подорожі, перетин кордону — <span>без стресу</span></h1>
+          <p class="hero__description">Професійні консультації та повний супровід з віз до США, Великої Британії, Канади, Сингапуру та країн Шенгену. Допомога з організацією подорожей будь-якої складності.</p>
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--primary btn--lg">Отримати консультацію</a>
+            <a href="#services" class="btn btn--secondary btn--lg">Наші послуги</a>
+          </div>
+          <div class="hero__stats" aria-label="Статистика">
+            <div class="stat">
+              <div class="stat__value">500+</div>
+              <div class="stat__label">Успішних віз</div>
+            </div>
+            <div class="stat">
+              <div class="stat__value">10+</div>
+              <div class="stat__label">Років досвіду</div>
+            </div>
+            <div class="stat">
+              <div class="stat__value">5</div>
+              <div class="stat__label">Країн напрямків</div>
+            </div>
+            <div class="stat">
+              <div class="stat__value">2</div>
+              <div class="stat__label">Експерти в команді</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <img src="/images/hero-consultation.jpg" alt="Ірина на консультації з клієнтом" class="hero__image" width="560" height="420" loading="eager" fetchpriority="high">
+        </div>
       </div>
+    </section>
 
-      <button type="submit" id="submit-btn">Надіслати</button>
-      <p id="form-status" role="status" aria-live="polite"></p>
-    </form>
+    <!-- Services -->
+    <section id="services" class="section" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__tag">Що ми робимо</span>
+          <h2 id="services-title" class="section__title">Послуги та ціни</h2>
+          <p class="section__description">Оберіть формат співпраці, який підходить саме вам. Прозорі ціни, без прихованих платежів.</p>
+        </header>
+        <div class="services">
+          <!-- Service 1 -->
+          <article class="service-card">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Разова консультація</h3>
+            <p class="service-card__description">Детальний аналіз вашої ситуації, оцінка шансів та покроковий план дій для отриманні візи.</p>
+            <div class="service-card__price">$100</div>
+            <ul class="service-card__features" aria-label="Що входить">
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Аналіз профілю та документів</li>
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Покроковий план підготовки</li>
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Список необхідних документів</li>
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Відповіді на всі питання (до 60 хв)</li>
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Рекомендації по перетину кордону</li>
+            </ul>
+            <a href="#contact" class="service-card__btn btn btn--primary">Замовити консультацію</a>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="service-card">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <path d="M8 21h8"></path>
+                <path d="M12 17v4"></path>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Повний супровід</h3>
+            <p class="service-card__description">Комплексна підтримка від першої консультації до отримання візи в паспорті. Ми контролюємо кожен етап.</p>
+            <div class="service-card__price">$200</div>
+            <ul class="service-card__features" aria-label="Що входить">
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Все з разової консультації</li>
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Заповнення анкет (DS-160, UKVI тощо)</li>
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Підготовка до інтерв'ю / співбесіди</li>
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Контроль термінів та дедлайн</li>
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Підтримка до отримання рішення</li>
+            </ul>
+            <a href="#contact" class="service-card__btn btn btn--primary">Замовити супровід</a>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="service-card">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Організація подорожей</h3>
+            <p class="service-card__description">Планування маршрутів, бронювання авіаквитків, залізничних квитків, житла та страхування. Реалізуємо подорож мрії.</p>
+            <div class="service-card__price">Від $50</div>
+            <ul class="service-card__features" aria-label="Що входить">
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Пошук оптимальних рейсів та пересадок</li>
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Бронювання готелів / апартментів</li>
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Залізничні квитки (Укрзалізниця, EU)</li>
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Медичне страхування та страховка багажу</li>
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Складність маршруту будь-якого рівня</li>
+            </ul>
+            <a href="#contact" class="service-card__btn btn btn--secondary">Обговорити подорож</a>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="service-card">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v4"></path>
+                <path d="M3 10h18"></path>
+                <path d="M9 18v-6"></path>
+                <path d="M15 18v-4"></path>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Перетин кордону</h3>
+            <p class="service-card__description">Підготовка до перетину кордону: перелік документів, чист-лист, поради по питанням прикордонників, EES система.</p>
+            <div class="service-card__price">Включено</div>
+            <ul class="service-card__features" aria-label="Що входить">
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Чек-лист документів для кордону</li>
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Поради з відповідей прикордонникам</li>
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Інфо про систему EES / Entry-Exit</li>
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Документи для дітей та тварин</li>
+              <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Підтримка у форс-мажорних ситуаціях</li>
+            </ul>
+            <a href="#contact" class="service-card__btn btn btn--secondary">Отримати чек-лист</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section section--alt" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about">
+          <div class="about__content">
+            <header>
+              <span class="section__tag">Хто ми</span>
+              <h2 id="about-title" class="about__title">Експерти, яким довіряють</h2>
+              <p class="about__text">TerraKot — це дві професіоналки з 10+ роками досвіду в міжнародних подорожах, travel management та візовій підтримці. Ми не просто заповнюємо анкети — ми будуємо стратегію успіху для кожного клієнта.</p>
+              <div class="about__credentials">
+                <span class="credential"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>10+ років досвіду</span>
+                <span class="credential"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>500+ успішних кейсів</span>
+                <span class="credential"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>5 напрямків віз</span>
+                <span class="credential"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>2 експерти в команді</span>
+              </div>
+            </header>
+          </div>
+          <div class="about__image">
+            <img src="/images/iryna-anna.jpg" alt="Ірина та Анна — команда TerraKot" loading="lazy" width="560" height="420">
+            <div class="about__experience">
+              <div class="about__experience-number">10+</div>
+              <div class="about__experience-text">років експертизи у візових питаннях та організації подорожей</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team -->
+        <div class="team" style="margin-top: var(--space-3xl);">
+          <header class="section__header" style="margin-bottom: var(--space-xl);">
+            <h3 class="section__title">Наша команда</h3>
+          </header>
+          <div class="team" style="display: grid; grid-template-columns: 1fr; gap: var(--space-lg);">
+            <article class="team-card">
+              <img src="/images/iryna.jpg" alt="Ірина — візова експерт" class="team-card__image" loading="lazy" width="280" height="280">
+              <h3 class="team-card__name">Ірина</h3>
+              <p class="team-card__role">Візова експерт, засновниця TerraKot</p>
+              <p class="team-card__bio">Понад 10 років у сфері міжнародних подорожей, travel management та візової підтримки. Спеціалізується на візах до США, UK, Канади, Сингапуру, країн Шенгену. Автор матеріалів про перетин кордону, EES систему, біометрію.</p>
+            </article>
+            <article class="team-card">
+              <img src="/images/anna.jpg" alt="Анна — тревел-менеджер" class="team-card__image" loading="lazy" width="280" height="280">
+              <h3 class="team-card__name">Анна</h3>
+              <p class="team-card__role">Тревел-менеджер (Sigma Software)</p>
+              <p class="team-card__bio">Великий досвід планування власних подорожей та організації поїздок у будь-який куточок світу. Допомагає з бронюванням авіаквитків, залізничних квитків, житла, страхування та складання складних маршрутів.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countries / FAQ -->
+    <section id="countries" class="section" aria-labelledby="countries-title">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__tag">Напрямки</span>
+          <h2 id="countries-title" class="section__title">Візи до країн — детальна інформація</h2>
+          <p class="section__description">Розгорніть картку країни, щоб дізнатися основні етапи, терміни, ціни та список документів. Актуальна інформація з нашого Telegram-каналу.</p>
+        </header>
+        <div class="accordion">
+          <!-- UK -->
+          <article class="accordion__item">
+            <button class="accordion__trigger" aria-expanded="false" aria-controls="uk-content">
+              <span>🇬🇧 Велика Британія (UK)</span>
+              <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion__content" id="uk-content" role="region">
+              <div class="accordion__content-inner">
+                <p><strong>Тип візи:</strong> Standard Visitor Visa (multiple, до 6 міс, 2, 5, 10 років)</p>
+                <p><strong>Подача:</strong> Онлайн анкета → оплата → візовий центр (Київ, Львів) для біометрії. Паспорт залишається у вас.</p>
+                <p><strong>Ціна:</strong> Від ~£115 (6 міс) + 94 EUR адмін. збір за подачу за кордоном + опціональні сервіси.</p>
+                <p><strong>Термін розгляду:</strong> Стандарт — 15 робочих днів, пріоритет — ~5 днів (за доплату).</p>
+                <p><strong>Важливо:</strong> Електронні візи (eVisa) — після схвалення згенеруйте share code, завантажте та <strong>обов'язково роздрукуйте</strong> підтвердження міграційного статусу.</p>
+                <ul>
+                  <li>Переклад документів англійською</li>
+                  <li>Фінансове забезпечення</li>
+                  <li>Документи про зайнятість/бізнес</li>
+                  <li>Історія подорожей</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- USA -->
+          <article class="accordion__item">
+            <button class="accordion__trigger" aria-expanded="false" aria-controls="usa-content">
+              <span>🇺🇸 США (B1/B2)</span>
+              <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion__content" id="usa-content" role="region">
+              <div class="accordion__content-inner">
+                <p><strong>Тип візи:</strong> B1/B2 (бізнес/туризм), зазвичай на 10 років, multiple entry.</p>
+                <p><strong>Етапи:</strong> DS-160 онлайн → оплата $185 → запис на інтерв'ю (Краків, Варшава — Київ зачинене) → збір документів → інтерв'ю в посольстві.</p>
+                <p><strong>Ключовий момент:</strong> Підготовка до співбесіди — найважливіший етап. Консул оцінює неміграційні наміри: робота, сім'я, майно, фінанси, історія подорожей.</p>
+                <p><strong>Порада:</strong> Подавайтесь у країні тимчасового проживання з residence permit — шанси вищі.</p>
+                <ul>
+                  <li>DS-160 підтвердження + фото 5x5 см</li>
+                  <li>Паспорт + старі паспорти з візами</li>
+                  <li>Довідка з роботи / реєстрація ФОП / компанії</li>
+                  <li>Банківські виписки</li>
+                  <li>Документи на нерухомість</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Canada -->
+          <article class="accordion__item">
+            <button class="accordion__trigger" aria-expanded="false" aria-controls="canada-content">
+              <span>🇨🇦 Канада</span>
+              <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion__content" id="canada-content" role="region">
+              <div class="accordion__content-inner">
+                <p><strong>Тип візи:</strong> Visitor Visa (online), до закінчення терміну дії паспорта.</p>
+                <p><strong>Збори:</strong> 100 CAD віза + 85 CAD біометрія.</p>
+                <p><strong>Процес:</strong> Онлайн-акаунт IRCC → анкета → список документів → 3 анкети (загальна, сім'я, подорожі) + фото → оплата → лист з запрошенням на біометрію (30 днів) → відправка паспорта після позитивного рішення (30 днів).</p>
+                <p><strong>Увага:</strong> Терміни розгляду дуже довгі — перевіряйте на офіційному сайті. Візовий центр ≠ посольство, інтерв'ю немає.</p>
+                <ul>
+                  <li>Анкета IMM 5257 + Family Information + Travel History</li>
+                  <li>Цифрове фото за вимогами</li>
+                  <li>Довідка з роботи + банківські виписки</li>
+                  <li>Авіаквитки / бронювання (опціонально на етапі подачі)</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Singapore -->
+          <article class="accordion__item">
+            <button class="accordion__trigger" aria-expanded="false" aria-controls="sg-content">
+              <span>🇸🇬 Сингапур</span>
+              <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion__content" id="sg-content" role="region">
+              <div class="accordion__content-inner">
+                <p><strong>Тип візи:</strong> Туристична / ділова (електронна), $30, термін ~5 робочих днів.</p>
+                <p><strong>Подача:</strong> Через найближче консульство (політика змінюється, уточнюйте). Документи часто приймають поштою, іноді — відеодзвінок.</p>
+                <p><strong>Безвізовий транзит 96 годин:</strong> Для громадян України — при транзиті до третьої країни, наявності авіаквитка на виліт до 96 год, бронювання готелю, SG Arrival Card.</p>
+                <ul>
+                  <li>Анкета 14A + V39A/LOI (гарантійний лист)</li>
+                  <li>Перша сторінка паспорта + residence permit</li>
+                  <li>Авіаквитки + бронювання готелю</li>
+                  <li>Фото 3.5x4.5 см на białому фоні (jpeg)</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Schengen / EU -->
+          <article class="accordion__item">
+            <button class="accordion__trigger" aria-expanded="false" aria-controls="eu-content">
+              <span>🇪🇺 Країни Шенгену / ЄС</span>
+              <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion__content" id="eu-content" role="region">
+              <div class="accordion__content-inner">
+                <p><strong>Режим:</strong> Безвіз (біометричний паспорт) — до 90 днів за 180 днів. Для довгих перебувань — національні візи (D-типу).</p>
+                <p><strong>Документи на кордоні:</strong> Паспорт (дійсний 3-6 міс після повернення), мета поїздки, фінанси, страховка (рекомендовано), бронювання/запрошення, зворотний квиток.</p>
+                <p><strong>EES (Entry/Exit System):</strong> Вже працює! Цифрова фото + відбитки пальців замість штампів. Черги 2-3 години в аеропортах. Радимо: закладати більше часу, обирати залізницю, друкувати eVisa UK.</p>
+                <p><strong>Для дітей:</strong> Свідоцтво про народження + нотаріальний дозвіл другого батька (якщо подорожує з одним).</p>
+                <ul>
+                  <li>Біометричний паспорт</li>
+                  <li>Медичне страхування (мін. 30т євро)</li>
+                  <li>Підтвердження житла / запрошення</li>
+                  <li>Фінансове забезпечення (~€50/день)</li>
+                  <li>Зворотний квиток</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section section--alt" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section__header" style="margin-bottom: var(--space-xl); text-align: left; max-width: none;">
+          <span class="section__tag">Зв'язок</span>
+          <h2 id="contact-title" class="section__title">Отримайте консультацію зараз</h2>
+          <p class="section__description">Заповніть форму — ми зв'яжемося з вами протягом години для обговорення вашого кейсу. Або зателефонуйте прямо зараз.</p>
+        </header>
+        <div class="contact">
+          <div class="contact__info">
+            <div>
+              <h3 class="contact__title">Контакти</h3>
+              <p class="contact__description">Ми на зв'язку щодня з 10:00 до 19:00 (Київ). Напишіть нам — і ми знайдемо найкраще рішення для вашої подорожі.</p>
+            </div>
+            <div class="contact__methods">
+              <a href="tel:+380501234567" class="contact-method">
+                <div class="contact-method__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </div>
+                <div class="contact-method__content">
+                  <span class="contact-method__label">Телефон</span>
+                  <span class="contact-method__value">+38 (050) 123-45-67</span>
+                </div>
+              </a>
+              <a href="mailto:info@terrakot.in.ua" class="contact-method">
+                <div class="contact-method__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </div>
+                <div class="contact-method__content">
+                  <span class="contact-method__label">Email</span>
+                  <span class="contact-method__value">info@terrakot.in.ua</span>
+                </div>
+              </a>
+              <a href="https://t.me/terrakot_channel" target="_blank" rel="noopener" class="contact-method">
+                <div class="contact-method__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                </div>
+                <div class="contact-method__content">
+                  <span class="contact-method__label">Telegram-канал</span>
+                  <span class="contact-method__value">@terrakot_channel</span>
+                </div>
+              </a>
+            </div>
+            <div class="contact__social">
+              <a href="https://t.me/terrakot_channel" target="_blank" rel="noopener" class="contact__social-link" aria-label="Telegram">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 2A9.956 9.956 0 002 11.944C2 16.453 5.421 20.07 9.598 21.323c.186.056.253.125.34.213.15.15.22.361.14.528l-.308 1.485c-.073.33.166.617.477.516a51.499 51.499 0 002.589-.849c2.052-1.286 3.604-2.951 4.713-4.69a9.925 9.925 0 00-1.425-4.144c-.11-.18-.243-.306-.4-.306-.192 0-.413.105-.48.272a6.183 6.183 0 00-1.691 2.538c-.083.166-.042.36.041.474.16.203.605.683 1.177 1.293.272.288.546.533.822.737.19.14.376.225.562.225.198 0 .38-.1.532-.265a2.72 2.72 0 00.823-1.155c.176-.32.26-.655.26-.985 0-.275-.07-.52-.19-.723l-.558-.963c.597-.38 1.06-.962 1.379-1.581a7.01 7.01 0 00-.013-3.998 9.86 9.86 0 00-5.331-1.55 9.864 9.864 0 00-3.203.736c-.45.203-.807.466-1.07.797-.23.285-.382.597-.447.935-.06.333.03.65.24.93.16.22.37.35.59.374.253.028.504-.063.723-.255l1.527-1.275a4.445 4.445 0 01-.4-.992c-.108-.4-.165-.805-.165-1.204 0-1.248.652-2.36 1.718-2.95.955-.52 2.09-.765 3.174-.765.75 0 1.507.12 2.167.337.57.19 1.09.47 1.48.82.156.14.29.263.4.36.187.17.327.362.41.553.092.213.105.436.05.647-.047.18-.133.348-.288.473-.345.28-.713.52-1.15.52-.39 0-.748-.11-1.042-.32-.268-.18-.48-.365-.623-.567a2.177 2.177 0 01-.42-.795l-.16-1.089c.745-.247 1.406-.62 1.947-1.08.52-.43.92-.91 1.19-1.41.24-.44.34-.89.26-1.33-.076-.41-.27-.79-.56-1.104-.33-.34-.72-.58-1.12-.7-.71-.21-1.433-.27-2.166-.27-.92 0-1.808.15-2.602.42-.63.21-1.19.5-1.67.868-.43.34-.77.74-.99 1.17-.23.47-.365.99-.365 1.524 0 .697.22 1.36.63 1.912.42.56.945.98 1.52 1.24.68.3 1.42.375 2.145.375.45 0 .89-.04 1.297-.118.41-.078.8-.18 1.16-.31.57-.21 1.09-.49 1.46-.84.39-.37.69-.78.86-1.21.23-.58.26-1.17.1-1.71l-.16-.63c.754-.317 1.35-.795 1.77-1.41.384-.556.568-1.166.568-1.802 0-.468-.102-.91-.293-1.31-.206-.44-.512-.795-.89-1.04-.356-.234-.753-.34-1.15-.34-.675 0-1.33.166-1.934.487l-.007.008z"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <h3 class="contact-form__title">Написати нам</h3>
+            <div class="form-group" data-field="name">
+              <label for="name" class="form-label">Ваше ім'я <span class="form-label__required" aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" class="form-input" required autocomplete="name" maxlength="100" placeholder="Іван Петренко" aria-describedby="name-hint">
+              <p id="name-hint" class="form-error" aria-live="polite"></p>
+            </div>
+            <div class="form-group" data-field="contact">
+              <label for="contact" class="form-label">Телефон або Email <span class="form-label__required" aria-hidden="true">*</span></label>
+              <input type="text" id="contact" name="contact" class="form-input" required autocomplete="tel" maxlength="200" placeholder="+38 (050) 123-45-67 або email@example.com" aria-describedby="contact-hint">
+              <p id="contact-hint" class="form-error" aria-live="polite"></p>
+            </div>
+            <div class="form-group" data-field="message">
+              <label for="message" class="form-label">Повідомлення (опціонально)</label>
+              <textarea id="message" name="message" class="form-textarea" maxlength="2000" placeholder="Опишіть вашу ситуацію: країна, мета поїздки, терміни, наявність візи/відмов..." aria-describedby="message-hint"></textarea>
+              <p id="message-hint" class="form-error" aria-live="polite"></p>
+            </div>
+
+            <!-- Honeypot -->
+            <div class="form-honeypot" aria-hidden="true">
+              <label for="website">Website <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+
+            <div id="form-status" role="status" aria-live="polite"></div>
+            <button type="submit" id="submit-btn" class="btn btn--primary btn--lg form-submit">Надіслати запит</button>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <script>
-    (function () {
-      var set = function (id, v) { document.getElementById(id).textContent = v; };
-      set('host', location.host || 'локальний файл');
-      set('proto', location.protocol.replace(':', '').toUpperCase());
-      set('js', 'працює');
-      window.addEventListener('load', function () {
-        var nav = performance.getEntriesByType('navigation')[0];
-        var ms = nav ? Math.round(nav.loadEventStart) : Math.round(performance.now());
-        set('time', ms + ' мс');
-      });
-      document.getElementById('btn').addEventListener('click', function () {
-        set('click-result', 'Спрацювало: ' + new Date().toLocaleTimeString('uk-UA'));
-      });
-    })();
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="/" class="footer__logo" aria-label="TerraKot — головна">
+            <img src="/images/logo-white.svg" alt="" class="footer__logo-img" width="40" height="40">
+            <span class="footer__logo-text">TerraKot</span>
+          </a>
+          <p class="footer__description">Професійні консультації з віз та організація подорожей. 10+ років досвіду. Допомагаємо подорожувати без стресу.</p>
+          <div class="footer__social">
+            <a href="https://t.me/terrakot_channel" target="_blank" rel="noopener" class="footer__social-link" aria-label="Telegram канал">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 2A9.956 9.956 0 002 11.944C2 16.453 5.421 20.07 9.598 21.323c.186.056.253.125.34.213.15.15.22.361.14.528l-.308 1.485c-.073.33.166.617.477.516a51.499 51.499 0 002.589-.849c2.052-1.286 3.604-2.951 4.713-4.69a9.925 9.925 0 00-1.425-4.144c-.11-.18-.243-.306-.4-.306-.192 0-.413.105-.48.272a6.183 6.183 0 00-1.691 2.538c-.083.166-.042.36.041.474.16.203.605.683 1.177 1.293.272.288.546.533.822.737.19.14.376.225.562.225.198 0 .38-.1.532-.265a2.72 2.72 0 00.823-1.155c.176-.32.26-.655.26-.985 0-.275-.07-.52-.19-.723l-.558-.963c.597-.38 1.06-.962 1.379-1.581a7.01 7.01 0 00-.013-3.998 9.86 9.86 0 00-5.331-1.55 9.864 9.864 0 00-3.203.736c-.45.203-.807.466-1.07.797-.23.285-.382.597-.447.935-.06.333.03.65.24.93.16.22.37.35.59.374.253.028.504-.063.723-.255l1.527-1.275a4.445 4.445 0 01-.4-.992c-.108-.4-.165-.805-.165-1.204 0-1.248.652-2.36 1.718-2.95.955-.52 2.09-.765 3.174-.765.75 0 1.507.12 2.167.337.57.19 1.09.47 1.48.82.156.14.29.263.4.36.187.17.327.362.41.553.092.213.105.436.05.647-.047.18-.133.348-.288.473-.345.28-.713.52-1.15.52-.39 0-.748-.11-1.042-.32-.268-.18-.48-.365-.623-.567a2.177 2.177 0 01-.42-.795l-.16-1.089c.745-.247 1.406-.62 1.947-1.08.52-.43.92-.91 1.19-1.41.24-.44.34-.89.26-1.33-.076-.41-.27-.79-.56-1.104-.33-.34-.72-.58-1.12-.7-.71-.21-1.433-.27-2.166-.27-.92 0-1.808.15-2.602.42-.63.21-1.19.5-1.67.868-.43.34-.77.74-.99 1.17-.23.47-.365.99-.365 1.524 0 .697.22 1.36.63 1.912.42.56.945.98 1.52 1.24.68.3 1.42.375 2.145.375.45 0 .89-.04 1.297-.118.41-.078.8-.18 1.16-.31.57-.21 1.09-.49 1.46-.84.39-.37.69-.78.86-1.21.23-.58.26-1.17.1-1.71l-.16-.63c.754-.317 1.35-.795 1.77-1.41.384-.556.568-1.166.568-1.802 0-.468-.102-.91-.293-1.31-.206-.44-.512-.795-.89-1.04-.356-.234-.753-.34-1.15-.34-.675 0-1.33.166-1.934.487l-.007.008z"></path></svg>
+            </a>
+          </div>
+        </div>
+        <nav class="footer__nav" aria-label="Навігація по сайту">
+          <h3 class="footer__nav-title">Послуги</h3>
+          <ul class="footer__nav-list">
+            <li><a href="#services" class="footer__nav-link">Разова консультація ($100)</a></li>
+            <li><a href="#services" class="footer__nav-link">Повний супровід ($200)</a></li>
+            <li><a href="#services" class="footer__nav-link">Організація подорожей</a></li>
+            <li><a href="#services" class="footer__nav-link">Перетин кордону</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__nav" aria-label="Інформація">
+          <h3 class="footer__nav-title">Країни</h3>
+          <ul class="footer__nav-list">
+            <li><a href="#countries" class="footer__nav-link">🇺🇸 США</a></li>
+            <li><a href="#countries" class="footer__nav-link">🇬🇧 Велика Британія</a></li>
+            <li><a href="#countries" class="footer__nav-link">🇨🇦 Канада</a></li>
+            <li><a href="#countries" class="footer__nav-link">🇸🇬 Сингапур</a></li>
+            <li><a href="#countries" class="footer__nav-link">🇪🇺 Шенген / ЄС</a></li>
+          </ul>
+        </nav>
+        <div class="footer__contact">
+          <h3 class="footer__nav-title">Контакти</h3>
+          <address style="font-style: normal;">
+            <div class="footer__contact-item">
+              <svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <a href="tel:+380501234567">+38 (050) 123-45-67</a>
+            </div>
+            <div class="footer__contact-item">
+              <svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <a href="mailto:info@terrakot.in.ua">info@terrakot.in.ua</a>
+            </div>
+            <div class="footer__contact-item">
+              <svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v4"></path><path d="M3 10h18"></path><path d="M9 18v-6"></path><path d="M15 18v-4"></path></svg>
+              <span>Київ, Україна (онлайн по всьому світу)</span>
+            </div>
+          </address>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2024 TerraKot. Усі права захищені.</p>
+        <nav class="footer__legal" aria-label="Правова інформація">
+          <a href="/privacy.html" class="footer__legal-link">Політика конфіденційності</a>
+          <a href="/terms.html" class="footer__legal-link">Умови використання</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
 
-    // Contact form -> POST /api/contact
-    document.getElementById('contact-form').addEventListener('submit', async function (e) {
-      e.preventDefault();
-      var form = e.target;
-      var status = document.getElementById('form-status');
-      var btn = document.getElementById('submit-btn');
-
-      status.className = '';
-      status.textContent = 'Надсилаю…';
-      btn.disabled = true;
-
-      var payload = Object.fromEntries(new FormData(form).entries());
-
-      try {
-        var res = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        var data = await res.json();
-        if (data.ok) {
-          status.className = 'ok';
-          status.textContent = 'Дякую! Повідомлення надіслано.';
-          form.reset();
-        } else {
-          status.className = 'err';
-          status.textContent = data.error || 'Помилка. Спробуйте ще раз.';
-        }
-      } catch (err) {
-        status.className = 'err';
-        status.textContent = 'Помилка мережі. Спробуйте ще раз.';
-      } finally {
-        btn.disabled = false;
-      }
-    });
-  </script>
+  <script src="/js/main.js" defer></script>
 </body>
 </html>
