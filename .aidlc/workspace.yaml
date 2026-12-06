@@ -1,0 +1,32 @@
+version: "1.0"
+name: "My AIDLC Workspace"
+
+# Skills are system prompts for your Claude agents.
+# Add a builtin skill (bundled) or point to your own .md file.
+skills: []
+#   - id: code-reviewer
+#     builtin: true
+#   - id: my-skill
+#     path: ./.aidlc/skills/my-skill.md
+
+# Agents are Claude instances wired to a skill.
+agents: []
+#   - id: reviewer
+#     name: "Code Reviewer"
+#     skill: code-reviewer
+#     model: claude-sonnet-4-5
+#     capabilities: [files, github]
+
+# Pipelines chain agents into ordered steps.
+pipelines: []
+#   - id: review-pipeline
+#     steps:
+#       - agent: reviewer
+#         produces: ["docs/review-{epic}.md"]
+#         human_review: true
+
+# Optional: declare a context entity that persists state across runs.
+# state:
+#   entity: epic
+#   root: docs/epics
+#   status_file: .state.json
