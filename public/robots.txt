@@ -1,0 +1,11 @@
+# TerraKot robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://terrakot.in.ua/sitemap.xml
+
+# Disallow admin/private paths (none currently)
+# Disallow: /api/
+# Disallow: /_headers
+# Disallow: /_redirects
