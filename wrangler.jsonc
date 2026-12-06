@@ -1,13 +1,15 @@
 {
   // Cloudflare Workers configuration for the terrakot.in.ua site.
-  // The "name" MUST match the Worker name in the Cloudflare dashboard,
-  // otherwise the Workers Builds deploy will fail.
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
-  "name": "dry-limit-0d7c",
+  "name": "terrakot-in-ua",
   "compatibility_date": "2026-12-03",
 
   // Worker code that handles the contact form API.
   "main": "./src/index.js",
+
+  "routes": [
+    { "pattern": "terrakot.in.ua", "custom_domain": true }
+  ],
 
   "assets": {
     // Everything inside ./public is served as the static site.
