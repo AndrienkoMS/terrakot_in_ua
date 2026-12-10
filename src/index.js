@@ -19,9 +19,88 @@ export default {
   },
 };
 
+// In-memory rate limit store (per isolate)
+const rateLimitStore = new Map();
+
+function checkRateLimit(ip) {
+  const now = Date.now();
+  const windowMs = 60 * 1000; // 1 minute
+  const maxRequests = 5;
+
+  const record = rateLimitStore.get(ip);
+  if (!record) {
+    rateLimitStore.set(ip, { count: 1, resetTime: now + windowMs });
+    return { allowed: true, remaining: maxRequests - 1, resetTime: now + windowMs };
+  }
+
+  if (now > record.resetTime) {
+    // Window expired, reset
+    rateLimitStore.set(ip, { count: 1, resetTime: now + windowMs });
+    return { allowed: true, remaining: maxRequests - 1, resetTime: now + windowMs };
+  }
+
+  if (record.count >= maxRequests) {
+    return { allowed: false, remaining: 0, resetTime: record.resetTime };
+  }
+
+  record.count++;
+  return { allowed: true, remaining: maxRequests - record.count, resetTime: record.resetTime };
+}
+
+function validateContact(contact) {
+  if (!contact || !contact.trim()) {
+    return { valid: false, error: "Вкажіть телефон або email" };
+  }
+
+  const cleaned = contact.trim();
+
+  // Email validation
+  if (cleaned.includes('@')) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(cleaned)) {
+      return { valid: false, error: "Невірний формат email" };
+    }
+    return { valid: true };
+  }
+
+  // Phone validation (Ukrainian formats)
+  const phoneCleaned = cleaned.replace(/[\s\-\(\)]/g, '');
+  const phonePatterns = [
+    /^\+380\d{9}$/,      // +380XXXXXXXXX
+    /^380\d{9}$/,        // 380XXXXXXXXX
+    /^0\d{9}$/           // 0XXXXXXXXX
+  ];
+
+  if (!phonePatterns.some(p => p.test(phoneCleaned))) {
+    return { valid: false, error: "Невірний формат телефону (наприклад: +380 50 123 45 67)" };
+  }
+
+  return { valid: true };
+}
+
 async function handleContact(request, env) {
   if (request.method !== "POST") {
     return new Response("Method Not Allowed", { status: 405 });
+  }
+
+  // Rate limiting
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  const rateLimit = checkRateLimit(ip);
+
+  if (!rateLimit.allowed) {
+    const retryAfter = Math.ceil((rateLimit.resetTime - Date.now()) / 1000);
+    return Response.json(
+      { ok: false, error: "Забагато запитів. Спробуйте пізніше." },
+      {
+        status: 429,
+        headers: {
+          'Retry-After': String(retryAfter),
+          'X-RateLimit-Limit': '5',
+          'X-RateLimit-Remaining': '0',
+          'X-RateLimit-Reset': String(Math.ceil(rateLimit.resetTime / 1000))
+        }
+      }
+    );
   }
 
   let data;
@@ -41,9 +120,32 @@ async function handleContact(request, env) {
     return Response.json({ ok: true });
   }
 
-  if (!name || !message) {
+  // Server-side validation
+  if (!name) {
     return Response.json(
-      { ok: false, error: "Заповніть ім'я та повідомлення" },
+      { ok: false, error: "Вкажіть ваше ім'я" },
+      { status: 400 }
+    );
+  }
+
+  if (name.length < 2) {
+    return Response.json(
+      { ok: false, error: "Ім'я занадто коротке" },
+      { status: 400 }
+    );
+  }
+
+  const contactValidation = validateContact(contact);
+  if (!contactValidation.valid) {
+    return Response.json(
+      { ok: false, error: contactValidation.error },
+      { status: 400 }
+    );
+  }
+
+  if (!message) {
+    return Response.json(
+      { ok: false, error: "Вкажіть повідомлення" },
       { status: 400 }
     );
   }
@@ -59,7 +161,7 @@ async function handleContact(request, env) {
   const text =
     `📩 Нове повідомлення з terrakot.in.ua\n\n` +
     `👤 Ім'я: ${name}\n` +
-    `📞 Контакт: ${contact || "—"}\n\n` +
+    `📞 Контакт: ${contact}\n\n` +
     `💬 ${message}`;
 
   const tg = await fetch(
@@ -83,5 +185,11 @@ async function handleContact(request, env) {
     );
   }
 
-  return Response.json({ ok: true });
+  return Response.json({ ok: true }, {
+    headers: {
+      'X-RateLimit-Limit': '5',
+      'X-RateLimit-Remaining': String(rateLimit.remaining),
+      'X-RateLimit-Reset': String(Math.ceil(rateLimit.resetTime / 1000))
+    }
+  });
 }

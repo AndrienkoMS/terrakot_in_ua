@@ -5,7 +5,7 @@
   'use strict';
 
   // ==========================================
-  // Mobile Menu
+  // Mobile Menu (with CSS-only fallback)
   // ==========================================
   const menuBtn = document.querySelector('.header__menu-btn');
   const mobileMenu = document.querySelector('.mobile-menu');
@@ -41,7 +41,7 @@
   }
 
   // ==========================================
-  // Accordion (FAQ)
+  // Accordion (FAQ) with will-change
   // ==========================================
   const accordionTriggers = document.querySelectorAll('.accordion__trigger');
 
@@ -73,7 +73,7 @@
   });
 
   // ==========================================
-  // Smooth scroll for anchor links
+  // Smooth scroll for anchor links (cross-page support)
   // ==========================================
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
@@ -88,6 +88,20 @@
       }
     });
   });
+
+  // Handle cross-page anchor navigation on load
+  if (window.location.hash) {
+    const targetId = window.location.hash;
+    const target = document.querySelector(targetId);
+    if (target) {
+      // Wait for layout to settle
+      setTimeout(() => {
+        const headerHeight = document.querySelector('.header')?.offsetHeight || 0;
+        const targetPosition = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      }, 100);
+    }
+  }
 
   // ==========================================
   // Active nav link on scroll
@@ -194,10 +208,16 @@
   function clearFieldError(fieldName) {
     const group = document.querySelector(`.form-group[data-field="${fieldName}"]`);
     const input = group?.querySelector('.form-input, .form-textarea');
+    const hintEl = group?.querySelector('.form-hint');
     if (group && input) {
       group.classList.remove('form-group--error');
       input.removeAttribute('aria-invalid');
-      input.removeAttribute('aria-describedby');
+      // Restore aria-describedby to hint text if it exists
+      if (hintEl) {
+        input.setAttribute('aria-describedby', hintEl.id);
+      } else {
+        input.removeAttribute('aria-describedby');
+      }
     }
   }
 
@@ -229,11 +249,20 @@
         document.head.appendChild(style);
       }
     } else {
-      submitBtn.innerHTML = 'Надіслати';
+      submitBtn.innerHTML = 'Надіслати запит';
     }
   }
 
   if (contactForm) {
+    // Initialize aria-describedby to point to hint text on load
+    contactForm.querySelectorAll('.form-input, .form-textarea').forEach(input => {
+      const fieldName = input.name;
+      const hintEl = document.getElementById(`${fieldName}-hint`);
+      if (hintEl) {
+        input.setAttribute('aria-describedby', hintEl.id);
+      }
+    });
+
     // Real-time validation on blur
     contactForm.querySelectorAll('.form-input, .form-textarea').forEach(input => {
       input.addEventListener('blur', () => {
@@ -296,7 +325,12 @@
         const data = await res.json();
 
         if (data.ok) {
-          showSuccess('Дякую! Повідомлення надіслано. Ми зв\'яжемося з вами найближчим часом.');
+          // Track Cloudflare Web Analytics event
+          if (window.cloudflareAnalytics) {
+            window.cloudflareAnalytics('track', 'form_submit', { success: true });
+          }
+          // Redirect to thank-you page
+          window.location.href = '/thank-you.html';
         } else {
           showError(data.error || 'Помилка. Спробуйте ще раз або зателефонуйте нам.');
         }

@@ -3,23 +3,58 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://terrakot.in.ua/</loc>
-    <lastmod>2024-12-06</lastmod>
+    <lastmod>2024-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://terrakot.in.ua/" />
   </url>
   <url>
+    <loc>https://terrakot.in.ua/#services</loc>
+    <lastmod>2024-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://terrakot.in.ua/#services" />
+  </url>
+  <url>
+    <loc>https://terrakot.in.ua/#about</loc>
+    <lastmod>2024-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://terrakot.in.ua/#about" />
+  </url>
+  <url>
+    <loc>https://terrakot.in.ua/#countries</loc>
+    <lastmod>2024-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://terrakot.in.ua/#countries" />
+  </url>
+  <url>
+    <loc>https://terrakot.in.ua/#contact</loc>
+    <lastmod>2024-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://terrakot.in.ua/#contact" />
+  </url>
+  <url>
     <loc>https://terrakot.in.ua/privacy.html</loc>
-    <lastmod>2024-12-06</lastmod>
+    <lastmod>2024-12-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://terrakot.in.ua/privacy.html" />
   </url>
   <url>
     <loc>https://terrakot.in.ua/terms.html</loc>
-    <lastmod>2024-12-06</lastmod>
+    <lastmod>2024-12-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://terrakot.in.ua/terms.html" />
+  </url>
+  <url>
+    <loc>https://terrakot.in.ua/thank-you.html</loc>
+    <lastmod>2024-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://terrakot.in.ua/thank-you.html" />
   </url>
 </urlset>

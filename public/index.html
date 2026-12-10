@@ -20,9 +20,10 @@
   <link rel="preconnect" href="https://api.telegram.org">
   <link rel="dns-prefetch" href="https://api.telegram.org">
   <link rel="stylesheet" href="/css/style.css">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/images/logo-white.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.svg">
   <link rel="manifest" href="/manifest.json">
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_CF_ANALYTICS_TOKEN"}'></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -30,8 +31,7 @@
     "name": "TerraKot",
     "description": "Професійні консультації з віз та організація подорожей. 10+ років досвіду.",
     "url": "https://terrakot.in.ua",
-    "telephone": "+380501234567",
-    "email": "info@terrakot.in.ua",
+    "email": "terrakot.ukraine@gmail.com",
     "address": {
       "@type": "PostalAddress",
       "addressCountry": "UA",
@@ -49,9 +49,52 @@
       }
     ],
     "sameAs": [
-      "https://t.me/terrakot_channel"
+      "https://t.me/+8NzVRjpu8pw1NTJi",
+      "https://www.linkedin.com/in/irynakotliarenko/",
+      "https://www.linkedin.com/in/anna-kotliarenko-627591275/"
     ],
-    "knowsAbout": ["Visa consultation", "Travel planning", "Border crossing", "USA visa", "UK visa", "Canada visa", "Schengen visa", "Singapore visa"]
+    "knowsAbout": ["Visa consultation", "Travel planning", "Border crossing", "USA visa", "UK visa", "Canada visa", "Schengen visa", "Singapore visa"],
+    "logo": "https://terrakot.in.ua/images/logo-white.svg",
+    "image": "https://terrakot.in.ua/images/og-home.svg"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "Разова візова консультація",
+        "description": "Детальний аналіз ситуації, оцінка шансів та покроковий план дій для отримання візи до США, UK, Канади, Сингапуру, країн Шенгену.",
+        "provider": { "@type": "LocalBusiness", "name": "TerraKot", "url": "https://terrakot.in.ua" },
+        "areaServed": ["UA", "US", "GB", "CA", "SG", "EU"],
+        "offers": { "@type": "Offer", "price": "100", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
+      },
+      {
+        "@type": "Service",
+        "name": "Повний супровід візового кейсу",
+        "description": "Комплексна підтримка від першої консультації до отримання візи в паспорті. Заповнення анкет, підготовка до інтерв'ю, контроль термінів.",
+        "provider": { "@type": "LocalBusiness", "name": "TerraKot", "url": "https://terrakot.in.ua" },
+        "areaServed": ["UA", "US", "GB", "CA", "SG", "EU"],
+        "offers": { "@type": "Offer", "price": "200", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
+      },
+      {
+        "@type": "Service",
+        "name": "Організація подорожей",
+        "description": "Планування маршрутів, бронювання авіаквитків, залізничних квитків, житла та страхування. Складність маршруту будь-якого рівня.",
+        "provider": { "@type": "LocalBusiness", "name": "TerraKot", "url": "https://terrakot.in.ua" },
+        "areaServed": ["UA", "US", "GB", "CA", "SG", "EU"],
+        "offers": { "@type": "Offer", "price": "50", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
+      },
+      {
+        "@type": "Service",
+        "name": "Підготовка до перетину кордону",
+        "description": "Чек-лист документів, поради з відповідей прикордонникам, інформація про систему EES, документи для дітей та тварин.",
+        "provider": { "@type": "LocalBusiness", "name": "TerraKot", "url": "https://terrakot.in.ua" },
+        "areaServed": ["UA", "US", "GB", "CA", "SG", "EU"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
+      }
+    ]
   }
   </script>
 </head>
@@ -96,7 +139,6 @@
     </nav>
     <div class="mobile-menu__cta">
       <a href="#contact" class="btn btn--primary btn--lg">Отримати консультацію</a>
-      <a href="tel:+380501234567" class="btn btn--secondary btn--lg">Зателефонувати</a>
     </div>
   </div>
 
@@ -134,7 +176,11 @@
           </div>
         </div>
         <div class="hero__visual">
-          <img src="/images/hero-consultation.jpg" alt="Ірина на консультації з клієнтом" class="hero__image" width="560" height="420" loading="eager" fetchpriority="high">
+          <picture>
+            <source type="image/avif" srcset="/images/hero-consultation.avif" width="560" height="420">
+            <source type="image/webp" srcset="/images/hero-consultation.webp" width="560" height="420">
+            <img src="/images/hero-consultation.svg" alt="Ірина на консультації з клієнтом" class="hero__image" width="560" height="420" loading="eager" fetchpriority="high">
+          </picture>
         </div>
       </div>
     </section>
@@ -224,7 +270,7 @@
               </svg>
             </div>
             <h3 class="service-card__title">Перетин кордону</h3>
-            <p class="service-card__description">Підготовка до перетину кордону: перелік документів, чист-лист, поради по питанням прикордонників, EES система.</p>
+            <p class="service-card__description">Підготовка до перетину кордону: перелік документів, чек-лист, поради по питанням прикордонників, EES система.</p>
             <div class="service-card__price">Включено</div>
             <ul class="service-card__features" aria-label="Що входить">
               <li class="service-card__feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Чек-лист документів для кордону</li>
@@ -252,12 +298,16 @@
                 <span class="credential"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>10+ років досвіду</span>
                 <span class="credential"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>500+ успішних кейсів</span>
                 <span class="credential"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>5 напрямків віз</span>
-                <span class="credential"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>2 експерти в команді</span>
+                <span class="credential"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>Експерти в команді</span>
               </div>
             </header>
           </div>
           <div class="about__image">
-            <img src="/images/iryna-anna.jpg" alt="Ірина та Анна — команда TerraKot" loading="lazy" width="560" height="420">
+            <picture>
+              <source type="image/avif" srcset="/images/iryna-anna.avif" width="560" height="420">
+              <source type="image/webp" srcset="/images/iryna-anna.webp" width="560" height="420">
+              <img src="/images/iryna-anna.svg" alt="Ірина та Анна — команда TerraKot" loading="lazy" width="560" height="420">
+            </picture>
             <div class="about__experience">
               <div class="about__experience-number">10+</div>
               <div class="about__experience-text">років експертизи у візових питаннях та організації подорожей</div>
@@ -272,13 +322,21 @@
           </header>
           <div class="team" style="display: grid; grid-template-columns: 1fr; gap: var(--space-lg);">
             <article class="team-card">
-              <img src="/images/iryna.jpg" alt="Ірина — візова експерт" class="team-card__image" loading="lazy" width="280" height="280">
+              <picture>
+                <source type="image/avif" srcset="/images/iryna.avif" width="280" height="280">
+                <source type="image/webp" srcset="/images/iryna.webp" width="280" height="280">
+                <img src="/images/iryna.svg" alt="Ірина — візова експерт" class="team-card__image" loading="lazy" width="280" height="280">
+              </picture>
               <h3 class="team-card__name">Ірина</h3>
               <p class="team-card__role">Візова експерт, засновниця TerraKot</p>
               <p class="team-card__bio">Понад 10 років у сфері міжнародних подорожей, travel management та візової підтримки. Спеціалізується на візах до США, UK, Канади, Сингапуру, країн Шенгену. Автор матеріалів про перетин кордону, EES систему, біометрію.</p>
             </article>
             <article class="team-card">
-              <img src="/images/anna.jpg" alt="Анна — тревел-менеджер" class="team-card__image" loading="lazy" width="280" height="280">
+              <picture>
+                <source type="image/avif" srcset="/images/anna.avif" width="280" height="280">
+                <source type="image/webp" srcset="/images/anna.webp" width="280" height="280">
+                <img src="/images/anna.svg" alt="Анна — тревел-менеджер" class="team-card__image" loading="lazy" width="280" height="280">
+              </picture>
               <h3 class="team-card__name">Анна</h3>
               <p class="team-card__role">Тревел-менеджер (Sigma Software)</p>
               <p class="team-card__bio">Великий досвід планування власних подорожей та організації поїздок у будь-який куточок світу. Допомагає з бронюванням авіаквитків, залізничних квитків, житла, страхування та складання складних маршрутів.</p>
@@ -300,7 +358,7 @@
           <!-- UK -->
           <article class="accordion__item">
             <button class="accordion__trigger" aria-expanded="false" aria-controls="uk-content">
-              <span>🇬🇧 Велика Британія (UK)</span>
+              <span>🇬🇧  Велика Британія (UK)</span>
               <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="accordion__content" id="uk-content" role="region">
@@ -323,7 +381,7 @@
           <!-- USA -->
           <article class="accordion__item">
             <button class="accordion__trigger" aria-expanded="false" aria-controls="usa-content">
-              <span>🇺🇸 США (B1/B2)</span>
+              <span>🇺🇸  США (B1/B2)</span>
               <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="accordion__content" id="usa-content" role="region">
@@ -346,7 +404,7 @@
           <!-- Canada -->
           <article class="accordion__item">
             <button class="accordion__trigger" aria-expanded="false" aria-controls="canada-content">
-              <span>🇨🇦 Канада</span>
+              <span>🇨🇦  Канада</span>
               <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="accordion__content" id="canada-content" role="region">
@@ -368,7 +426,7 @@
           <!-- Singapore -->
           <article class="accordion__item">
             <button class="accordion__trigger" aria-expanded="false" aria-controls="sg-content">
-              <span>🇸🇬 Сингапур</span>
+              <span>🇸🇬  Сингапур</span>
               <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="accordion__content" id="sg-content" role="region">
@@ -380,7 +438,7 @@
                   <li>Анкета 14A + V39A/LOI (гарантійний лист)</li>
                   <li>Перша сторінка паспорта + residence permit</li>
                   <li>Авіаквитки + бронювання готелю</li>
-                  <li>Фото 3.5x4.5 см на białому фоні (jpeg)</li>
+                  <li>Фото 3.5x4.5 см на білому фоні (jpeg)</li>
                 </ul>
               </div>
             </div>
@@ -389,7 +447,7 @@
           <!-- Schengen / EU -->
           <article class="accordion__item">
             <button class="accordion__trigger" aria-expanded="false" aria-controls="eu-content">
-              <span>🇪🇺 Країни Шенгену / ЄС</span>
+              <span>🇪🇺  Країни Шенгену / ЄС</span>
               <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="accordion__content" id="eu-content" role="region">
@@ -418,7 +476,7 @@
         <header class="section__header" style="margin-bottom: var(--space-xl); text-align: left; max-width: none;">
           <span class="section__tag">Зв'язок</span>
           <h2 id="contact-title" class="section__title">Отримайте консультацію зараз</h2>
-          <p class="section__description">Заповніть форму — ми зв'яжемося з вами протягом години для обговорення вашого кейсу. Або зателефонуйте прямо зараз.</p>
+          <p class="section__description">Заповніть форму — ми зв'яжемося з вами протягом години для обговорення вашого кейсу.</p>
         </header>
         <div class="contact">
           <div class="contact__info">
@@ -427,37 +485,34 @@
               <p class="contact__description">Ми на зв'язку щодня з 10:00 до 19:00 (Київ). Напишіть нам — і ми знайдемо найкраще рішення для вашої подорожі.</p>
             </div>
             <div class="contact__methods">
-              <a href="tel:+380501234567" class="contact-method">
-                <div class="contact-method__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                </div>
-                <div class="contact-method__content">
-                  <span class="contact-method__label">Телефон</span>
-                  <span class="contact-method__value">+38 (050) 123-45-67</span>
-                </div>
-              </a>
-              <a href="mailto:info@terrakot.in.ua" class="contact-method">
+              <a href="mailto:terrakot.ukraine@gmail.com" class="contact-method">
                 <div class="contact-method__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                 </div>
                 <div class="contact-method__content">
                   <span class="contact-method__label">Email</span>
-                  <span class="contact-method__value">info@terrakot.in.ua</span>
+                  <span class="contact-method__value">terrakot.ukraine@gmail.com</span>
                 </div>
               </a>
-              <a href="https://t.me/terrakot_channel" target="_blank" rel="noopener" class="contact-method">
+              <a href="https://t.me/+8NzVRjpu8pw1NTJi" target="_blank" rel="noopener" class="contact-method">
                 <div class="contact-method__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M11.944 2A9.956 9.956 0 002 11.944C2 16.453 5.421 20.07 9.598 21.323c.186.056.253.125.34.213.15.15.22.361.14.528l-.308 1.485c-.073.33.166.617.477.516a51.499 51.499 0 002.589-.849c2.052-1.286 3.604-2.951 4.713-4.69a9.925 9.925 0 00-1.425-4.144c-.11-.18-.243-.306-.4-.306-.192 0-.413.105-.48.272a6.183 6.183 0 00-1.691 2.538c-.083.166-.042.36.041.474.16.203.605.683 1.177 1.293.272.288.546.533.822.737.19.14.376.225.562.225.198 0 .38-.1.532-.265a2.72 2.72 0 00.823-1.155c.176-.32.26-.655.26-.985 0-.275-.07-.52-.19-.723l-.558-.963c.597-.38 1.06-.962 1.379-1.581a7.01 7.01 0 00-.013-3.998 9.86 9.86 0 00-5.331-1.55 9.864 9.864 0 00-3.203.736c-.45.203-.807.466-1.07.797-.23.285-.382.597-.447.935-.06.333.03.65.24.93.16.22.37.35.59.374.253.028.504-.063.723-.255l1.527-1.275a4.445 4.445 0 01-.4-.992c-.108-.4-.165-.805-.165-1.204 0-1.248.652-2.36 1.718-2.95.955-.52 2.09-.765 3.174-.765.75 0 1.507.12 2.167.337.57.19 1.09.47 1.48.82.156.14.29.263.4.36.187.17.327.362.41.553.092.213.105.436.05.647-.047.18-.133.348-.288.473-.345.28-.713.52-1.15.52-.39 0-.748-.11-1.042-.32-.268-.18-.48-.365-.623-.567a2.177 2.177 0 01-.42-.795l-.16-1.089c.745-.247 1.406-.62 1.947-1.08.52-.43.92-.91 1.19-1.41.24-.44.34-.89.26-1.33-.076-.41-.27-.79-.56-1.104-.33-.34-.72-.58-1.12-.7-.71-.21-1.433-.27-2.166-.27-.92 0-1.808.15-2.602.42-.63.21-1.19.5-1.67.868-.43.34-.77.74-.99 1.17-.23.47-.365.99-.365 1.524 0 .697.22 1.36.63 1.912.42.56.945.98 1.52 1.24.68.3 1.42.375 2.145.375.45 0 .89-.04 1.297-.118.41-.078.8-.18 1.16-.31.57-.21 1.09-.49 1.46-.84.39-.37.69-.78.86-1.21.23-.58.26-1.17.1-1.71l-.16-.63c.754-.317 1.35-.795 1.77-1.41.384-.556.568-1.166.568-1.802 0-.468-.102-.91-.293-1.31-.206-.44-.512-.795-.89-1.04-.356-.234-.753-.34-1.15-.34-.675 0-1.33.166-1.934.487l-.007.008z"></path></svg>
                 </div>
                 <div class="contact-method__content">
-                  <span class="contact-method__label">Telegram-канал</span>
-                  <span class="contact-method__value">@terrakot_channel</span>
+                  <span class="contact-method__label">Telegram</span>
+                  <span class="contact-method__value">TerraKot</span>
                 </div>
               </a>
             </div>
             <div class="contact__social">
-              <a href="https://t.me/terrakot_channel" target="_blank" rel="noopener" class="contact__social-link" aria-label="Telegram">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 2A9.956 9.956 0 002 11.944C2 16.453 5.421 20.07 9.598 21.323c.186.056.253.125.34.213.15.15.22.361.14.528l-.308 1.485c-.073.33.166.617.477.516a51.499 51.499 0 002.589-.849c2.052-1.286 3.604-2.951 4.713-4.69a9.925 9.925 0 00-1.425-4.144c-.11-.18-.243-.306-.4-.306-.192 0-.413.105-.48.272a6.183 6.183 0 00-1.691 2.538c-.083.166-.042.36.041.474.16.203.605.683 1.177 1.293.272.288.546.533.822.737.19.14.376.225.562.225.198 0 .38-.1.532-.265a2.72 2.72 0 00.823-1.155c.176-.32.26-.655.26-.985 0-.275-.07-.52-.19-.723l-.558-.963c.597-.38 1.06-.962 1.379-1.581a7.01 7.01 0 00-.013-3.998 9.86 9.86 0 00-5.331-1.55 9.864 9.864 0 00-3.203.736c-.45.203-.807.466-1.07.797-.23.285-.382.597-.447.935-.06.333.03.65.24.93.16.22.37.35.59.374.253.028.504-.063.723-.255l1.527-1.275a4.445 4.445 0 01-.4-.992c-.108-.4-.165-.805-.165-1.204 0-1.248.652-2.36 1.718-2.95.955-.52 2.09-.765 3.174-.765.75 0 1.507.12 2.167.337.57.19 1.09.47 1.48.82.156.14.29.263.4.36.187.17.327.362.41.553.092.213.105.436.05.647-.047.18-.133.348-.288.473-.345.28-.713.52-1.15.52-.39 0-.748-.11-1.042-.32-.268-.18-.48-.365-.623-.567a2.177 2.177 0 01-.42-.795l-.16-1.089c.745-.247 1.406-.62 1.947-1.08.52-.43.92-.91 1.19-1.41.24-.44.34-.89.26-1.33-.076-.41-.27-.79-.56-1.104-.33-.34-.72-.58-1.12-.7-.71-.21-1.433-.27-2.166-.27-.92 0-1.808.15-2.602.42-.63.21-1.19.5-1.67.868-.43.34-.77.74-.99 1.17-.23.47-.365.99-.365 1.524 0 .697.22 1.36.63 1.912.42.56.945.98 1.52 1.24.68.3 1.42.375 2.145.375.45 0 .89-.04 1.297-.118.41-.078.8-.18 1.16-.31.57-.21 1.09-.49 1.46-.84.39-.37.69-.78.86-1.21.23-.58.26-1.17.1-1.71l-.16-.63c.754-.317 1.35-.795 1.77-1.41.384-.556.568-1.166.568-1.802 0-.468-.102-.91-.293-1.31-.206-.44-.512-.795-.89-1.04-.356-.234-.753-.34-1.15-.34-.675 0-1.33.166-1.934.487l-.007.008z"></path></svg>
+              <a href="https://t.me/+8NzVRjpu8pw1NTJi" target="_blank" rel="noopener" class="contact__social-link" aria-label="Telegram канал TerraKot">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M11.944 2A9.956 9.956 0 002 11.944C2 16.453 5.421 20.07 9.598 21.323c.186.056.253.125.34.213.15.15.22.361.14.528l-.308 1.485c-.073.33.166.617.477.516a51.499 51.499 0 002.589-.849c2.052-1.286 3.604-2.951 4.713-4.69a9.925 9.925 0 00-1.425-4.144c-.11-.18-.243-.306-.4-.306-.192 0-.413.105-.48.272a6.183 6.183 0 00-1.691 2.538c-.083.166-.042.36.041.474.16.203.605.683 1.177 1.293.272.288.546.533.822.737.19.14.376.225.562.225.198 0 .38-.1.532-.265a2.72 2.72 0 00.823-1.155c.176-.32.26-.655.26-.985 0-.275-.07-.52-.19-.723l-.558-.963c.597-.38 1.06-.962 1.379-1.581a7.01 7.01 0 00-.013-3.998 9.86 9.86 0 00-5.331-1.55 9.864 9.864 0 00-3.203.736c-.45.203-.807.466-1.07.797-.23.285-.382.597-.447.935-.06.333.03.65.24.93.16.22.37.35.59.374.253.028.504-.063.723-.255l1.527-1.275a4.445 4.445 0 01-.4-.992c-.108-.4-.165-.805-.165-1.204 0-1.248.652-2.36 1.718-2.95.955-.52 2.09-.765 3.174-.765.75 0 1.507.12 2.167.337.57.19 1.09.47 1.48.82.156.14.29.263.4.36.187.17.327.362.41.553.092.213.105.436.05.647-.047.18-.133.348-.288.473-.345.28-.713.52-1.15.52-.39 0-.748-.11-1.042-.32-.268-.18-.48-.365-.623-.567a2.177 2.177 0 01-.42-.795l-.16-1.089c.745-.247 1.406-.62 1.947-1.08.52-.43.92-.91 1.19-1.41.24-.44.34-.89.26-1.33-.076-.41-.27-.79-.56-1.104-.33-.34-.72-.58-1.12-.7-.71-.21-1.433-.27-2.166-.27-.92 0-1.808.15-2.602.42-.63.21-1.19.5-1.67.868-.43.34-.77.74-.99 1.17-.23.47-.365.99-.365 1.524 0 .697.22 1.36.63 1.912.42.56.945.98 1.52 1.24.68.3 1.42.375 2.145.375.45 0 .89-.04 1.297-.118.41-.078.8-.18 1.16-.31.57-.21 1.09-.49 1.46-.84.39-.37.69-.78.86-1.21.23-.58.26-1.17.1-1.71l-.16-.63c.754-.317 1.35-.795 1.77-1.41.384-.556.568-1.166.568-1.802 0-.468-.102-.91-.293-1.31-.206-.44-.512-.795-.89-1.04-.356-.234-.753-.34-1.15-.34-.675 0-1.33.166-1.934.487l-.007.008z"></path></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/irynakotliarenko/" target="_blank" rel="noopener" class="contact__social-link" aria-label="LinkedIn Ірини">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/anna-kotliarenko-627591275/" target="_blank" rel="noopener" class="contact__social-link" aria-label="LinkedIn Анни">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
               </a>
             </div>
           </div>
@@ -467,17 +522,20 @@
             <div class="form-group" data-field="name">
               <label for="name" class="form-label">Ваше ім'я <span class="form-label__required" aria-hidden="true">*</span></label>
               <input type="text" id="name" name="name" class="form-input" required autocomplete="name" maxlength="100" placeholder="Іван Петренко" aria-describedby="name-hint">
-              <p id="name-hint" class="form-error" aria-live="polite"></p>
+              <p id="name-hint" class="form-hint">Введіть ваше ім'я (мінімум 2 символи)</p>
+              <p id="name-error" class="form-error" aria-live="polite"></p>
             </div>
             <div class="form-group" data-field="contact">
               <label for="contact" class="form-label">Телефон або Email <span class="form-label__required" aria-hidden="true">*</span></label>
-              <input type="text" id="contact" name="contact" class="form-input" required autocomplete="tel" maxlength="200" placeholder="+38 (050) 123-45-67 або email@example.com" aria-describedby="contact-hint">
-              <p id="contact-hint" class="form-error" aria-live="polite"></p>
+              <input type="text" id="contact" name="contact" class="form-input" required autocomplete="tel" maxlength="200" placeholder="+380 50 123 45 67 або email@example.com" aria-describedby="contact-hint">
+              <p id="contact-hint" class="form-hint">Український номер телефону або email</p>
+              <p id="contact-error" class="form-error" aria-live="polite"></p>
             </div>
             <div class="form-group" data-field="message">
               <label for="message" class="form-label">Повідомлення (опціонально)</label>
               <textarea id="message" name="message" class="form-textarea" maxlength="2000" placeholder="Опишіть вашу ситуацію: країна, мета поїздки, терміни, наявність візи/відмов..." aria-describedby="message-hint"></textarea>
-              <p id="message-hint" class="form-error" aria-live="polite"></p>
+              <p id="message-hint" class="form-hint">Максимум 2000 символів</p>
+              <p id="message-error" class="form-error" aria-live="polite"></p>
             </div>
 
             <!-- Honeypot -->
@@ -504,40 +562,42 @@
           </a>
           <p class="footer__description">Професійні консультації з віз та організація подорожей. 10+ років досвіду. Допомагаємо подорожувати без стресу.</p>
           <div class="footer__social">
-            <a href="https://t.me/terrakot_channel" target="_blank" rel="noopener" class="footer__social-link" aria-label="Telegram канал">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 2A9.956 9.956 0 002 11.944C2 16.453 5.421 20.07 9.598 21.323c.186.056.253.125.34.213.15.15.22.361.14.528l-.308 1.485c-.073.33.166.617.477.516a51.499 51.499 0 002.589-.849c2.052-1.286 3.604-2.951 4.713-4.69a9.925 9.925 0 00-1.425-4.144c-.11-.18-.243-.306-.4-.306-.192 0-.413.105-.48.272a6.183 6.183 0 00-1.691 2.538c-.083.166-.042.36.041.474.16.203.605.683 1.177 1.293.272.288.546.533.822.737.19.14.376.225.562.225.198 0 .38-.1.532-.265a2.72 2.72 0 00.823-1.155c.176-.32.26-.655.26-.985 0-.275-.07-.52-.19-.723l-.558-.963c.597-.38 1.06-.962 1.379-1.581a7.01 7.01 0 00-.013-3.998 9.86 9.86 0 00-5.331-1.55 9.864 9.864 0 00-3.203.736c-.45.203-.807.466-1.07.797-.23.285-.382.597-.447.935-.06.333.03.65.24.93.16.22.37.35.59.374.253.028.504-.063.723-.255l1.527-1.275a4.445 4.445 0 01-.4-.992c-.108-.4-.165-.805-.165-1.204 0-1.248.652-2.36 1.718-2.95.955-.52 2.09-.765 3.174-.765.75 0 1.507.12 2.167.337.57.19 1.09.47 1.48.82.156.14.29.263.4.36.187.17.327.362.41.553.092.213.105.436.05.647-.047.18-.133.348-.288.473-.345.28-.713.52-1.15.52-.39 0-.748-.11-1.042-.32-.268-.18-.48-.365-.623-.567a2.177 2.177 0 01-.42-.795l-.16-1.089c.745-.247 1.406-.62 1.947-1.08.52-.43.92-.91 1.19-1.41.24-.44.34-.89.26-1.33-.076-.41-.27-.79-.56-1.104-.33-.34-.72-.58-1.12-.7-.71-.21-1.433-.27-2.166-.27-.92 0-1.808.15-2.602.42-.63.21-1.19.5-1.67.868-.43.34-.77.74-.99 1.17-.23.47-.365.99-.365 1.524 0 .697.22 1.36.63 1.912.42.56.945.98 1.52 1.24.68.3 1.42.375 2.145.375.45 0 .89-.04 1.297-.118.41-.078.8-.18 1.16-.31.57-.21 1.09-.49 1.46-.84.39-.37.69-.78.86-1.21.23-.58.26-1.17.1-1.71l-.16-.63c.754-.317 1.35-.795 1.77-1.41.384-.556.568-1.166.568-1.802 0-.468-.102-.91-.293-1.31-.206-.44-.512-.795-.89-1.04-.356-.234-.753-.34-1.15-.34-.675 0-1.33.166-1.934.487l-.007.008z"></path></svg>
+            <a href="https://t.me/+8NzVRjpu8pw1NTJi" target="_blank" rel="noopener" class="footer__social-link" aria-label="Telegram канал TerraKot">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M11.944 2A9.956 9.956 0 002 11.944C2 16.453 5.421 20.07 9.598 21.323c.186.056.253.125.34.213.15.15.22.361.14.528l-.308 1.485c-.073.33.166.617.477.516a51.499 51.499 0 002.589-.849c2.052-1.286 3.604-2.951 4.713-4.69a9.925 9.925 0 00-1.425-4.144c-.11-.18-.243-.306-.4-.306-.192 0-.413.105-.48.272a6.183 6.183 0 00-1.691 2.538c-.083.166-.042.36.041.474.16.203.605.683 1.177 1.293.272.288.546.533.822.737.19.14.376.225.562.225.198 0 .38-.1.532-.265a2.72 2.72 0 00.823-1.155c.176-.32.26-.655.26-.985 0-.275-.07-.52-.19-.723l-.558-.963c.597-.38 1.06-.962 1.379-1.581a7.01 7.01 0 00-.013-3.998 9.86 9.86 0 00-5.331-1.55 9.864 9.864 0 00-3.203.736c-.45.203-.807.466-1.07.797-.23.285-.382.597-.447.935-.06.333.03.65.24.93.16.22.37.35.59.374.253.028.504-.063.723-.255l1.527-1.275a4.445 4.445 0 01-.4-.992c-.108-.4-.165-.805-.165-1.204 0-1.248.652-2.36 1.718-2.95.955-.52 2.09-.765 3.174-.765.75 0 1.507.12 2.167.337.57.19 1.09.47 1.48.82.156.14.29.263.4.36.187.17.327.362.41.553.092.213.105.436.05.647-.047.18-.133.348-.288.473-.345.28-.713.52-1.15.52-.39 0-.748-.11-1.042-.32-.268-.18-.48-.365-.623-.567a2.177 2.177 0 01-.42-.795l-.16-1.089c.745-.247 1.406-.62 1.947-1.08.52-.43.92-.91 1.19-1.41.24-.44.34-.89.26-1.33-.076-.41-.27-.79-.56-1.104-.33-.34-.72-.58-1.12-.7-.71-.21-1.433-.27-2.166-.27-.92 0-1.808.15-2.602.42-.63.21-1.19.5-1.67.868-.43.34-.77.74-.99 1.17-.23.47-.365.99-.365 1.524 0 .697.22 1.36.63 1.912.42.56.945.98 1.52 1.24.68.3 1.42.375 2.145.375.45 0 .89-.04 1.297-.118.41-.078.8-.18 1.16-.31.57-.21 1.09-.49 1.46-.84.39-.37.69-.78.86-1.21.23-.58.26-1.17.1-1.71l-.16-.63c.754-.317 1.35-.795 1.77-1.41.384-.556.568-1.166.568-1.802 0-.468-.102-.91-.293-1.31-.206-.44-.512-.795-.89-1.04-.356-.234-.753-.34-1.15-.34-.675 0-1.33.166-1.934.487l-.007.008z"></path></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/irynakotliarenko/" target="_blank" rel="noopener" class="footer__social-link" aria-label="LinkedIn Ірини">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/anna-kotliarenko-627591275/" target="_blank" rel="noopener" class="footer__social-link" aria-label="LinkedIn Анни">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             </a>
           </div>
         </div>
         <nav class="footer__nav" aria-label="Навігація по сайту">
           <h3 class="footer__nav-title">Послуги</h3>
           <ul class="footer__nav-list">
-            <li><a href="#services" class="footer__nav-link">Разова консультація ($100)</a></li>
-            <li><a href="#services" class="footer__nav-link">Повний супровід ($200)</a></li>
-            <li><a href="#services" class="footer__nav-link">Організація подорожей</a></li>
-            <li><a href="#services" class="footer__nav-link">Перетин кордону</a></li>
+            <li><a href="https://terrakot.in.ua/#services" class="footer__nav-link">Разова консультація ($100)</a></li>
+            <li><a href="https://terrakot.in.ua/#services" class="footer__nav-link">Повний супровід ($200)</a></li>
+            <li><a href="https://terrakot.in.ua/#services" class="footer__nav-link">Організація подорожей</a></li>
+            <li><a href="https://terrakot.in.ua/#services" class="footer__nav-link">Перетин кордону</a></li>
           </ul>
         </nav>
         <nav class="footer__nav" aria-label="Інформація">
           <h3 class="footer__nav-title">Країни</h3>
           <ul class="footer__nav-list">
-            <li><a href="#countries" class="footer__nav-link">🇺🇸 США</a></li>
-            <li><a href="#countries" class="footer__nav-link">🇬🇧 Велика Британія</a></li>
-            <li><a href="#countries" class="footer__nav-link">🇨🇦 Канада</a></li>
-            <li><a href="#countries" class="footer__nav-link">🇸🇬 Сингапур</a></li>
-            <li><a href="#countries" class="footer__nav-link">🇪🇺 Шенген / ЄС</a></li>
+            <li><a href="https://terrakot.in.ua/#countries" class="footer__nav-link">🇺🇸 США</a></li>
+            <li><a href="https://terrakot.in.ua/#countries" class="footer__nav-link">🇬🇧 Велика Британія</a></li>
+            <li><a href="https://terrakot.in.ua/#countries" class="footer__nav-link">🇨🇦 Канада</a></li>
+            <li><a href="https://terrakot.in.ua/#countries" class="footer__nav-link">🇸🇬 Сингапур</a></li>
+            <li><a href="https://terrakot.in.ua/#countries" class="footer__nav-link">🇪🇺 Шенген / ЄС</a></li>
           </ul>
         </nav>
         <div class="footer__contact">
           <h3 class="footer__nav-title">Контакти</h3>
           <address style="font-style: normal;">
             <div class="footer__contact-item">
-              <svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-              <a href="tel:+380501234567">+38 (050) 123-45-67</a>
-            </div>
-            <div class="footer__contact-item">
               <svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              <a href="mailto:info@terrakot.in.ua">info@terrakot.in.ua</a>
+              <a href="mailto:terrakot.ukraine@gmail.com">terrakot.ukraine@gmail.com</a>
             </div>
             <div class="footer__contact-item">
               <svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v4"></path><path d="M3 10h18"></path><path d="M9 18v-6"></path><path d="M15 18v-4"></path></svg>
