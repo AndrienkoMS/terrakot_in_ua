@@ -1,0 +1,330 @@
+{
+  "version": "1.0",
+  "intent": "261213-terra-kot-fixes-2026-12",
+  "stage": "code-generation",
+  "generated": "2026-12-13T15:30:00Z",
+  "traceability": [
+    {
+      "requirementId": "FR-01",
+      "title": "Light/Dark Theme System with Brand Colors",
+      "implementation": {
+        "files": [
+          "public/css/style.css"
+        ],
+        "steps": [
+          "Step 1.1: Extend :root with 6 brand variables",
+          "Step 1.2: Add dark theme in @media (prefers-color-scheme: dark) and [data-theme=dark]",
+          "Step 1.3: Replace all hardcoded HEX in components with CSS variables",
+          "Step 1.4: Add smooth transition on root elements",
+          "Step 1.5: System preference only (no toggle)"
+        ],
+        "tests": [
+          "test-theme-system"
+        ],
+        "acceptanceCriteria": [
+          "CSS custom properties defined in :root for all 6 brand colors",
+          "Dark theme variables in [data-theme=dark] or @media (prefers-color-scheme: dark)",
+          "All components use CSS variables, no hardcoded HEX",
+          "Footer readable in dark mode",
+          "Smooth transition, no flash"
+        ]
+      }
+    },
+    {
+      "requirementId": "FR-02",
+      "title": "Fix Country Flag Emojis in Desktop Accordions",
+      "implementation": {
+        "files": [
+          "public/index.html",
+          "public/css/style.css"
+        ],
+        "steps": [
+          "Step 2.1: Inspect accordion triggers and styles",
+          "Step 2.2: Ensure emoji font stack includes system emoji fonts",
+          "Step 2.3: Check line-height, font-size, text-rendering on triggers",
+          "Step 2.4: Test on desktop/mobile browsers"
+        ],
+        "tests": [
+          "test-accordion-flags"
+        ],
+        "acceptanceCriteria": [
+          "5 country flags display on desktop Chrome/Edge/Firefox",
+          "5 country flags display on mobile Safari/Chrome",
+          "No layout shift",
+          "Native emoji rendering"
+        ]
+      }
+    },
+    {
+      "requirementId": "FR-03",
+      "title": "Hero Image Variants for Approval",
+      "implementation": {
+        "files": [
+          "public/images/hero-variant-1.svg",
+          "public/images/hero-variant-2.svg",
+          "public/images/hero-variant-3.svg",
+          "public/index.html"
+        ],
+        "steps": [
+          "Step 3.1: Create variant-1 (professional consultation scene)",
+          "Step 3.2: Create variant-2 (different composition, consultant + client)",
+          "Step 3.3: Create variant-3 (split before/after scene)",
+          "Step 3.4: All 560x420, ≤50KB, brand colors, professional minimal style",
+          "Step 3.5: Update index.html hero img to variant-1 (placeholder)"
+        ],
+        "tests": [
+          "test-hero-variants"
+        ],
+        "acceptanceCriteria": [
+          "3 distinct SVG variants generated",
+          "Brand palette colors used",
+          "Diagonal geometric motifs from business cards",
+          "Professional travel/visa theme",
+          "Fit existing 560x420 layout",
+          "Client selects one for production"
+        ]
+      }
+    },
+    {
+      "requirementId": "FR-04",
+      "title": "Logo Redraw per Brand Colors",
+      "implementation": {
+        "files": [
+          "public/images/logo.svg",
+          "public/index.html",
+          "public/privacy.html",
+          "public/terms.html",
+          "public/404.html",
+          "public/uk-visa-workshop.html"
+        ],
+        "steps": [
+          "Step 4.1: Examine inputs/logo/ for source files",
+          "Step 4.2: Create logo.svg adapted to brand palette",
+          "Step 4.3: Preserve proportions, no filters/shadows/effects",
+          "Step 4.4: Ensure works on light/dark backgrounds",
+          "Step 4.5: Update all 5 HTML file references"
+        ],
+        "tests": [
+          "test-logo-update"
+        ],
+        "acceptanceCriteria": [
+          "Source from inputs/logo/ used",
+          "Colors adapted to brand palette",
+          "Proportions preserved",
+          "No filters/shadows/effects",
+          "Works on light/dark backgrounds",
+          "SVG optimized, 44x44 header, 40x40 footer"
+        ]
+      }
+    },
+    {
+      "requirementId": "FR-05",
+      "title": "Add 10+ Years Experience to Experts Block",
+      "implementation": {
+        "files": [
+          "public/index.html",
+          "public/css/style.css"
+        ],
+        "steps": [
+          "Step 5.1: Locate experts/about block in index.html",
+          "Step 5.2: Add provided Ukrainian text with .about__text class",
+          "Step 5.3: Style consistently with design system"
+        ],
+        "tests": [
+          "test-experts-text"
+        ],
+        "acceptanceCriteria": [
+          "Ukrainian text added to experts block",
+          "Styled consistently",
+          "Visible on all breakpoints"
+        ]
+      }
+    },
+    {
+      "requirementId": "FR-06",
+      "title": "Replace Stomach SVG with Proper Telegram Icon",
+      "implementation": {
+        "files": [
+          "public/images/telegram-icon.svg",
+          "public/index.html",
+          "public/privacy.html",
+          "public/terms.html",
+          "public/404.html",
+          "public/uk-visa-workshop.html"
+        ],
+        "steps": [
+          "Step 6.1: Create standard paper-plane SVG matching LinkedIn style (20x20, fill=currentColor)",
+          "Step 6.2: Add group indicator (3 dots) variant",
+          "Step 6.3: Replace stomach SVG in all 5 HTML files",
+          "Step 6.4: Preserve aria-label and t.me link"
+        ],
+        "tests": [
+          "test-telegram-icon"
+        ],
+        "acceptanceCriteria": [
+          "Standard Telegram paper-plane SVG",
+          "20x20, fill=currentColor",
+          "Matches LinkedIn icon style",
+          "aria-label preserved"
+        ]
+      }
+    },
+    {
+      "requirementId": "FR-07",
+      "title": "Remove Our Team Block",
+      "implementation": {
+        "files": [
+          "public/index.html",
+          "public/css/style.css",
+          "public/js/main.js"
+        ],
+        "steps": [
+          "Step 7.1: Remove team section HTML from index.html",
+          "Step 7.2: Remove team CSS rules (.team, .team__*, .our-team)",
+          "Step 7.3: Remove any team-related JS from main.js",
+          "Step 7.4: Check footer/nav for team links - remove/update",
+          "Step 7.5: Verify layout flows naturally, no broken anchors"
+        ],
+        "tests": [
+          "test-team-removal"
+        ],
+        "acceptanceCriteria": [
+          "Entire team section removed",
+          "No broken anchor links",
+          "Layout flows naturally",
+          "Orphaned CSS/JS removed"
+        ]
+      }
+    },
+    {
+      "requirementId": "FR-08",
+      "title": "Build UK Visa Workshop Page",
+      "implementation": {
+        "files": [
+          "public/uk-visa-workshop.html",
+          "public/index.html",
+          "public/css/style.css",
+          "public/js/uk-workshop.js",
+          "public/sitemap.xml",
+          "src/index.js"
+        ],
+        "steps": [
+          "Step 8.1: Create uk-visa-workshop.html from privacy.html template",
+          "Step 8.2: Configure head (title, meta, canonical, OG, no noindex)",
+          "Step 8.3: Hero section with title, subtitle, badges, CTA",
+          "Step 8.4: What's included section (5 bullets from TZ)",
+          "Step 8.5: Event details section (date, time, duration, format, price)",
+          "Step 8.6: Registration form (name, phone, telegram, consent, honeypot)",
+          "Step 8.7: Disclaimer (informational, no visa guarantee)",
+          "Step 8.8: Footer with 'На головну' link",
+          "Step 8.9: Create uk-workshop.js with WORKSHOP config object",
+          "Step 8.10: Form validation (client + server, honeypot, duplicate protection)",
+          "Step 8.11: Success message per TZ",
+          "Step 8.12: Homepage banner with uk-workshop- prefixed classes, auto-hide after 2026-12-22",
+          "Step 8.13: Update Worker to handle formType: 'workshop'",
+          "Step 8.14: Add /uk-visa-workshop to sitemap.xml",
+          "Step 8.15: Desktop 2-col, mobile 1-col via CSS"
+        ],
+        "tests": [
+          "test-workshop-page"
+        ],
+        "acceptanceCriteria": [
+          "Page at /uk-visa-workshop with all sections",
+          "Hero banner on homepage first screen",
+          "Registration form with 4 fields + honeypot",
+          "Client validation + server validation",
+          "Telegram message format matches TZ",
+          "Bot token not in browser code",
+          "Success message per TZ",
+          "Duplicate protection",
+          "Desktop 2-col, mobile 1-col",
+          "uk-workshop- prefixed classes",
+          "Added to sitemap.xml"
+        ]
+      }
+    },
+    {
+      "requirementId": "FR-09",
+      "title": "Fix Russian Text on Privacy Page + Confidentiality Clause",
+      "implementation": {
+        "files": [
+          "public/privacy.html"
+        ],
+        "steps": [
+          "Step 9.1: Fix 'базы даних' → 'бази даних'",
+          "Step 9.2: Add confidentiality clause after section 2.1",
+          "Step 9.3: Add workshop data collection to section 2.1",
+          "Step 9.4: Update 'Останнє оновлення' to 2026-12-13",
+          "Step 9.5: Scan/fix Russian in all HTML + sitemap.xml (per Q-06)",
+          "Step 9.6: Verify no email field contradiction"
+        ],
+        "tests": [
+          "test-privacy-fixes"
+        ],
+        "acceptanceCriteria": [
+          "базы даних → бази даних",
+          "Confidentiality clause added after 2.1",
+          "Workshop data collection added to 2.1",
+          "Last updated date current",
+          "No email collection contradiction"
+        ]
+      }
+    },
+    {
+      "requirementId": "FR-10",
+      "title": "Full Site Russian Content Audit",
+      "implementation": {
+        "files": [
+          "public/index.html",
+          "public/privacy.html",
+          "public/terms.html",
+          "public/404.html",
+          "public/js/main.js",
+          "public/css/style.css",
+          "public/manifest.json",
+          "public/sitemap.xml",
+          "public/uk-visa-workshop.html"
+        ],
+        "steps": [
+          "Step 9.5 (from FR-09): Scan all HTML + sitemap.xml for Russian content",
+          "Step 9.6 (from FR-09): Fix any Russian user-visible strings"
+        ],
+        "tests": [
+          "test-russian-audit"
+        ],
+        "acceptanceCriteria": [
+          "All files scanned for Russian content",
+          "All Russian user-visible strings translated to Ukrainian",
+          "Technical identifiers unchanged"
+        ]
+      }
+    }
+  ],
+  "nonFunctionalTraceability": [
+    {
+      "requirementId": "NFR-01",
+      "title": "Performance",
+      "verifiedBy": "Lighthouse mobile audit post-deploy"
+    },
+    {
+      "requirementId": "NFR-02",
+      "title": "Accessibility",
+      "verifiedBy": "axe-core + manual contrast check both themes"
+    },
+    {
+      "requirementId": "NFR-03",
+      "title": "Security",
+      "verifiedBy": "Code review: no token in client, honeypot present, CSP intact"
+    },
+    {
+      "requirementId": "NFR-04",
+      "title": "Maintainability",
+      "verifiedBy": "Code review: uk-workshop- prefix, WORKSHOP config, CSS variables"
+    },
+    {
+      "requirementId": "NFR-05",
+      "title": "SEO",
+      "verifiedBy": "Rich Results Test, sitemap.xml validation, meta/OG check"
+    }
+  ]
+}
