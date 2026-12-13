@@ -1,6 +1,9 @@
 {
   "name": "terrakot-in-ua",
   "private": true,
-  "scripts": { "deploy": "wrangler deploy" },
+  "scripts": {
+    "build": "echo 'No build step required - static assets served directly'",
+    "deploy": "wrangler deploy"
+  },
   "devDependencies": { "wrangler": "^4" }
 }
