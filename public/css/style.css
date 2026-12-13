@@ -107,7 +107,7 @@
 
   /* Adjust brand red for dark mode contrast */
   --brand-primary: #FF3333;
-  --brand-primary-hover: #FF5555;
+  --brand-primary-hover: #CC0000;
   --brand-primary-light: #FF3333;
   --brand-accent: #FF3333;
 }
@@ -267,6 +267,26 @@ p { margin-bottom: var(--space-md); }
 }
 .uk-workshop-banner svg {
   flex-shrink: 0;
+  pointer-events: none;
+}
+.uk-workshop-banner span {
+  pointer-events: auto;
+}
+
+/* Dark mode adjustments for buttons */
+@media (prefers-color-scheme: dark) {
+  .btn--secondary:hover {
+    background: var(--brand-primary);
+    color: var(--brand-white);
+    border-color: var(--brand-primary);
+  }
+  .btn--outline:hover {
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+  }
+  .uk-workshop-banner:hover {
+    background: var(--brand-burgundy);
+  }
 }
 
 /* Sections */
