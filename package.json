@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "build": "echo 'No build step required - static assets served directly'",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "deploy:git": "powershell -ExecutionPolicy Bypass -File deploy.ps1",
+    "deploy:git:msg": "powershell -ExecutionPolicy Bypass -File deploy.ps1 -Message"
   },
   "devDependencies": { "wrangler": "^4" }
 }
