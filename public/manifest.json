@@ -4,8 +4,8 @@
   "description": "Професійні консультації з віз до США, UK, Канади, Сингапуру, країн Шенгену. 10+ років досвіду.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fafafa",
-  "theme_color": "#0d9488",
+  "background_color": "#FFFFFF",
+  "theme_color": "#CF0000",
   "orientation": "portrait-primary",
   "icons": [
     {
