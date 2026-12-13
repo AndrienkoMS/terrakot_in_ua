@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420" fill="none">
+  <defs>
+    <linearGradient id="bgGrad1" x1="0" y1="0" x2="560" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F5F5"/>
+      <stop offset="100%" stop-color="#E8E8E8"/>
+    </linearGradient>
+    <linearGradient id="diagGrad1" x1="0" y1="420" x2="560" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CF0000" stop-opacity="0.12"/>
+      <stop offset="50%" stop-color="#CF0000" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#CF0000" stop-opacity="0.12"/>
+    </linearGradient>
+    <pattern id="grid1" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#CF0000" stroke-opacity="0.06" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="560" height="420" fill="url(#bgGrad1)"/>
+  <rect width="560" height="420" fill="url(#diagGrad1)"/>
+  <rect width="560" height="420" fill="url(#grid1)"/>
+
+  <!-- Diagonal geometric motif from brand guidelines -->
+  <g opacity="0.15">
+    <path d="M-50,470 L200,220 L300,320 L50,570 Z" fill="#CF0000" transform="rotate(-15 150 350)"/>
+    <path d="M400,100 L560,260 L460,360 L300,200 Z" fill="#CF0000" transform="rotate(-15 450 200)"/>
+    <path d="M500,-50 L650,100 L550,200 L400,50 Z" fill="#CF0000" transform="rotate(-15 500 100)"/>
+  </g>
+
+  <!-- Consultation table -->
+  <g transform="translate(80, 180)">
+    <!-- Table top -->
+    <path d="M0,0 L300,0 L320,40 L-20,40 Z" fill="#FFFFFF" stroke="#E8E8E8" stroke-width="1.5"/>
+    <path d="M10,10 L290,10" stroke="#CF0000" stroke-width="2" stroke-dasharray="8,4" opacity="0.4"/>
+
+    <!-- Table legs -->
+    <rect x="20" y="40" width="8" height="120" fill="#111111" opacity="0.6"/>
+    <rect x="272" y="40" width="8" height="120" fill="#111111" opacity="0.6"/>
+
+    <!-- Documents on table -->
+    <rect x="30" y="20" width="80" height="110" fill="#FFFFFF" stroke="#E8E8E8" stroke-width="1" rx="4"/>
+    <rect x="40" y="30" width="60" height="8" fill="#CF0000" rx="2"/>
+    <rect x="40" y="45" width="50" height="4" fill="#999999" rx="2" opacity="0.5"/>
+    <rect x="40" y="55" width="55" height="4" fill="#999999" rx="2" opacity="0.5"/>
+    <rect x="40" y="65" width="45" height="4" fill="#999999" rx="2" opacity="0.5"/>
+    <rect x="40" y="75" width="50" height="4" fill="#999999" rx="2" opacity="0.5"/>
+
+    <rect x="130" y="15" width="90" height="120" fill="#FFFFFF" stroke="#E8E8E8" stroke-width="1" rx="4"/>
+    <rect x="140" y="25" width="70" height="8" fill="#111111" rx="2"/>
+    <rect x="140" y="40" width="60" height="4" fill="#999999" rx="2" opacity="0.5"/>
+    <rect x="140" y="50" width="65" height="4" fill="#999999" rx="2" opacity="0.5"/>
+    <rect x="140" y="60" width="55" height="4" fill="#999999" rx="2" opacity="0.5"/>
+    <rect x="140" y="70" width="60" height="4" fill="#999999" rx="2" opacity="0.5"/>
+    <rect x="140" y="80" width="70" height="4" fill="#999999" rx="2" opacity="0.5"/>
+    <rect x="140" y="90" width="50" height="4" fill="#999999" rx="2" opacity="0.5"/>
+
+    <rect x="240" y="25" width="50" height="70" fill="#F5F5F5" stroke="#E8E8E8" stroke-width="1" rx="4"/>
+    <rect x="250" y="35" width="30" height="30" fill="#CF0000" rx="4" opacity="0.2"/>
+    <circle cx="265" cy="50" r="8" fill="#CF0000" opacity="0.3"/>
+
+    <!-- Laptop -->
+    <rect x="30" y="160" width="180" height="8" fill="#111111" rx="2"/>
+    <rect x="40" y="90" width="160" height="75" fill="#111111" rx="6"/>
+    <rect x="50" y="100" width="140" height="55" fill="#0A0A0A" rx="4"/>
+    <rect x="60" y="110" width="120" height="30" fill="#CF0000" rx="2" opacity="0.15"/>
+    <rect x="60" y="110" width="80" height="6" fill="#CF0000" rx="2" opacity="0.3"/>
+    <rect x="60" y="120" width="100" height="4" fill="#FFFFFF" rx="1" opacity="0.3"/>
+    <rect x="60" y="130" width="70" height="4" fill="#FFFFFF" rx="1" opacity="0.2"/>
+
+    <!-- Passport / document in hand -->
+    <g transform="translate(230, 100)">
+      <rect x="0" y="0" width="50" height="70" fill="#111111" rx="4"/>
+      <rect x="5" y="5" width="40" height="15" fill="#CF0000" rx="2"/>
+      <text x="25" y="16" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="700" font-family="system-ui">UK</text>
+      <rect x="10" y="25" width="30" height="2" fill="#FFFFFF" opacity="0.3" rx="1"/>
+      <rect x="10" y="30" width="25" height="2" fill="#FFFFFF" opacity="0.2" rx="1"/>
+      <rect x="10" y="35" width="30" height="2" fill="#FFFFFF" opacity="0.2" rx="1"/>
+      <rect x="10" y="45" width="30" height="15" fill="#FFFFFF" opacity="0.1" rx="2"/>
+    </g>
+  </g>
+
+  <!-- Consultant figure (left) -->
+  <g transform="translate(100, 100)">
+    <!-- Head -->
+    <circle cx="0" cy="-20" r="22" fill="#F5F5F5" stroke="#E8E8E8" stroke-width="1.5"/>
+    <ellipse cx="-6" cy="-24" rx="3" ry="2" fill="#111111"/>
+    <ellipse cx="6" cy="-24" rx="3" ry="2" fill="#111111"/>
+    <path d="M-6,-12 Q0,-8 6,-12" stroke="#111111" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+    <!-- Body -->
+    <path d="M-20,10 Q-20,40 0,50 Q20,40 20,10" fill="#111111" opacity="0.8"/>
+    <path d="M-15,15 L-25,40" stroke="#111111" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+    <path d="M15,15 L25,40" stroke="#111111" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+    <circle cx="-25" cy="40" r="4" fill="#F5F5F5"/>
+    <circle cx="25" cy="40" r="4" fill="#F5F5F5"/>
+
+    <!-- Pointing gesture -->
+    <path d="M20,10 L45,0" stroke="#111111" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+    <path d="M45,0 L40,-10" stroke="#111111" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+    <path d="M45,0 L40,10" stroke="#111111" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- Client figure (right) -->
+  <g transform="translate(380, 120)">
+    <!-- Head -->
+    <circle cx="0" cy="-20" r="22" fill="#F5F5F5" stroke="#E8E8E8" stroke-width="1.5"/>
+    <ellipse cx="-6" cy="-24" rx="3" ry="2" fill="#111111"/>
+    <ellipse cx="6" cy="-24" rx="3" ry="2" fill="#111111"/>
+    <path d="M-5,-14 Q0,-11 5,-14" stroke="#111111" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+    <!-- Body -->
+    <path d="M-20,10 Q-20,40 0,50 Q20,40 20,10" fill="#CF0000" opacity="0.9"/>
+    <path d="M-15,15 L-30,35" stroke="#CF0000" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+    <path d="M15,15 L35,30" stroke="#CF0000" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+    <circle cx="-30" cy="35" r="4" fill="#F5F5F5"/>
+    <circle cx="35" cy="30" r="4" fill="#F5F5F5"/>
+
+    <!-- Holding document -->
+    <g transform="translate(35, 25)">
+      <rect x="0" y="0" width="45" height="60" fill="#FFFFFF" stroke="#E8E8E8" stroke-width="1.5" rx="3"/>
+      <rect x="5" y="5" width="35" height="12" fill="#CF0000" rx="2"/>
+      <rect x="10" y="22" width="25" height="2" fill="#111111" opacity="0.3" rx="1"/>
+      <rect x="10" y="28" width="20" height="2" fill="#111111" opacity="0.3" rx="1"/>
+      <rect x="10" y="34" width="25" height="2" fill="#111111" opacity="0.3" rx="1"/>
+      <rect x="10" y="42" width="25" height="15" fill="#111111" opacity="0.1" rx="2"/>
+    </g>
+  </g>
+
+  <!-- Decorative elements -->
+  <g opacity="0.08">
+    <circle cx="500" cy="50" r="80" fill="#CF0000"/>
+    <circle cx="50" cy="380" r="60" fill="#CF0000"/>
+    <rect x="450" y="350" width="120" height="2" fill="#CF0000" transform="rotate(-15 450 350)"/>
+    <rect x="450" y="360" width="80" height="2" fill="#CF0000" transform="rotate(-15 450 360)"/>
+  </g>
+</svg>

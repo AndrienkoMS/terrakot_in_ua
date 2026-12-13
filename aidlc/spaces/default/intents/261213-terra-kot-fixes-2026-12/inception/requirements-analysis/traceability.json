@@ -1,0 +1,248 @@
+{
+  "version": "1.0",
+  "intent": "261213-terra-kot-fixes-2026-12",
+  "stage": "requirements-analysis",
+  "generated": "2026-12-13T14:30:00Z",
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "Light/Dark Theme System with Brand Colors",
+      "type": "functional",
+      "priority": "must",
+      "source": ["initial-request#1", "brand-guidelines§2-4"],
+      "upstream": [],
+      "downstream": ["code-generation:css-variables", "code-generation:theme-toggle", "code-generation:dark-mode-fixes"],
+      "artifacts": ["css/style.css", "public/index.html", "public/privacy.html", "public/terms.html", "public/404.html", "public/uk-visa-workshop.html"],
+      "testable": true,
+      "acceptanceCriteria": [
+        "CSS custom properties defined in :root for all 6 brand colors",
+        "Dark theme variables in [data-theme=dark] or @media (prefers-color-scheme: dark)",
+        "All components use CSS variables, no hardcoded HEX",
+        "Footer readable in dark mode",
+        "Theme persists via localStorage",
+        "Smooth transition, no flash"
+      ]
+    },
+    {
+      "id": "FR-02",
+      "title": "Fix Country Flag Emojis in Desktop Accordions",
+      "type": "functional",
+      "priority": "must",
+      "source": ["initial-request#2"],
+      "upstream": [],
+      "downstream": ["code-generation:accordion-fix"],
+      "artifacts": ["public/index.html", "public/css/style.css"],
+      "testable": true,
+      "acceptanceCriteria": [
+        "5 country flags display on desktop Chrome/Edge/Firefox",
+        "5 country flags display on mobile Safari/Chrome",
+        "No layout shift",
+        "Native emoji rendering"
+      ]
+    },
+    {
+      "id": "FR-03",
+      "title": "Hero Image Variants for Approval",
+      "type": "functional",
+      "priority": "must",
+      "source": ["initial-request#3", "brand-guidelines§11"],
+      "upstream": ["Q-02"],
+      "downstream": ["code-generation:hero-variants"],
+      "artifacts": ["public/images/hero-variant-1.svg", "public/images/hero-variant-2.svg", "public/images/hero-variant-3.svg", "public/index.html"],
+      "testable": true,
+      "acceptanceCriteria": [
+        "3 distinct SVG variants generated",
+        "Brand palette colors used",
+        "Diagonal geometric motifs from business cards",
+        "Professional travel/visa theme",
+        "Fit existing 560x420 layout",
+        "Client selects one for production"
+      ]
+    },
+    {
+      "id": "FR-04",
+      "title": "Logo Redraw per Brand Colors",
+      "type": "functional",
+      "priority": "must",
+      "source": ["initial-request#4", "brand-guidelines§6"],
+      "upstream": ["Q-03"],
+      "downstream": ["code-generation:logo-update"],
+      "artifacts": ["public/images/logo.svg", "public/images/logo-white.svg", "public/index.html", "public/privacy.html", "public/terms.html", "public/404.html", "public/uk-visa-workshop.html"],
+      "testable": true,
+      "acceptanceCriteria": [
+        "Source from inputs/logo/ used",
+        "Colors adapted to brand palette",
+        "Proportions preserved",
+        "No filters/shadows/effects",
+        "Works on light/dark backgrounds",
+        "SVG optimized, 44x44 header, 40x40 footer"
+      ]
+    },
+    {
+      "id": "FR-05",
+      "title": "Add 10+ Years Experience to Experts Block",
+      "type": "functional",
+      "priority": "must",
+      "source": ["initial-request#5"],
+      "upstream": ["Q-07"],
+      "downstream": ["code-generation:experts-text"],
+      "artifacts": ["public/index.html", "public/css/style.css"],
+      "testable": true,
+      "acceptanceCriteria": [
+        "Ukrainian text added to experts block",
+        "Styled consistently",
+        "Visible on all breakpoints"
+      ]
+    },
+    {
+      "id": "FR-06",
+      "title": "Replace Stomach SVG with Proper Telegram Icon",
+      "type": "functional",
+      "priority": "must",
+      "source": ["initial-request#6"],
+      "upstream": ["Q-08"],
+      "downstream": ["code-generation:telegram-icon"],
+      "artifacts": ["public/index.html", "public/privacy.html", "public/terms.html", "public/404.html", "public/uk-visa-workshop.html"],
+      "testable": true,
+      "acceptanceCriteria": [
+        "Standard Telegram paper-plane SVG",
+        "20x20, fill=currentColor",
+        "Matches LinkedIn icon style",
+        "aria-label preserved"
+      ]
+    },
+    {
+      "id": "FR-07",
+      "title": "Remove Our Team Block",
+      "type": "functional",
+      "priority": "must",
+      "source": ["initial-request#7"],
+      "upstream": [],
+      "downstream": ["code-generation:team-removal"],
+      "artifacts": ["public/index.html", "public/css/style.css", "public/js/main.js"],
+      "testable": true,
+      "acceptanceCriteria": [
+        "Entire team section removed",
+        "No broken anchor links",
+        "Layout flows naturally",
+        "Orphaned CSS/JS removed"
+      ]
+    },
+    {
+      "id": "FR-08",
+      "title": "Build UK Visa Workshop Page",
+      "type": "functional",
+      "priority": "must",
+      "source": ["initial-request#8", "workshop-tz"],
+      "upstream": ["Q-01", "Q-04", "Q-05"],
+      "downstream": ["code-generation:workshop-page", "code-generation:workshop-banner", "code-generation:workshop-form", "code-generation:telegram-integration"],
+      "artifacts": [
+        "public/uk-visa-workshop.html",
+        "public/index.html",
+        "public/css/style.css",
+        "public/js/uk-workshop.js",
+        "public/sitemap.xml",
+        "src/index.js"
+      ],
+      "testable": true,
+      "acceptanceCriteria": [
+        "Page at /uk-visa-workshop with all sections",
+        "Hero banner on homepage first screen",
+        "Registration form with 4 fields + honeypot",
+        "Client validation + server validation",
+        "Telegram message format matches TZ",
+        "Bot token not in browser code",
+        "Success message per TZ",
+        "Duplicate protection",
+        "Desktop 2-col, mobile 1-col",
+        "uk-workshop- prefixed classes",
+        "Added to sitemap.xml"
+      ]
+    },
+    {
+      "id": "FR-09",
+      "title": "Fix Russian Text on Privacy Page + Confidentiality Clause",
+      "type": "functional",
+      "priority": "must",
+      "source": ["initial-request#9", "workshop-tz§8"],
+      "upstream": ["Q-06"],
+      "downstream": ["code-generation:privacy-fixes"],
+      "artifacts": ["public/privacy.html"],
+      "testable": true,
+      "acceptanceCriteria": [
+        "базы даних → бази даних",
+        "Confidentiality clause added after 2.1",
+        "Workshop data collection added to 2.1",
+        "Last updated date current",
+        "No email collection contradiction"
+      ]
+    },
+    {
+      "id": "FR-10",
+      "title": "Full Site Russian Content Audit",
+      "type": "functional",
+      "priority": "should",
+      "source": ["initial-request#9"],
+      "upstream": ["Q-06"],
+      "downstream": ["code-generation:russian-audit"],
+      "artifacts": ["public/index.html", "public/privacy.html", "public/terms.html", "public/404.html", "public/js/main.js", "public/css/style.css", "public/manifest.json", "public/sitemap.xml", "public/uk-visa-workshop.html"],
+      "testable": true,
+      "acceptanceCriteria": [
+        "All files scanned for Russian content",
+        "All Russian user-visible strings translated to Ukrainian",
+        "Technical identifiers unchanged"
+      ]
+    }
+  ],
+  "nonFunctionalRequirements": [
+    {
+      "id": "NFR-01",
+      "title": "Performance",
+      "type": "performance",
+      "requirements": ["Lighthouse mobile >= 90 all categories", "No new heavy libraries", "Hero variants <= 50KB each SVG"]
+    },
+    {
+      "id": "NFR-02",
+      "title": "Accessibility",
+      "type": "accessibility",
+      "requirements": ["WCAG 2.1 AA", "Visible focus states", "Sufficient contrast both themes", "ARIA labels preserved", "Touch targets >= 44px"]
+    },
+    {
+      "id": "NFR-03",
+      "title": "Security",
+      "type": "security",
+      "requirements": ["No bot token in client code", "Honeypot on workshop form", "Server-side validation", "CSP headers maintained", "No personal data in localStorage/cookies"]
+    },
+    {
+      "id": "NFR-04",
+      "title": "Maintainability",
+      "type": "maintainability",
+      "requirements": ["uk-workshop- prefixed classes", "Workshop config in single JS object", "Brand colors via CSS variables", "No framework dependencies"]
+    },
+    {
+      "id": "NFR-05",
+      "title": "SEO",
+      "type": "seo",
+      "requirements": ["Workshop page indexable", "Proper meta tags + OG", "Sitemap.xml updated", "Canonical URLs correct", "JSON-LD valid"]
+    }
+  ],
+  "assumptions": [
+    {"id": "A-01", "description": "inputs/logo/ contains usable logo source files"},
+    {"id": "A-02", "description": "Existing /api/contact Worker handles workshop submissions"},
+    {"id": "A-03", "description": "Cloudflare routing supports /uk-visa-workshop clean URL"},
+    {"id": "A-04", "description": "Brand Guidelines §6 means adapt colors only, not redesign"},
+    {"id": "A-05", "description": "Workshop date 2026-12-22 fixed; banner auto-hide optional"},
+    {"id": "A-06", "description": "No email field for workshop form"},
+    {"id": "A-07", "description": "Current CSS in css/style.css is single source for component styles"}
+  ],
+  "openQuestions": [
+    {"id": "Q-01", "description": "Theme toggle: user-controllable or system-preference only?"},
+    {"id": "Q-02", "description": "Hero variants imagery direction?"},
+    {"id": "Q-03", "description": "Logo source format at inputs/logo/?"},
+    {"id": "Q-04", "description": "Workshop form: reuse /api/contact or separate endpoint?"},
+    {"id": "Q-05", "description": "Banner post-2026-12-22 behavior?"},
+    {"id": "Q-06", "description": "Russian audit scope: all files or legal only?"},
+    {"id": "Q-07", "description": "10+ years text exact placement and phrasing?"},
+    {"id": "Q-08", "description": "Telegram icon style: standard or group variant?"}
+  ]
+}

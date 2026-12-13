@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d9488">
+  <meta name="theme-color" content="#CF0000">
   <title>TerraKot — Візи, подорожі, перетин кордону. Консультації та повний супровід</title>
   <meta name="description" content="TerraKot — професійні консультації з віз до США, Великої Британії, Канади, Сингапуру, країн Шенгену. 10+ років досвіду. Разова консультація $100, повний супровід $200. Організація подорожей.">
   <meta name="robots" content="index, follow">
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://api.telegram.org">
   <link rel="dns-prefetch" href="https://api.telegram.org">
   <link rel="stylesheet" href="/css/style.css">
-  <link rel="icon" type="image/svg+xml" href="/images/logo-white.svg">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.svg">
   <link rel="manifest" href="/manifest.json">
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_CF_ANALYTICS_TOKEN"}'></script>
@@ -54,7 +54,7 @@
       "https://www.linkedin.com/in/anna-kotliarenko-627591275/"
     ],
     "knowsAbout": ["Visa consultation", "Travel planning", "Border crossing", "USA visa", "UK visa", "Canada visa", "Schengen visa", "Singapore visa"],
-    "logo": "https://terrakot.in.ua/images/logo-white.svg",
+    "logo": "https://terrakot.in.ua/images/logo.svg",
     "image": "https://terrakot.in.ua/images/og-home.svg"
   }
   </script>
@@ -103,7 +103,7 @@
   <header class="header" role="banner">
     <div class="container header__inner">
       <a href="/" class="header__logo" aria-label="TerraKot — головна">
-        <img src="/images/logo-white.svg" alt="" class="header__logo-img" width="44" height="44">
+        <img src="/images/logo.svg" alt="" class="header__logo-img" width="44" height="44">
         <span class="header__logo-text">TerraKot</span>
       </a>
       <nav class="header__nav" aria-label="Основна навігація">
@@ -149,6 +149,15 @@
       <div class="hero__bg-pattern"></div>
       <div class="container hero__content">
         <div class="hero__text">
+          <!-- Workshop banner -->
+          <a href="/uk-visa-workshop" class="uk-workshop-banner" aria-label="UK VISA Workshop 22 грудня 2026">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>🎓 Онлайн-воркшоп: UK VISA від анкети до подачі · 22 грудня 2026 →</span>
+          </a>
           <span class="hero__badge">10+ років досвіду</span>
           <h1 id="hero-title" class="hero__title">Візи, подорожі, перетин кордону — <span>без стресу</span></h1>
           <p class="hero__description">Професійні консультації та повний супровід з віз до США, Великої Британії, Канади, Сингапуру та країн Шенгену. Допомога з організацією подорожей будь-якої складності.</p>
@@ -177,9 +186,9 @@
         </div>
         <div class="hero__visual">
           <picture>
-            <source type="image/avif" srcset="/images/hero-consultation.avif" width="560" height="420">
-            <source type="image/webp" srcset="/images/hero-consultation.webp" width="560" height="420">
-            <img src="/images/hero-consultation.svg" alt="Ірина на консультації з клієнтом" class="hero__image" width="560" height="420" loading="eager" fetchpriority="high">
+            <source type="image/avif" srcset="/images/hero-variant-1.avif" width="560" height="420">
+            <source type="image/webp" srcset="/images/hero-variant-1.webp" width="560" height="420">
+            <img src="/images/hero-variant-1.svg" alt="Ірина на консультації з клієнтом" class="hero__image" width="560" height="420" loading="eager" fetchpriority="high">
           </picture>
         </div>
       </div>
@@ -314,34 +323,62 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Team -->
-        <div class="team" style="margin-top: var(--space-3xl);">
-          <header class="section__header" style="margin-bottom: var(--space-xl);">
-            <h3 class="section__title">Наша команда</h3>
-          </header>
-          <div class="team" style="display: grid; grid-template-columns: 1fr; gap: var(--space-lg);">
-            <article class="team-card">
+    <!-- Experts -->
+    <section id="experts" class="section" aria-labelledby="experts-title">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__tag">Наша команда</span>
+          <h2 id="experts-title" class="section__title">Експерти, які супроводжують вас</h2>
+          <p class="section__description">Кожен клієнт отримує персонального експерта. Ми не делегуємо кейси стажерам — працюємо особисто від консультації до результату.</p>
+        </header>
+        <div class="experts">
+          <!-- Iryna -->
+          <article class="expert-card">
+            <div class="expert-card__image">
               <picture>
                 <source type="image/avif" srcset="/images/iryna.avif" width="280" height="280">
                 <source type="image/webp" srcset="/images/iryna.webp" width="280" height="280">
-                <img src="/images/iryna.svg" alt="Ірина — візова експерт" class="team-card__image" loading="lazy" width="280" height="280">
+                <img src="/images/iryna.svg" alt="Ірина Котляренко — візова експерт" loading="lazy" width="280" height="280">
               </picture>
-              <h3 class="team-card__name">Ірина</h3>
-              <p class="team-card__role">Візова експерт, засновниця TerraKot</p>
-              <p class="team-card__bio">Понад 10 років у сфері міжнародних подорожей, travel management та візової підтримки. Спеціалізується на візах до США, UK, Канади, Сингапуру, країн Шенгену. Автор матеріалів про перетин кордону, EES систему, біометрію.</p>
-            </article>
-            <article class="team-card">
+            </div>
+            <div class="expert-card__content">
+              <h3 class="expert-card__name">Ірина Котляренко</h3>
+              <p class="expert-card__role">Візова експерт, засновниця TerraKot</p>
+              <p class="expert-card__bio">10+ років досвіду у візовій підтримці США, UK, Канада, Шенген, Сингапур. Спеціалізується на складних кейсах, відмовах та апеляціях. Автор методики «Візова стратегія» — системного підходу до підготовки документів, що максимізує шанси на успіх.</p>
+              <ul class="expert-card__specialties" aria-label="Спеціалізація">
+                <li>Візи USA (B1/B2, F1, J1, H1B)</li>
+                <li>UK Standard Visitor (6 міс / 2-10 років)</li>
+                <li>Канада (Visitor, Study, Work)</li>
+                <li>Шенген / Країни ЄС</li>
+                <li>Сингапур</li>
+              </ul>
+            </div>
+          </article>
+          <!-- Anna -->
+          <article class="expert-card">
+            <div class="expert-card__image">
               <picture>
                 <source type="image/avif" srcset="/images/anna.avif" width="280" height="280">
                 <source type="image/webp" srcset="/images/anna.webp" width="280" height="280">
-                <img src="/images/anna.svg" alt="Анна — тревел-менеджер" class="team-card__image" loading="lazy" width="280" height="280">
+                <img src="/images/anna.svg" alt="Анна Котляренко — travel manager" loading="lazy" width="280" height="280">
               </picture>
-              <h3 class="team-card__name">Анна</h3>
-              <p class="team-card__role">Тревел-менеджер (Sigma Software)</p>
-              <p class="team-card__bio">Великий досвід планування власних подорожей та організації поїздок у будь-який куточок світу. Допомагає з бронюванням авіаквитків, залізничних квитків, житла, страхування та складання складних маршрутів.</p>
-            </article>
-          </div>
+            </div>
+            <div class="expert-card__content">
+              <h3 class="expert-card__name">Анна Котляренко</h3>
+              <p class="expert-card__role">Travel Manager, Sigma Software</p>
+              <p class="expert-card__bio">Досвідчена travel manager з корпоративним бекграундом (Sigma Software). Організовує складні багатокраїнні маршрути, групові поїздки, виїзди на конференції. Відповідає за логістику: авіаквитки, залізниця, трансфери, житло, страхування, підтримка 24/7 в дорозі.</p>
+              <ul class="expert-card__specialties" aria-label="Спеціалізація">
+                <li>Організація подорожей будь-якої складності</li>
+                <li>Корпоративні та групові поїздки</li>
+                <li>Авіа / залізниця / трансфери</li>
+                <li>Підбір житла та страхування</li>
+                <li>Підтримка в дорозі 24/7</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -496,7 +533,7 @@
               </a>
               <a href="https://t.me/+8NzVRjpu8pw1NTJi" target="_blank" rel="noopener" class="contact-method">
                 <div class="contact-method__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M11.944 2A9.956 9.956 0 002 11.944C2 16.453 5.421 20.07 9.598 21.323c.186.056.253.125.34.213.15.15.22.361.14.528l-.308 1.485c-.073.33.166.617.477.516a51.499 51.499 0 002.589-.849c2.052-1.286 3.604-2.951 4.713-4.69a9.925 9.925 0 00-1.425-4.144c-.11-.18-.243-.306-.4-.306-.192 0-.413.105-.48.272a6.183 6.183 0 00-1.691 2.538c-.083.166-.042.36.041.474.16.203.605.683 1.177 1.293.272.288.546.533.822.737.19.14.376.225.562.225.198 0 .38-.1.532-.265a2.72 2.72 0 00.823-1.155c.176-.32.26-.655.26-.985 0-.275-.07-.52-.19-.723l-.558-.963c.597-.38 1.06-.962 1.379-1.581a7.01 7.01 0 00-.013-3.998 9.86 9.86 0 00-5.331-1.55 9.864 9.864 0 00-3.203.736c-.45.203-.807.466-1.07.797-.23.285-.382.597-.447.935-.06.333.03.65.24.93.16.22.37.35.59.374.253.028.504-.063.723-.255l1.527-1.275a4.445 4.445 0 01-.4-.992c-.108-.4-.165-.805-.165-1.204 0-1.248.652-2.36 1.718-2.95.955-.52 2.09-.765 3.174-.765.75 0 1.507.12 2.167.337.57.19 1.09.47 1.48.82.156.14.29.263.4.36.187.17.327.362.41.553.092.213.105.436.05.647-.047.18-.133.348-.288.473-.345.28-.713.52-1.15.52-.39 0-.748-.11-1.042-.32-.268-.18-.48-.365-.623-.567a2.177 2.177 0 01-.42-.795l-.16-1.089c.745-.247 1.406-.62 1.947-1.08.52-.43.92-.91 1.19-1.41.24-.44.34-.89.26-1.33-.076-.41-.27-.79-.56-1.104-.33-.34-.72-.58-1.12-.7-.71-.21-1.433-.27-2.166-.27-.92 0-1.808.15-2.602.42-.63.21-1.19.5-1.67.868-.43.34-.77.74-.99 1.17-.23.47-.365.99-.365 1.524 0 .697.22 1.36.63 1.912.42.56.945.98 1.52 1.24.68.3 1.42.375 2.145.375.45 0 .89-.04 1.297-.118.41-.078.8-.18 1.16-.31.57-.21 1.09-.49 1.46-.84.39-.37.69-.78.86-1.21.23-.58.26-1.17.1-1.71l-.16-.63c.754-.317 1.35-.795 1.77-1.41.384-.556.568-1.166.568-1.802 0-.468-.102-.91-.293-1.31-.206-.44-.512-.795-.89-1.04-.356-.234-.753-.34-1.15-.34-.675 0-1.33.166-1.934.487l-.007.008z"></path></svg>
+                  <img src="/images/telegram-icon.svg" alt="" width="24" height="24" loading="lazy">
                 </div>
                 <div class="contact-method__content">
                   <span class="contact-method__label">Telegram</span>
@@ -506,7 +543,7 @@
             </div>
             <div class="contact__social">
               <a href="https://t.me/+8NzVRjpu8pw1NTJi" target="_blank" rel="noopener" class="contact__social-link" aria-label="Telegram канал TerraKot">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M11.944 2A9.956 9.956 0 002 11.944C2 16.453 5.421 20.07 9.598 21.323c.186.056.253.125.34.213.15.15.22.361.14.528l-.308 1.485c-.073.33.166.617.477.516a51.499 51.499 0 002.589-.849c2.052-1.286 3.604-2.951 4.713-4.69a9.925 9.925 0 00-1.425-4.144c-.11-.18-.243-.306-.4-.306-.192 0-.413.105-.48.272a6.183 6.183 0 00-1.691 2.538c-.083.166-.042.36.041.474.16.203.605.683 1.177 1.293.272.288.546.533.822.737.19.14.376.225.562.225.198 0 .38-.1.532-.265a2.72 2.72 0 00.823-1.155c.176-.32.26-.655.26-.985 0-.275-.07-.52-.19-.723l-.558-.963c.597-.38 1.06-.962 1.379-1.581a7.01 7.01 0 00-.013-3.998 9.86 9.86 0 00-5.331-1.55 9.864 9.864 0 00-3.203.736c-.45.203-.807.466-1.07.797-.23.285-.382.597-.447.935-.06.333.03.65.24.93.16.22.37.35.59.374.253.028.504-.063.723-.255l1.527-1.275a4.445 4.445 0 01-.4-.992c-.108-.4-.165-.805-.165-1.204 0-1.248.652-2.36 1.718-2.95.955-.52 2.09-.765 3.174-.765.75 0 1.507.12 2.167.337.57.19 1.09.47 1.48.82.156.14.29.263.4.36.187.17.327.362.41.553.092.213.105.436.05.647-.047.18-.133.348-.288.473-.345.28-.713.52-1.15.52-.39 0-.748-.11-1.042-.32-.268-.18-.48-.365-.623-.567a2.177 2.177 0 01-.42-.795l-.16-1.089c.745-.247 1.406-.62 1.947-1.08.52-.43.92-.91 1.19-1.41.24-.44.34-.89.26-1.33-.076-.41-.27-.79-.56-1.104-.33-.34-.72-.58-1.12-.7-.71-.21-1.433-.27-2.166-.27-.92 0-1.808.15-2.602.42-.63.21-1.19.5-1.67.868-.43.34-.77.74-.99 1.17-.23.47-.365.99-.365 1.524 0 .697.22 1.36.63 1.912.42.56.945.98 1.52 1.24.68.3 1.42.375 2.145.375.45 0 .89-.04 1.297-.118.41-.078.8-.18 1.16-.31.57-.21 1.09-.49 1.46-.84.39-.37.69-.78.86-1.21.23-.58.26-1.17.1-1.71l-.16-.63c.754-.317 1.35-.795 1.77-1.41.384-.556.568-1.166.568-1.802 0-.468-.102-.91-.293-1.31-.206-.44-.512-.795-.89-1.04-.356-.234-.753-.34-1.15-.34-.675 0-1.33.166-1.934.487l-.007.008z"></path></svg>
+                <img src="/images/telegram-icon.svg" alt="" width="22" height="22" loading="lazy">
               </a>
               <a href="https://www.linkedin.com/in/irynakotliarenko/" target="_blank" rel="noopener" class="contact__social-link" aria-label="LinkedIn Ірини">
                 <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
@@ -557,13 +594,13 @@
       <div class="footer__grid">
         <div class="footer__brand">
           <a href="/" class="footer__logo" aria-label="TerraKot — головна">
-            <img src="/images/logo-white.svg" alt="" class="footer__logo-img" width="40" height="40">
+            <img src="/images/logo.svg" alt="" class="footer__logo-img" width="40" height="40">
             <span class="footer__logo-text">TerraKot</span>
           </a>
           <p class="footer__description">Професійні консультації з віз та організація подорожей. 10+ років досвіду. Допомагаємо подорожувати без стресу.</p>
           <div class="footer__social">
             <a href="https://t.me/+8NzVRjpu8pw1NTJi" target="_blank" rel="noopener" class="footer__social-link" aria-label="Telegram канал TerraKot">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M11.944 2A9.956 9.956 0 002 11.944C2 16.453 5.421 20.07 9.598 21.323c.186.056.253.125.34.213.15.15.22.361.14.528l-.308 1.485c-.073.33.166.617.477.516a51.499 51.499 0 002.589-.849c2.052-1.286 3.604-2.951 4.713-4.69a9.925 9.925 0 00-1.425-4.144c-.11-.18-.243-.306-.4-.306-.192 0-.413.105-.48.272a6.183 6.183 0 00-1.691 2.538c-.083.166-.042.36.041.474.16.203.605.683 1.177 1.293.272.288.546.533.822.737.19.14.376.225.562.225.198 0 .38-.1.532-.265a2.72 2.72 0 00.823-1.155c.176-.32.26-.655.26-.985 0-.275-.07-.52-.19-.723l-.558-.963c.597-.38 1.06-.962 1.379-1.581a7.01 7.01 0 00-.013-3.998 9.86 9.86 0 00-5.331-1.55 9.864 9.864 0 00-3.203.736c-.45.203-.807.466-1.07.797-.23.285-.382.597-.447.935-.06.333.03.65.24.93.16.22.37.35.59.374.253.028.504-.063.723-.255l1.527-1.275a4.445 4.445 0 01-.4-.992c-.108-.4-.165-.805-.165-1.204 0-1.248.652-2.36 1.718-2.95.955-.52 2.09-.765 3.174-.765.75 0 1.507.12 2.167.337.57.19 1.09.47 1.48.82.156.14.29.263.4.36.187.17.327.362.41.553.092.213.105.436.05.647-.047.18-.133.348-.288.473-.345.28-.713.52-1.15.52-.39 0-.748-.11-1.042-.32-.268-.18-.48-.365-.623-.567a2.177 2.177 0 01-.42-.795l-.16-1.089c.745-.247 1.406-.62 1.947-1.08.52-.43.92-.91 1.19-1.41.24-.44.34-.89.26-1.33-.076-.41-.27-.79-.56-1.104-.33-.34-.72-.58-1.12-.7-.71-.21-1.433-.27-2.166-.27-.92 0-1.808.15-2.602.42-.63.21-1.19.5-1.67.868-.43.34-.77.74-.99 1.17-.23.47-.365.99-.365 1.524 0 .697.22 1.36.63 1.912.42.56.945.98 1.52 1.24.68.3 1.42.375 2.145.375.45 0 .89-.04 1.297-.118.41-.078.8-.18 1.16-.31.57-.21 1.09-.49 1.46-.84.39-.37.69-.78.86-1.21.23-.58.26-1.17.1-1.71l-.16-.63c.754-.317 1.35-.795 1.77-1.41.384-.556.568-1.166.568-1.802 0-.468-.102-.91-.293-1.31-.206-.44-.512-.795-.89-1.04-.356-.234-.753-.34-1.15-.34-.675 0-1.33.166-1.934.487l-.007.008z"></path></svg>
+              <img src="/images/telegram-icon.svg" alt="" width="20" height="20" loading="lazy">
             </a>
             <a href="https://www.linkedin.com/in/irynakotliarenko/" target="_blank" rel="noopener" class="footer__social-link" aria-label="LinkedIn Ірини">
               <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
@@ -607,7 +644,7 @@
         </div>
       </div>
       <div class="footer__bottom">
-        <p class="footer__copyright">&copy; 2024 TerraKot. Усі права захищені.</p>
+        <p class="footer__copyright">&copy; 2026 TerraKot. Усі права захищені.</p>
         <nav class="footer__legal" aria-label="Правова інформація">
           <a href="/privacy.html" class="footer__legal-link">Політика конфіденційності</a>
           <a href="/terms.html" class="footer__legal-link">Умови використання</a>
@@ -617,5 +654,17 @@
   </footer>
 
   <script src="/js/main.js" defer></script>
+  <script>
+    // Auto-hide workshop banner after 2026-12-22
+    (function() {
+      const banner = document.querySelector('.uk-workshop-banner');
+      if (banner) {
+        const workshopDate = new Date('2026-12-22T23:59:59');
+        if (new Date() > workshopDate) {
+          banner.style.display = 'none';
+        }
+      }
+    })();
+  </script>
 </body>
 </html>

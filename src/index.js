@@ -78,6 +78,17 @@ function validateContact(contact) {
   return { valid: true };
 }
 
+function validateWorkshopPhone(phone) {
+  if (!phone || !phone.trim()) {
+    return { valid: false, error: "Телефон обов'язковий" };
+  }
+  const cleaned = phone.trim().replace(/\D/g, '');
+  if (cleaned.length < 10 || cleaned.length > 12) {
+    return { valid: false, error: "Введіть коректний український номер телефону" };
+  }
+  return { valid: true };
+}
+
 async function handleContact(request, env) {
   if (request.method !== "POST") {
     return new Response("Method Not Allowed", { status: 405 });
@@ -110,15 +121,26 @@ async function handleContact(request, env) {
     return Response.json({ ok: false, error: "Невірний формат запиту" }, { status: 400 });
   }
 
-  const name = String(data.name || "").trim().slice(0, 100);
-  const contact = String(data.contact || "").trim().slice(0, 200);
-  const message = String(data.message || "").trim().slice(0, 2000);
+  const formType = data.formType || 'contact';
   const honeypot = String(data.website || "").trim(); // hidden field, humans leave it empty
 
   // If the honeypot is filled, it's a bot: pretend success and drop it.
   if (honeypot) {
     return Response.json({ ok: true });
   }
+
+  if (formType === 'workshop') {
+    return handleWorkshopRegistration(data, env, rateLimit);
+  }
+
+  // Default: original contact form
+  return handleContactForm(data, env, rateLimit);
+}
+
+async function handleContactForm(data, env, rateLimit) {
+  const name = String(data.name || "").trim().slice(0, 100);
+  const contact = String(data.contact || "").trim().slice(0, 200);
+  const message = String(data.message || "").trim().slice(0, 2000);
 
   // Server-side validation
   if (!name) {
@@ -172,6 +194,117 @@ async function handleContact(request, env) {
       body: JSON.stringify({
         chat_id: env.TELEGRAM_CHAT_ID,
         text,
+        disable_web_page_preview: true,
+      }),
+    }
+  );
+
+  if (!tg.ok) {
+    console.error("Telegram error:", await tg.text());
+    return Response.json(
+      { ok: false, error: "Не вдалося надіслати повідомлення" },
+      { status: 502 }
+    );
+  }
+
+  return Response.json({ ok: true }, {
+    headers: {
+      'X-RateLimit-Limit': '5',
+      'X-RateLimit-Remaining': String(rateLimit.remaining),
+      'X-RateLimit-Reset': String(Math.ceil(rateLimit.resetTime / 1000))
+    }
+  });
+}
+
+async function handleWorkshopRegistration(data, env, rateLimit) {
+  const name = String(data.name || "").trim().slice(0, 100);
+  const phone = String(data.phone || "").trim().slice(0, 50);
+  const telegram = String(data.telegram || "").trim().slice(0, 50);
+  const consent = Boolean(data.consent);
+  const workshopTitle = String(data.workshopTitle || "").trim().slice(0, 200);
+  const workshopDate = String(data.workshopDate || "").trim();
+
+  // Server-side validation
+  if (!name) {
+    return Response.json(
+      { ok: false, error: "Вкажіть ваше ім'я" },
+      { status: 400 }
+    );
+  }
+
+  if (name.length < 2) {
+    return Response.json(
+      { ok: false, error: "Ім'я занадто коротке" },
+      { status: 400 }
+    );
+  }
+
+  const phoneValidation = validateWorkshopPhone(phone);
+  if (!phoneValidation.valid) {
+    return Response.json(
+      { ok: false, error: phoneValidation.error },
+      { status: 400 }
+    );
+  }
+
+  // Telegram is optional, but if provided, validate format
+  if (telegram && !/^@?[\w.]{5,32}$/.test(telegram)) {
+    return Response.json(
+      { ok: false, error: "Невірний формат Telegram username" },
+      { status: 400 }
+    );
+  }
+
+  if (!consent) {
+    return Response.json(
+      { ok: false, error: "Необхідно погодитися з обробкою персональних даних" },
+      { status: 400 }
+    );
+  }
+
+  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
+    console.error("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID secret");
+    return Response.json(
+      { ok: false, error: "Форма тимчасово недоступна" },
+      { status: 500 }
+    );
+  }
+
+  // Build workshop registration message
+  const lines = [
+    '🇬🇧 <b>Реєстрація на воркшоп UK VISA</b>',
+    '',
+    `📋 <b>Воркшоп:</b> ${workshopTitle || 'UK VISA: від анкети до подачі'}`,
+    `📅 <b>Дата:</b> ${workshopDate ? new Date(workshopDate).toLocaleString('uk-UA', { timeZone: 'Europe/Kyiv' }) : '22 грудня 2026 (понеділок)'}`,
+    `🕖 <b>Час:</b> 19:00–20:30 (Київ)`,
+    `💰 <b>Вартість:</b> $20 у гривневому еквіваленті за курсом НБУ на день оплати`,
+    '',
+    `👤 <b>Ім'я:</b> ${name}`,
+    `📞 <b>Телефон:</b> ${phone}`,
+  ];
+
+  if (telegram) {
+    lines.push(`✈️ <b>Telegram:</b> ${telegram.startsWith('@') ? telegram : '@' + telegram}`);
+  }
+
+  lines.push(
+    '',
+    '✅ <b>Згода на обробку даних:</b> Так',
+    '',
+    '#воркшоп #UK #віза #реєстрація'
+  );
+
+  const text = lines.join('\n');
+
+  const tg = await fetch(
+    `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: env.TELEGRAM_CHAT_ID,
+        text,
+        parse_mode: "HTML",
         disable_web_page_preview: true,
       }),
     }

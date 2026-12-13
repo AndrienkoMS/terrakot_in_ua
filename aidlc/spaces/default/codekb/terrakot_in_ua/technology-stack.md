@@ -1,131 +1,264 @@
-# Technology Stack — terrakot_in_ua
+# Technology Stack — TerraKot
 
-## Runtime & Hosting
-| Layer | Technology | Version | Notes |
-|-------|------------|---------|-------|
-| **Platform** | Cloudflare Workers/Pages | — | V8 isolates, edge deployment |
-| **Worker Runtime** | Cloudflare Workers | — | ES modules, `fetch` API, KV/R2/D1 available |
-| **Static Assets** | Cloudflare Pages Assets | — | Served via `env.ASSETS.fetch()` |
+## Overview
 
-## Languages
-| Language | Version | Usage |
-|----------|---------|-------|
-| **JavaScript** | ES2022+ (ES modules) | Worker (`src/index.js`), Client (`public/js/main.js`) |
-| **HTML** | HTML5 | All pages (`public/*.html`) |
-| **CSS** | CSS3 (Custom Properties) | Design system (`public/css/style.css`) |
+TerraKot is a **zero-dependency, zero-build-step** static site + API worker deployed on Cloudflare Workers/Pages Free Plan. The stack prioritizes simplicity, performance, and zero operational cost.
 
-## Frontend (Client-Side)
-| Category | Technology | Details |
-|----------|------------|---------|
-| **Styling** | Vanilla CSS | Custom properties, mobile-first, dark mode, no framework |
-| **Icons** | Inline SVG | All icons embedded in HTML/CSS |
-| **Fonts** | System UI stack | `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif` |
-| **JS Modules** | IIFE + ES modules | Single file `main.js`, `'use strict'` |
-| **API Calls** | `fetch` API | JSON to `/api/contact` |
-| **Validation** | Custom JS | Client-side + server-side |
-| **Animations** | CSS transitions | `maxHeight` for accordion, transform for buttons |
-| **Lazy Loading** | `IntersectionObserver` | Images with `data-src` |
-| **Smooth Scroll** | Native `scrollTo()` | Anchor links with header offset |
+---
 
-## Backend (Worker)
-| Category | Technology | Details |
-|----------|------------|---------|
-| **Runtime** | Cloudflare Workers | V8 isolates, zero cold start |
-| **Routing** | Manual URL parsing | `new URL(request.url)` |
-| **JSON Parsing** | `request.json()` | Built-in |
-| **Telegram API** | `fetch` to `api.telegram.org` | Bot API `sendMessage` |
-| **Secrets** | Cloudflare Secrets | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` |
-| **Validation** | Custom JS | Honeypot, required fields, length limits |
+## Core Technologies
 
-## Infrastructure & DevOps
-| Category | Technology | Details |
-|----------|------------|---------|
-| **DNS/CDN** | Cloudflare | Proxied, SSL/TLS automatic |
-| **Domain** | `terrakot.in.ua` | Attached to Worker `terrakot-in-ua` |
-| **Deployment** | Git push → Cloudflare | Auto-build, ~1-2 min |
-| **Local Dev** | `wrangler dev` | Requires `.dev.vars` |
-| **Config** | `wrangler.jsonc` | JSON with comments |
-| **Package Manager** | npm | `wrangler` as devDependency |
+| Layer | Technology | Version | Purpose |
+|-------|------------|---------|---------|
+| **Runtime** | Cloudflare Workers | — | Edge compute for API (`/api/contact`) |
+| **Hosting** | Cloudflare Pages | — | Static asset hosting (global CDN) |
+| **Worker Language** | JavaScript (ES Modules) | ES2022+ | `src/index.js` — native modules, `async/await`, `fetch` |
+| **Client Language** | Vanilla JavaScript | ES2022+ | `public/js/main.js` — IIFE module, no bundler |
+| **Styling** | Vanilla CSS | CSS Custom Properties | `public/css/style.css` — design system, no preprocessor |
+| **Markup** | HTML5 | — | Semantic, accessible, SEO-optimized |
+| **Configuration** | JSONC (JSON with Comments) | — | `wrangler.jsonc` — Worker config |
 
-## Security
-| Control | Implementation |
-|---------|----------------|
-| **CSP** | Via `_headers` + Worker response headers |
-| **Security Headers** | `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` |
-| **Secrets Management** | Cloudflare Dashboard / `wrangler secret put` (never in code/git) |
-| **Honeypot** | Hidden `website` field in form |
-| **Input Validation** | Client + Server (length limits, format checks) |
-| **HTTPS** | Enforced by Cloudflare (HSTS via dashboard) |
+---
 
-## Observability & Analytics
-| Tool | Status |
-|------|--------|
-| **Lighthouse CI** | Configured (target ≥ 90) |
-| **Rich Results Test** | For JSON-LD validation |
-| **Cloudflare Web Analytics** | Available, not yet enabled |
-| **Custom Metrics** | None |
-| **Error Tracking** | None (console.log in Worker) |
+## Cloudflare Platform Services
 
-## PWA
-| Feature | Implementation |
-|---------|----------------|
-| **Manifest** | `public/manifest.json` |
-| **Service Worker** | Not implemented |
-| **Offline Support** | Not implemented |
-| **Install Prompt** | Native (manifest only) |
-| **Icons** | SVG files (manifest references `.png` — mismatch) |
+| Service | Plan | Usage |
+|---------|------|-------|
+| **Workers** | Free | 100k requests/day, 10ms CPU/request — API endpoint |
+| **Pages** | Free | Unlimited static sites, global CDN — asset hosting |
+| **KV (Asset Binding)** | Free | 1 GB — static asset storage via `env.ASSETS` |
+| **Custom Domains** | Free | `terrakot.in.ua` attached to Worker |
+| **Web Analytics** | Free | Privacy-first analytics (placeholder token in HTML) |
+| **DNS** | Free | NS on Cloudflare, managed via dashboard |
+| **SSL/TLS** | Free | Automatic, Universal SSL |
 
-## Development Tools
+### Free Plan Limits (Sufficient for Expected Traffic)
+- **Requests:** 100,000/day (expected: <100 visits/day → ~500 requests/day)
+- **CPU Time:** 10ms/request (Worker does minimal work)
+- **KV Storage:** 1 GB (assets ~5 MB total)
+- **Bandwidth:** Unlimited on Free plan
+
+---
+
+## Deployment & DevOps
+
 | Tool | Purpose |
 |------|---------|
-| **wrangler** | Cloudflare CLI (dev, deploy, secrets, tail) |
-| **Node.js** | Runtime for wrangler (v20+) |
-| **npm** | Package manager |
-| **Git** | Version control, deploy trigger |
-| **VS Code** | IDE (`.idea/` present) |
+| **Wrangler CLI** | Local dev (`wrangler dev`), deploy (`wrangler deploy`), secrets management |
+| **Git** | Source control (GitHub) |
+| **GitHub Actions** | Not used — Cloudflare builds on push to `main` |
+| **Cloudflare Dashboard** | Secrets management, deployments log, rollback, custom domain config |
 
-## Dependencies
-| Package | Type | Version | Purpose |
-|---------|------|---------|---------|
-| `wrangler` | devDependency | ^3.x | Cloudflare CLI |
+### Deployment Pipeline
+```
+git push origin main
+        │
+        ▼
+Cloudflare detects push → Builds (no build command) → Deploys Worker + Assets
+        │
+        ▼
+Live at https://terrakot.in.ua (1-2 minutes)
+```
+
+### Build Configuration (wrangler.jsonc)
+```jsonc
+{
+  "name": "terrakot-in-ua",                    // IMMUTABLE
+  "compatibility_date": "2024-12-01",
+  "main": "./src/index.js",
+  "routes": [{ "pattern": "terrakot.in.ua", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}
+```
+- **Build command:** (empty — no build step)
+- **Deploy command:** `npx wrangler deploy`
+
+---
+
+## Frontend Architecture
+
+### No Framework / No Bundler
+- **No React/Vue/Svelte** — Vanilla HTML/CSS/JS only
+- **No Webpack/Vite/esbuild** — Files served as-authored
+- **No TypeScript** — Plain JavaScript (JSDoc comments where helpful)
+- **No package.json** — Zero npm dependencies
+
+### CSS Approach
+- **Design Tokens:** CSS Custom Properties (`:root`) for all colors, spacing, typography
+- **Dark Mode:** `@media (prefers-color-scheme: dark)` overrides in same file
+- **Responsive:** Mobile-first, fluid typography via `clamp()`, grid/flex layouts
+- **Single File:** All styles in `public/css/style.css` (~389 lines)
+- **No CSS-in-JS, no utility frameworks (Tailwind), no preprocessors (Sass/Less)**
+
+### JavaScript Approach
+- **Module Pattern:** IIFE `( () => { 'use strict'; ... } )();`
+- **ES2022+ Features:** `const/let`, arrow functions, `async/await`, `fetch`, `IntersectionObserver`, `requestAnimationFrame`, template literals, destructuring
+- **No Transpilation** — Targets modern browsers (ES2022+)
+- **Single File:** All client logic in `public/js/main.js` (~384 lines)
+- **Progressive Enhancement:** CSS-only fallbacks (mobile menu `:focus-within`, accordion works without JS)
+
+---
+
+## API & Integrations
+
+### Telegram Bot API
+- **Endpoint:** `https://api.telegram.org/bot{TOKEN}/sendMessage`
+- **Method:** `POST` JSON
+- **Auth:** Bot token in URL path (secret)
+- **Payload:** `chat_id`, `text`, `disable_web_page_preview`
+- **Timeout:** Default fetch timeout (30s on Workers)
+
+### Cloudflare Web Analytics
+- **Script:** `https://static.cloudflareinsights.com/beacon.min.js`
+- **Token:** Placeholder `YOUR_CF_ANALYTICS_TOKEN` (to be configured)
+- **Events:** `form_submit` tracked on success (client + thank-you page)
+- **Privacy:** No cookies, GDPR-compliant, no personal data
+
+---
+
+## Development Tools
+
+| Tool | Version | Purpose |
+|------|---------|---------|
+| **Node.js** | 18+ (LTS) | Required for Wrangler CLI |
+| **Wrangler** | Latest (`npx wrangler`) | Local dev server, deploy, secrets |
+| **Git** | 2.x | Version control |
+| **VS Code** | — | Recommended editor (no project-specific config) |
+
+### Local Development
+```bash
+cd terrakot_in_ua
+cp .dev.vars.example .dev.vars   # Fill secrets
+npx wrangler dev                 # Starts on http://localhost:8787
+```
+
+### Secrets Management
+| Environment | Method |
+|-------------|--------|
+| **Local** | `.dev.vars` (gitignored, copied from `.dev.vars.example`) |
+| **Production** | Cloudflare Dashboard → Settings → Variables and Secrets → Secret |
+| **CLI Alternative** | `npx wrangler secret put TELEGRAM_BOT_TOKEN` |
+
+**Required Secrets:**
+- `TELEGRAM_BOT_TOKEN` — From @BotFather
+- `TELEGRAM_CHAT_ID` — Group ID (negative, e.g., `-1001234567890`)
+
+---
+
+## Performance Optimizations (Built-In)
+
+| Optimization | Implementation |
+|--------------|----------------|
+| **Global CDN** | Cloudflare edge network (200+ locations) |
+| **HTTP/2 + HTTP/3** | Automatic on Cloudflare |
+| **Brotli/Gzip Compression** | Automatic for text assets |
+| **Immutable Asset Caching** | 1-year `Cache-Control` for `/css/*`, `/js/*`, `/images/*` via `_headers` |
+| **HTML Revalidation** | `max-age=0, must-revalidate` for `*.html` |
+| **Resource Hints** | `preconnect` + `dns-prefetch` for `api.telegram.org` |
+| **Hero Image Preload** | Desktop-only `<link rel="preload">` injected by JS |
+| **Modern Image Formats** | `<picture>` with AVIF → WebP → SVG fallback |
+| **Explicit Dimensions** | All images have `width`/`height` → no CLS |
+| **Lazy Loading** | `IntersectionObserver` for `img[data-src]` (50px rootMargin) |
+| **Inline Critical SVG** | Icons inlined in HTML (no requests) |
+| **Minimal JS** | Single 12KB file, deferred, no runtime framework |
+| **CSS-First Interactions** | Mobile menu `:focus-within`, accordion `max-height` transition |
+
+---
+
+## Security Measures
+
+| Measure | Implementation |
+|---------|----------------|
+| **HTTPS Enforcement** | Cloudflare Universal SSL, HSTS via `_headers` |
+| **CSP** | Strict: `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.telegram.org https://api.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://api.telegram.org;` |
+| **X-Frame-Options** | `DENY` |
+| **X-Content-Type-Options** | `nosniff` |
+| **Referrer-Policy** | `strict-origin-when-cross-origin` |
+| **Permissions-Policy** | `camera=(), microphone=(), geolocation=()` |
+| **X-XSS-Protection** | `1; mode=block` |
+| **Rate Limiting** | 5 req/min/IP (in-memory, per isolate) |
+| **Honeypot** | Hidden `website` field — bots fill, humans don't |
+| **Input Validation** | Server + client, length limits, format validation |
+| **Secrets Isolation** | Never in code, never in client, only in Worker env |
+| **No Cookies/Trackers** | v1 has zero cookies, no third-party scripts (except CF Analytics beacon) |
+
+---
+
+## Accessibility (WCAG 2.1 AA Target)
+
+| Feature | Implementation |
+|---------|----------------|
+| **Semantic HTML** | `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`, `<address>` |
+| **ARIA Labels** | All icon-only buttons, menu dialog, form status, accordion regions |
+| **Focus Management** | Visible focus rings (`focus-visible`), skip links not needed (simple structure) |
+| **Color Contrast** | Design tokens tested for 4.5:1 (text) / 3:1 (UI) in both light/dark |
+| **Form Accessibility** | `aria-describedby` → hints/errors, `aria-invalid`, `aria-live` status, `autocomplete` |
+| **Keyboard Navigation** | All interactive elements reachable, Escape closes menu, Tab order logical |
+| **Screen Reader Support** | `.sr-only` utility, proper heading hierarchy (h1→h2→h3), `role="status"/"alert"` |
+| **Reduced Motion** | Not explicitly implemented (transitions are subtle) |
+
+---
+
+## SEO Features
+
+| Feature | Implementation |
+|---------|----------------|
+| **Meta Tags** | Title, description, canonical, viewport, theme-color, robots |
+| **Open Graph** | `og:type`, `og:title`, `og:description`, `og:image`, `og:url` |
+| **Twitter Cards** | `summary_large_image` with title, description, image |
+| **JSON-LD** | `LocalBusiness` + `@graph` of 4 `Service` objects |
+| **Sitemap** | `sitemap.xml` with 7 URLs, hreflang, changefreq, priority |
+| **Robots** | `robots.txt` with sitemap reference |
+| **Structured Data** | Rich Results Test compatible |
+| **Performance** | Lighthouse ≥90 target (mobile-first, minimal JS/CSS) |
+| **PWA** | `manifest.json` (standalone, icons, theme color) |
+
+---
 
 ## Browser Support
-| Browser | Minimum Version |
-|---------|-----------------|
-| Chrome | 90+ |
-| Firefox | 88+ |
-| Safari | 14+ |
-| Edge | 90+ |
-| Mobile Safari | 14+ |
-| Chrome Android | 90+ |
 
-**Features Used:**
-- CSS Custom Properties
-- `IntersectionObserver`
-- `fetch` API
-- `scrollTo({behavior: 'smooth'})`
-- `requestAnimationFrame`
-- ES Modules (Worker only)
-- `FormData` API
+| Browser | Minimum Version | Notes |
+|---------|----------------|-------|
+| Chrome | 90+ | ES2022, CSS Custom Properties, `clamp()`, `IntersectionObserver` |
+| Firefox | 88+ | Same |
+| Safari | 15+ | Same |
+| Edge | 90+ | Same |
+| **Mobile** | iOS 15+, Android 10+ | Touch-friendly, viewport meta |
 
-## Performance Budget (Target)
-| Metric | Target |
-|--------|--------|
-| **LCP** | < 2.5s |
-| **FID/INP** | < 100ms |
-| **CLS** | < 0.1 |
-| **Total JS** | < 50 KB (gzipped) |
-| **Total CSS** | < 20 KB (gzipped) |
-| **Images** | SVG (vector), hero < 100 KB |
+**No polyfills** — Uses only widely-supported modern APIs. Graceful degradation: CSS-only menu/accordion work without JS.
 
-## Known Gaps
-| Area | Gap |
-|------|-----|
-| **Build Step** | None (vanilla) — consider minification for production |
-| **Service Worker** | Not implemented — no offline support |
-| **Image Optimization** | All SVG — hero/team should be WebP/AVIF with `srcset` |
-| **Cache Headers** | `max-age=0` — needs long-term caching for static assets |
-| **CSP** | `'unsafe-inline'` — should use nonces/hashes |
-| **Rate Limiting** | Not implemented |
-| **Analytics** | Not configured |
-| **Error Tracking** | Not configured |
+---
+
+## Future Technology Considerations
+
+| Area | Current | Potential v2 |
+|------|---------|--------------|
+| **Content Editing** | Manual HTML / GitHub UI | Decap CMS (Git-based, no backend) |
+| **Analytics** | Placeholder | Cloudflare Web Analytics (enabled) |
+| **Forms** | Honeypot + rate limit | Add Cloudflare Turnstile |
+| **i18n** | Ukrainian only | English/Russian versions |
+| **Email Fallback** | Telegram only | SendGrid/Resend for email copy |
+| **Rate Limiting** | Per-isolate Map | Durable Objects for distributed |
+| **Image Optimization** | Manual multi-format | Cloudflare Images / automatic resizing |
+| **Type Safety** | JSDoc comments | TypeScript + build step (if complexity grows) |
+
+---
+
+## Zero-Dependency Guarantee
+
+```
+$ ls node_modules 2>/dev/null || echo "No node_modules"
+No node_modules
+
+$ cat package.json 2>/dev/null || echo "No package.json"
+No package.json
+
+$ grep -r "import.*from" src/ public/js/ | grep -v "^\." | head -5
+(no external imports)
+```
+
+**All code is self-contained.** No supply chain risk, no dependency updates, no `npm install` needed, no `node_modules` bloat.

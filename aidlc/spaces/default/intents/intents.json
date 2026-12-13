@@ -6,5 +6,12 @@
     "scope": "express",
     "status": "in-flight",
     "request": "ce9e1545"
+  },
+  {
+    "uuid": "01a26f15-a520-77ed-8332-b58523435870",
+    "slug": "terra-kot-fixes-2026-12",
+    "dirName": "261213-terra-kot-fixes-2026-12",
+    "scope": "express",
+    "status": "in-flight"
   }
 ]
