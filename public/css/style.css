@@ -386,7 +386,7 @@ p { margin-bottom: var(--space-md); }
 .uk-workshop-page { }
 .uk-workshop-hero { text-align: center; padding: var(--space-3xl) 0; }
 @media (min-width: 768px) { .uk-workshop-hero { text-align: left; } }
-.uk-workshop-badge { display: inline-block; padding: var(--space-xs) var(--space-md); background: var(--bg-alt); color: var(--brand-primary); border-radius: var(--radius-full); font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-md); }
+.uk-workshop-badge { display: inline-block; padding: var(--space-xs) var(--space-sm); color: var(--brand-primary); font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-md); }
 .uk-workshop-title { font-size: var(--text-4xl); line-height: 1.1; margin-bottom: var(--space-md); }
 .uk-workshop-title span { color: var(--brand-primary); }
 .uk-workshop-subtitle { font-size: var(--text-lg); color: var(--text-secondary); margin-bottom: var(--space-xl); max-width: 520px; }
@@ -408,8 +408,8 @@ p { margin-bottom: var(--space-md); }
 
 .uk-workshop-details { display: grid; gap: var(--space-md); max-width: 600px; }
 .uk-workshop-detail { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-md); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
-.uk-workshop-detail-icon { width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--bg-alt); display: flex; align-items: center; justify-content: center; color: var(--brand-primary); flex-shrink: 0; }
-.uk-workshop-detail-icon svg { width: 22px; height: 22px; }
+.uk-workshop-detail-icon { width: 36px; height: 36px; border-radius: var(--radius-md); background: var(--bg-alt); display: flex; align-items: center; justify-content: center; color: var(--brand-primary); flex-shrink: 0; }
+.uk-workshop-detail-icon svg { width: 18px; height: 18px; flex-shrink: 0; }
 .uk-workshop-detail-text { color: var(--text-secondary); }
 
 .uk-workshop-form-wrapper { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: var(--space-xl); }
@@ -431,106 +431,6 @@ p { margin-bottom: var(--space-md); }
     position: sticky;
     top: 100px;
   }
-}
-
-/* Experts section */
-/* =============== */
-.experts {
-  display: grid;
-  gap: var(--space-xl);
-}
-@media (min-width: 768px) {
-  .experts {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-.expert-card {
-  display: grid;
-  gap: var(--space-lg);
-  padding: var(--space-xl);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  transition: box-shadow var(--transition-normal), border-color var(--transition-normal);
-}
-.expert-card:hover {
-  box-shadow: var(--shadow-lg);
-  border-color: var(--brand-primary);
-}
-@media (min-width: 480px) {
-  .expert-card {
-    grid-template-columns: 120px 1fr;
-    align-items: start;
-  }
-}
-.expert-card__image {
-  width: 120px;
-  height: 120px;
-  border-radius: var(--radius-full);
-  overflow: hidden;
-  margin: 0 auto;
-}
-@media (min-width: 480px) {
-  .expert-card__image {
-    width: 120px;
-    height: 120px;
-    margin: 0;
-    flex-shrink: 0;
-  }
-}
-.expert-card__image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.expert-card__content {
-  display: grid;
-  gap: var(--space-sm);
-  text-align: center;
-}
-@media (min-width: 480px) {
-  .expert-card__content {
-    text-align: left;
-  }
-}
-.expert-card__name {
-  font-size: var(--text-xl);
-  font-weight: 700;
-  color: var(--text);
-  margin: 0;
-}
-.expert-card__role {
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--brand-primary);
-  margin: 0;
-}
-.expert-card__bio {
-  font-size: var(--text-base);
-  line-height: 1.7;
-  color: var(--text-secondary);
-  margin: var(--space-sm) 0;
-}
-.expert-card__specialties {
-  display: grid;
-  gap: var(--space-xs);
-  padding: 0;
-  margin: var(--space-md) 0 0;
-  list-style: none;
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-}
-.expert-card__specialties li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: var(--space-xs) 0;
-}
-.expert-card__specialties li::before {
-  content: '→';
-  color: var(--brand-primary);
-  font-weight: 700;
-  flex-shrink: 0;
 }
 
 /* Footer - Fixed contrast */
