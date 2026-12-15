@@ -4,6 +4,52 @@
 (function () {
   'use strict';
 
+  // ── Theme Toggle (Dark/Light mode with persistence) ──
+  const themeToggle = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+
+  function initTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      html.setAttribute('data-theme', savedTheme);
+      updateThemeToggle(savedTheme);
+    } else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initialTheme = prefersDark ? 'dark' : 'light';
+      html.setAttribute('data-theme', initialTheme);
+      updateThemeToggle(initialTheme);
+    }
+  }
+
+  function updateThemeToggle(theme) {
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', theme === 'dark');
+      themeToggle.setAttribute('title', theme === 'dark' ? 'Увімкнути світлу тему' : 'Увімкнути темну тему');
+    }
+  }
+
+  function toggleTheme() {
+    const currentTheme = html.getAttribute('data-theme') || 'light';
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateThemeToggle(newTheme);
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', toggleTheme);
+  }
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (!localStorage.getItem('theme')) {
+      const newTheme = e.matches ? 'dark' : 'light';
+      html.setAttribute('data-theme', newTheme);
+      updateThemeToggle(newTheme);
+    }
+  });
+
+  initTheme();
+
   // ── Workshop configuration ──
   const WORKSHOP = {
     title: 'UK VISA: від анкети до подачі',
