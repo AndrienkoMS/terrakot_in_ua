@@ -87,9 +87,32 @@
   --z-toast: 500;
 }
 
-/* Dark mode - system preference only (no manual toggle) */
+/* Dark mode - explicit [data-theme="dark"] takes priority over system preference */
+[data-theme="dark"] {
+  --bg: #111111;
+  --bg-alt: #1A1A1A;
+  --surface: #1A1A1A;
+  --surface-hover: #2A2A2A;
+  --text: #FFFFFF;
+  --text-secondary: #CCCCCC;
+  --text-muted: #888888;
+  --border: #333333;
+  --border-focus: #FF4444;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+
+  /* Adjust brand red for dark mode contrast */
+  --brand-primary: #FF3333;
+  --brand-primary-hover: #CC0000;
+  --brand-primary-light: #FF3333;
+  --brand-accent: #FF3333;
+}
+
+/* System preference fallback (when no explicit theme set) */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #111111;
     --bg-alt: #1A1A1A;
     --surface: #1A1A1A;
@@ -103,13 +126,13 @@
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
     --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
-  }
 
-  /* Adjust brand red for dark mode contrast */
-  --brand-primary: #FF3333;
-  --brand-primary-hover: #CC0000;
-  --brand-primary-light: #FF3333;
-  --brand-accent: #FF3333;
+    /* Adjust brand red for dark mode contrast */
+    --brand-primary: #FF3333;
+    --brand-primary-hover: #CC0000;
+    --brand-primary-light: #FF3333;
+    --brand-accent: #FF3333;
+  }
 }
 
 /* Smooth theme transitions */
@@ -273,18 +296,78 @@ p { margin-bottom: var(--space-md); }
   pointer-events: auto;
 }
 
-/* Dark mode adjustments for buttons */
+/* Theme Toggle Button */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: all var(--transition-fast);
+}
+.theme-toggle:hover {
+  background: var(--bg-alt);
+  border-color: var(--brand-primary);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+.theme-toggle__icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+.theme-toggle__icon--sun {
+  display: none;
+}
+.theme-toggle__icon--moon {
+  display: block;
+}
+[data-theme="dark"] .theme-toggle__icon--sun {
+  display: block;
+}
+[data-theme="dark"] .theme-toggle__icon--moon {
+  display: none;
+}
+:root:not([data-theme="dark"]):not([data-theme="light"]) .theme-toggle__icon--sun {
+  display: none;
+}
+:root:not([data-theme="dark"]):not([data-theme="light"]) .theme-toggle__icon--moon {
+  display: block;
+}
 @media (prefers-color-scheme: dark) {
-  .btn--secondary:hover {
+  :root:not([data-theme="light"]) .theme-toggle__icon--sun {
+    display: block;
+  }
+  :root:not([data-theme="light"]) .theme-toggle__icon--moon {
+    display: none;
+  }
+}
+
+/* Button dark mode fixes - ensure consistent contrast */
+[data-theme="dark"] .btn--secondary:hover,
+[data-theme="dark"] .btn--outline:hover,
+[data-theme="dark"] .uk-workshop-banner:hover {
+  /* Explicit dark theme - these are handled by the [data-theme="dark"] variable overrides above */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn--secondary:hover {
     background: var(--brand-primary);
     color: var(--brand-white);
     border-color: var(--brand-primary);
   }
-  .btn--outline:hover {
+  :root:not([data-theme="light"]) .btn--outline:hover {
     border-color: var(--brand-primary);
     color: var(--brand-primary);
   }
-  .uk-workshop-banner:hover {
+  :root:not([data-theme="light"]) .uk-workshop-banner:hover {
     background: var(--brand-burgundy);
   }
 }
@@ -468,6 +551,16 @@ p { margin-bottom: var(--space-md); }
 .footer__social-link { width: 40px; height: 40px; border-radius: var(--radius-full); background: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; color: var(--surface); transition: all var(--transition-fast); }
 .footer__social-link:hover { background: var(--brand-primary); color: var(--brand-white); }
 .footer__social-link svg { width: 20px; height: 20px; }
+.footer__social-link i { font-size: 1.1rem; }
+
+/* Contact section social links with FontAwesome */
+.contact__social-link { width: 48px; height: 48px; border-radius: var(--radius-full); background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-secondary); transition: all var(--transition-fast); }
+.contact__social-link:hover { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--brand-white); transform: translateY(-2px); }
+.contact__social-link svg { width: 22px; height: 22px; }
+.contact__social-link i { font-size: 1.2rem; }
+
+/* FontAwesome icon utility */
+.fa-telegram, .fa-linkedin { display: inline-block; font-style: normal; font-variant: normal; text-rendering: auto; line-height: 1; }
 .footer__nav-title { font-weight: 600; margin-bottom: var(--space-md); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.05em; }
 .footer__nav-list { display: flex; flex-direction: column; gap: var(--space-sm); }
 .footer__nav-link { color: rgba(255, 255, 255, 0.8); font-size: var(--text-sm); transition: color var(--transition-fast); }
