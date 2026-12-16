@@ -1,11 +1,17 @@
 {
   "name": "terrakot-in-ua",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "echo 'No build step required - static assets served directly'",
     "deploy": "wrangler deploy",
     "deploy:git": "powershell -ExecutionPolicy Bypass -File deploy.ps1",
-    "deploy:git:msg": "powershell -ExecutionPolicy Bypass -File deploy.ps1 -Message"
+    "deploy:git:msg": "powershell -ExecutionPolicy Bypass -File deploy.ps1 -Message",
+    "test": "node --test test/*.test.js",
+    "test:watch": "node --test --watch test/*.test.js"
   },
-  "devDependencies": { "wrangler": "^4" }
+  "devDependencies": {
+    "wrangler": "^4",
+    "jsdom": "^24.0.0"
+  }
 }
