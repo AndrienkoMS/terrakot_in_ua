@@ -13,5 +13,13 @@
     "dirName": "261213-terra-kot-fixes-2026-12",
     "scope": "express",
     "status": "complete"
+  },
+  {
+    "uuid": "01a280a0-f458-795e-a0d3-6cae43667ba5",
+    "slug": "icon-theme-content-fixes",
+    "dirName": "261216-icon-theme-content-fixes",
+    "scope": "bugfix",
+    "status": "in-flight",
+    "request": "53ee21e2"
   }
 ]

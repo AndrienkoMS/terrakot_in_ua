@@ -1,575 +1,245 @@
-# Component Inventory — TerraKot
+# Component Inventory
 
-## Overview
+## Backend Components (Worker)
 
-This document catalogs all reusable UI components, modules, and building blocks in the TerraKot codebase. Components are organized by layer: **Design Tokens** (CSS custom properties), **Base Elements**, **Composite Components**, **Layout Components**, **Page Sections**, and **JavaScript Modules**.
+| Component | File | Responsibility | Dependencies |
+|-----------|------|----------------|--------------|
+| **Worker Entry Point** | `src/index.js` | Request routing, exports `fetch` handler | Cloudflare Workers runtime |
+| **Rate Limiter** | `src/index.js:22-48` | In-memory rate limiting (5 req/min/IP) | None (Map) |
+| **Contact Validator** | `src/index.js:50-90` | Validates name, contact (email/phone), message | None |
+| **Workshop Phone Validator** | `src/index.js:81-90` | Validates Ukrainian phone for workshop | None |
+| **Contact Form Handler** | `src/index.js:140-217` | Processes contact form, sends to Telegram | `validateContact`, `env` secrets |
+| **Workshop Handler** | `src/index.js:219-327` | Processes workshop registration, sends to Telegram | `validateWorkshopPhone`, `env` secrets |
+| **Telegram Client** | `src/index.js:189-200, 299-310` | POST to `api.telegram.org/bot{token}/sendMessage` | `env.TELEGRAM_BOT_TOKEN`, `env.TELEGRAM_CHAT_ID` |
 
 ---
 
-## 1. Design Tokens (CSS Custom Properties)
+## Frontend Pages
 
-Defined in `:root` in `public/css/style.css`. All components consume these tokens.
+| Page | File | Key Sections | Scripts |
+|------|------|--------------|---------|
+| **Homepage** | `public/index.html` | Hero, Services (4 cards), About, Countries Accordion (5), Contact Form, Footer | `main.js` |
+| **Workshop** | `public/uk-visa-workshop.html` | Hero, Content (5 bullets), Details (6 items), Registration Form, Disclaimer, Footer | `main.js`, `uk-workshop.js` |
+| **Privacy** | `public/privacy.html` | Legal content, Footer | `main.js` |
+| **Terms** | `public/terms.html` | Legal content, Footer | `main.js` |
+| **404** | `public/404.html` | Error illustration, CTA buttons, Footer | `main.js` |
+| **Thank You** | `public/thank-you.html` | Success message, Contact methods, Footer | `main.js` (+ inline analytics) |
+
+---
+
+## Shared UI Components (CSS Classes)
+
+### Layout & Structure
+| Component | Classes | Pages Used |
+|-----------|---------|------------|
+| Container | `.container` | All |
+| Section | `.section`, `.section--alt` | All |
+| Header | `.header`, `.header__inner`, `.header__logo`, `.header__nav`, `.header__cta`, `.header__menu-btn` | All |
+| Mobile Menu | `.mobile-menu`, `.mobile-menu--open`, `.mobile-menu__nav`, `.mobile-menu__link`, `.mobile-menu__cta` | All |
+| Footer | `.footer`, `.footer__grid`, `.footer__brand`, `.footer__nav`, `.footer__contact`, `.footer__bottom` | All |
+
+### Navigation
+| Component | Classes | Pages Used |
+|-----------|---------|------------|
+| Nav Link | `.header__nav-link`, `.header__nav-link--active` | All |
+| Mobile Nav Link | `.mobile-menu__link` | All |
+| Footer Nav | `.footer__nav-list`, `.footer__nav-link` | All |
+
+### Theme System
+| Component | Classes | Pages Used |
+|-----------|---------|------------|
+| Theme Toggle | `.theme-toggle`, `.theme-toggle__icon`, `.theme-toggle__icon--sun`, `.theme-toggle__icon--moon` | All |
+
+### Hero Section (Homepage)
+| Component | Classes | Pages Used |
+|-----------|---------|------------|
+| Hero | `.hero`, `.hero__bg`, `.hero__content`, `.hero__text`, `.hero__visual` | `index.html` |
+| Hero Badge | `.hero__badge` | `index.html` |
+| Hero Title | `.hero__title` | `index.html` |
+| Hero Stats | `.hero__stats`, `.stat`, `.stat__value`, `.stat__label` | `index.html` |
+| Workshop Banner | `.uk-workshop-banner` | `index.html` |
+
+### Services Section
+| Component | Classes | Pages Used |
+|-----------|---------|------------|
+| Service Card | `.service-card`, `.service-card__icon`, `.service-card__title`, `.service-card__description`, `.service-card__price`, `.service-card__features`, `.service-card__feature`, `.service-card__btn` | `index.html` |
+
+### About Section
+| Component | Classes | Pages Used |
+|-----------|---------|------------|
+| About | `.about`, `.about__content`, `.about__title`, `.about__text`, `.about__credentials`, `.credential` | `index.html` |
+| About Image | `.about__image`, `.about__experience`, `.about__experience-number`, `.about__experience-text` | `index.html` |
+
+### Countries/FAQ Accordion
+| Component | Classes | Pages Used |
+|-----------|---------|------------|
+| Accordion | `.accordion`, `.accordion__item`, `.accordion__item--open` | `index.html` |
+| Accordion Trigger | `.accordion__trigger`, `.accordion__icon` | `index.html` |
+| Accordion Content | `.accordion__content`, `.accordion__content-inner` | `index.html` |
+
+### Contact Form
+| Component | Classes | Pages Used |
+|-----------|---------|------------|
+| Contact Section | `.contact`, `.contact__info`, `.contact__methods`, `.contact__social` | `index.html` |
+| Contact Method | `.contact-method`, `.contact-method__icon`, `.contact-method__content`, `.contact-method__label`, `.contact-method__value` | `index.html` |
+| Contact Social | `.contact__social-link` | `index.html` |
+| Contact Form | `.contact-form`, `.contact-form__title` | `index.html` |
+| Form Group | `.form-group`, `.form-group--error` | All forms |
+| Form Label | `.form-label`, `.form-label__required` | All forms |
+| Form Input | `.form-input`, `.form-textarea` | All forms |
+| Form Error | `.form-error` | All forms |
+| Form Success | `.form-success`, `.form-success--visible` | All forms |
+| Form Hint | `.form-hint` | All forms |
+| Form Honeypot | `.form-honeypot` | All forms |
+| Form Submit | `.form-submit` | All forms |
+
+### Workshop Page Specific
+| Component | Classes | Pages Used |
+|-----------|---------|------------|
+| Workshop Hero | `.uk-workshop-hero`, `.uk-workshop-badge`, `.uk-workshop-title`, `.uk-workshop-subtitle`, `.uk-workshop-meta`, `.uk-workshop-meta-item`, `.uk-workshop-actions` | `uk-visa-workshop.html` |
+| Workshop Section | `.uk-workshop-section`, `.uk-workshop-section--alt`, `.uk-workshop-section-title` | `uk-visa-workshop.html` |
+| Workshop List | `.uk-workshop-list` | `uk-visa-workshop.html` |
+| Workshop Details | `.uk-workshop-details`, `.uk-workshop-detail`, `.uk-workshop-detail-icon`, `.uk-workshop-detail-text` | `uk-visa-workshop.html` |
+| Workshop Form | `.uk-workshop-layout`, `.uk-workshop-form-wrapper`, `.uk-workshop-form-title` | `uk-visa-workshop.html` |
+| Workshop Disclaimer | `.uk-workshop-disclaimer` | `uk-visa-workshop.html` |
+
+### Footer Social
+| Component | Classes | Pages Used |
+|-----------|---------|------------|
+| Footer Social | `.footer__social`, `.footer__social-link` | All |
+| Contact Social | `.contact__social-link` | `index.html`, `uk-visa-workshop.html` |
+
+### Buttons
+| Component | Classes | Pages Used |
+|-----------|---------|------------|
+| Button Base | `.btn` | All |
+| Button Variants | `.btn--primary`, `.btn--secondary`, `.btn--outline` | All |
+| Button Sizes | `.btn--lg`, `.btn--sm` | All |
+
+### Utility
+| Component | Classes | Pages Used |
+|-----------|---------|------------|
+| Visually Hidden | `.visually-hidden`, `.sr-only` | All |
+| Error Page | `.error-page`, `.error-page__code`, `.error-page__title`, `.error-page__description`, `.error-page__actions` | `404.html` |
+| Thank You | `.thank-you`, `.thank-you__card`, `.thank-you__icon`, `.thank-you__title`, `.thank-you__message`, `.thank-you__actions`, `.thank-you__info`, `.thank-you__methods`, `.thank-you__method` | `thank-you.html` |
+
+---
+
+## Client-Side JavaScript Modules
+
+### `public/js/main.js` (Shared)
+| Function/Module | Responsibility | Exports |
+|-----------------|----------------|---------|
+| `initTheme()` | Load theme from localStorage/system | — |
+| `updateThemeToggle()` | Update button ARIA/title | — |
+| `toggleTheme()` | Switch theme, persist to localStorage | — |
+| `openMenu()` / `closeMenu()` | Mobile menu toggle | — |
+| Accordion handlers | Toggle accordion items, animate max-height | — |
+| Smooth scroll | Anchor link smoothing, cross-page support | — |
+| `updateActiveNav()` | Highlight active nav on scroll | — |
+| Contact form validation | `validatePhone`, `formatPhone`, `validateForm` | — |
+| Contact form submission | `fetch` to `/api/contact`, redirect on success | — |
+| Lazy loading | IntersectionObserver for `img[data-src]` | — |
+| Critical resource preload | Hero image preload on desktop | — |
+
+### `public/js/uk-workshop.js` (Workshop Page)
+| Function/Module | Responsibility | Exports |
+|-----------------|----------------|---------|
+| `WORKSHOP` config | Workshop metadata (title, date, price, etc.) | `window.WORKSHOP_CONFIG` |
+| `validators` object | Field validation functions (name, phone, telegram, consent) | — |
+| `normalizeTelegramUsername()` | Ensure `@` prefix | — |
+| `formatPhoneForTelegram()` | Normalize to `+380XXXXXXXXX` | — |
+| `setFieldError()` / `clearErrors()` | Error display helpers | — |
+| `validateField()` / `validateForm()` | Per-field and full form validation | — |
+| `buildTelegramMessage()` | Format HTML message for Telegram | — |
+| `submitForm()` | `fetch` to `/api/contact` with `formType: "workshop"` | — |
+| Real-time validation | Blur/input event handlers | — |
+| Phone formatting | Input event strips non-digits | — |
+
+---
+
+## Design System Tokens (CSS Variables)
 
 ### Colors
-
 | Token | Light Value | Dark Value | Usage |
 |-------|-------------|------------|-------|
-| `--brand-primary` | `#0d9488` (teal-600) | `#14b8a6` (teal-500) | Primary actions, links, accents |
-| `--brand-primary-hover` | `#0f766e` (teal-700) | — | Hover states |
-| `--brand-primary-light` | `#14b8a6` (teal-500) | — | Secondary accents |
-| `--brand-secondary` | `#065f46` (emerald-900) | — | Dark brand variant |
-| `--brand-accent` | `#f59e0b` (amber-500) | — | Warning/highlight |
-| `--bg` | `#fafafa` | `#0f172a` | Page background |
-| `--bg-alt` | `#f0fdfa` (teal-50) | `#111827` | Alternate section backgrounds |
-| `--surface` | `#ffffff` | `#1e293b` | Card/component backgrounds |
-| `--surface-hover` | `#f8fafc` | `#334155` | Hover states on surfaces |
-| `--text` | `#1a1a2e` | `#f1f5f9` | Primary text |
-| `--text-secondary` | `#475569` | `#cbd5e1` | Secondary text |
-| `--text-muted` | `#94a3b8` | `#64748b` | Muted/placeholder text |
-| `--border` | `#e2e8f0` | `#334155` | Borders, dividers |
-| `--border-focus` | `#0d9488` | `#14b8a6` | Focus rings |
-| `--success` | `#059669` | — | Success states, checkmarks |
+| `--brand-red` | `#CF0000` | — | Brand primary |
+| `--brand-burgundy` | `#9D0109` | — | Brand hover |
+| `--brand-primary` | `var(--brand-red)` | `#FF3333` | Primary actions |
+| `--brand-primary-hover` | `var(--brand-burgundy)` | `#CC0000` | Primary hover |
+| `--bg` | `#FFFFFF` | `#111111` | Page background |
+| `--bg-alt` | `#F5F5F5` | `#1A1A1A` | Alternate sections |
+| `--surface` | `#FFFFFF` | `#1A1A1A` | Cards, forms |
+| `--text` | `#111111` | `#FFFFFF` | Primary text |
+| `--text-secondary` | `#444444` | `#CCCCCC` | Secondary text |
+| `--text-muted` | `#888888` | `#888888` | Muted text |
+| `--border` | `#E8E8E8` | `#333333` | Borders |
+| `--success` | `#059669` | — | Success states |
 | `--error` | `#dc2626` | — | Error states |
-| `--warning` | `#d97706` | — | Warning states |
-| `--info` | `#0284c7` | — | Info states |
 
-### Spacing Scale
-
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--space-xs` | `4px` | Tiny gaps, icon padding |
-| `--space-sm` | `8px` | Small gaps, form field gaps |
-| `--space-md` | `16px` | Standard gap, padding |
-| `--space-lg` | `24px` | Medium sections, card padding |
-| `--space-xl` | `32px` | Large sections |
-| `--space-2xl` | `48px` | Section spacing |
-| `--space-3xl` | `64px` | Major section spacing |
+### Spacing
+`--space-xs: 4px` → `--space-3xl: 64px` (8 steps)
 
 ### Typography
-
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--font-sans` | System UI stack | All body text |
-| `--font-mono` | UI monospace stack | Code, technical |
-| `--text-xs` | `0.75rem` | Fine print |
-| `--text-sm` | `0.875rem` | Small text, labels |
-| `--text-base` | `1rem` | Body text |
-| `--text-lg` | `1.125rem` | Large body |
-| `--text-xl` | `1.25rem` | Subheadings |
-| `--text-2xl` | `1.5rem` | Card titles |
-| `--text-3xl` | `clamp(1.875rem, 1.5rem + 2vw, 2.5rem)` | Section titles |
-| `--text-4xl` | `clamp(2.25rem, 1.75rem + 3vw, 3.5rem)` | Hero title |
+`--font-sans`: System font stack
+`--text-xs` (0.75rem) → `--text-4xl` (clamp 2.25-3.5rem)
 
 ### Border Radius
-
-| Token | Value |
-|-------|-------|
-| `--radius-sm` | `6px` |
-| `--radius-md` | `10px` |
-| `--radius-lg` | `16px` |
-| `--radius-xl` | `24px` |
-| `--radius-full` | `9999px` |
+`--radius-sm: 6px` → `--radius-full: 9999px`
 
 ### Shadows
+`--shadow-sm` → `--shadow-xl` (4 levels)
 
-| Token | Value |
-|-------|-------|
-| `--shadow-sm` | `0 1px 2px rgba(0,0,0,0.05)` |
-| `--shadow-md` | `0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06)` |
-| `--shadow-lg` | `0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05)` |
-| `--shadow-xl` | `0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04)` |
-
-### Transitions
-
-| Token | Value |
-|-------|-------|
-| `--transition-fast` | `150ms ease` |
-| `--transition-base` | `200ms ease` |
-| `--transition-slow` | `300ms ease` |
-
-### Container & Z-Index
-
-| Token | Value |
-|-------|-------|
-| `--container-max` | `1200px` |
-| `--container-padding` | `20px` |
-| `--z-dropdown` | `100` |
-| `--z-sticky` | `200` |
-| `--z-fixed` | `300` |
-| `--z-modal` | `400` |
-| `--z-toast` | `500` |
+### Z-Index
+`--z-dropdown: 100` → `--z-toast: 500`
 
 ---
 
-## 2. Base Elements
+## Test Components
 
-### Buttons (`.btn`)
-
-| Variant | Class | Description |
-|---------|-------|-------------|
-| Primary | `.btn--primary` | Teal background, white text, hover darken + lift |
-| Secondary | `.btn--secondary` | White surface, teal border/text, hover teal tint |
-| Outline | `.btn--outline` | Transparent, border only, hover border darken |
-| Large | `.btn--lg` | Increased padding + font-size |
-| Small | `.btn--sm` | Reduced padding + font-size |
-| Disabled | `.btn:disabled` | 50% opacity, not-allowed cursor |
-
-**Base styles:** Inline-flex, centered, gap `var(--space-sm)`, padding `var(--space-md) var(--space-xl)`, 600 weight, `var(--radius-md)`, fast transition, focus-visible ring.
-
-### Links
-
-| Pattern | Selector | Behavior |
-|---------|----------|----------|
-| Standard | `a` | Brand color, hover darker, focus ring |
-| Button-like | `.link-btn` | Inline-flex, gap, 600 weight, brand color |
-
-### Form Controls
-
-| Element | Classes | States |
-|---------|---------|--------|
-| Input | `.form-input` | hover (border muted), focus (brand border + shadow), error (error border + shadow) |
-| Textarea | `.form-textarea` | Same as input, `min-height: 120px`, `resize: vertical` |
-| Label | `.form-label` | Block, 500 weight, small size |
-| Required mark | `.form-label__required` | Error color, inline |
-| Hint | `.form-hint` | Muted color, small, below input |
-| Error | `.form-error` | Hidden by default, error color, small, `aria-live="polite"` |
-| Group error | `.form-group--error` | Shows error, error border on input |
-| Success | `.form-success` | Hidden by default, success background/border/text |
-
-### Typography Utilities
-
-| Class | Purpose |
-|-------|---------|
-| `.sr-only` / `.visually-hidden` | Screen reader only (absolute, clipped) |
-| `h1`–`h4` | Fluid sizes via tokens, 1.2 line-height, 700 weight |
-| `p` | Margin-bottom `var(--space-md)` |
+| Test File | Coverage |
+|-----------|----------|
+| `theme-system.test.js` | CSS variables, dark mode blocks, hardcoded colors, footer contrast, transitions |
+| `accordion-flags.test.js` | Flag emojis in triggers, emoji font stack, line-height, font-size, layout shift |
+| `hero-variants.test.js` | 3 SVG variants exist, 560x420 viewBox, ≤50KB, brand colors, vector-only, referenced in HTML |
+| `telegram-icon.test.js` | SVG exists, viewBox, `fill="currentColor"`, stroke-width, aria-labels, paper-plane paths |
+| `workshop-page.test.js` | Page structure, meta tags, hero badges, sections, form fields, JS config, validation, banner, sitemap |
+| `russian-audit.test.js` | No Russian user-visible text in 6 files |
+| `logo-update.test.js` | Logo updates (not reviewed) |
+| `team-removal.test.js` | Team member removal (not reviewed) |
+| `experts-text.test.js` | Expert text content (not reviewed) |
+| `privacy-fixes.test.js` | Privacy page fixes (not reviewed) |
 
 ---
 
-## 3. Composite Components
+## Asset Inventory
 
-### Header (`.header`)
+### Images (`public/images/`)
+| File | Purpose | Formats |
+|------|---------|---------|
+| `logo.svg` | Main logo (header/footer) | SVG |
+| `logo-white.svg` | White logo variant | SVG |
+| `hero-variant-1/2/3.svg` | Hero illustration variants | SVG |
+| `iryna.svg`, `anna.svg`, `iryna-anna.svg` | Team photos | SVG + AVIF/WebP/JPG |
+| `icon-192.svg`, `icon-512.svg` | PWA icons | SVG |
+| `telegram-icon.svg` | Telegram icon (footer/contact) | SVG |
+| `og-home.png`, `og-workshop.png` | Open Graph images | PNG |
+| `terrakot_white_80x80.jpg` | Favicon/Apple touch icon | JPG |
 
-**Structure:**
-```
-.header
-├── .header__inner (flex, space-between, 72px height)
-│   ├── .header__logo (flex, gap-sm)
-│   │   ├── .header__logo-img (44px, round, object-fit: cover)
-│   │   └── .header__logo-text (xl, 700, -0.02em tracking)
-│   ├── .header__nav (desktop only, flex, gap-xl)
-│   │   └── .header__nav-link (500 weight, secondary color, animated underline)
-│   ├── .header__cta (desktop only, .btn--primary)
-│   └── .header__menu-btn (mobile only, 44px touch target)
-```
+### Styles
+| File | Purpose |
+|------|---------|
+| `public/css/style.css` | Complete design system (640+ lines) |
 
-**Behavior:**
-- Sticky top, backdrop blur, semi-transparent background
-- Dark mode: dark semi-transparent background
-- Mobile menu button toggles `.mobile-menu`
+### Scripts
+| File | Purpose |
+|------|---------|
+| `public/js/main.js` | Shared client logic |
+| `public/js/uk-workshop.js` | Workshop page logic |
 
-### Mobile Menu (`.mobile-menu`)
-
-**Structure:**
-```
-.mobile-menu (fixed, inset-0, z-modal, transform-X(100%))
-├── .mobile-menu__close (absolute top-right, 44px)
-├── .mobile-menu__nav (flex-col, gap-sm, mt-xl)
-│   └── .mobile-menu__link (block, lg, 500 weight, padding-md, radius-md)
-└── .mobile-menu__cta (flex-col, gap-md, mt-xl, .btn--primary--lg)
-```
-
-**States:**
-- `.mobile-menu--open` → `transform: translateX(0)`
-- CSS-only fallback: `:focus-within` opens menu (no-JS support)
-- JS: click btn → open, click close/links/backdrop/Esc → close
-- ARIA: `role="dialog"`, `aria-label`, `aria-expanded` on trigger
-
-### Service Card (`.service-card`)
-
-**Structure:**
-```
-.service-card (surface, border, radius-xl, p-xl, flex-col, hover: border brand-light + shadow-lg + translateY(-4px))
-├── .service-card__icon (56px, radius-lg, bg-alt, flex-center, brand color, 28px SVG)
-├── .service-card__title (text-lg, mb-sm)
-├── .service-card__description (text-sm, text-secondary, flex-1, mb-md)
-├── .service-card__price (text-2xl, 700, brand-primary, mb-md)
-├── .service-card__features (flex-col, gap-xs, mb-lg)
-│   └── .service-card__feature (flex, gap-sm, text-sm, text-secondary)
-│       └── SVG checkmark (18px, success color)
-└── .service-card__btn (.btn--primary, full width)
-```
-
-**Responsive:** 1-col (<640px), 2-col (640-1024px), 4-col (≥1024px)
-
-### Team Card (`.team-card`)
-
-**Structure:**
-```
-.team-card (text-center)
-├── .team-card__image (100%, aspect-ratio: 1, radius-xl, object-fit: cover, shadow-md, mb-md)
-├── .team-card__name (text-xl, mb-xs)
-├── .team-card__role (brand-primary, 500 weight, mb-sm)
-└── .team-card__bio (text-sm, text-secondary)
-```
-
-**Responsive:** 1-col (<640px), 2-col (≥640px)
-
-### Accordion Item (`.accordion__item`)
-
-**Structure:**
-```
-.accordion__item (surface, border, radius-md, overflow-hidden)
-├── .accordion__trigger (btn, full-width, flex justify-between, p-md-lg, base weight 600)
-│   ├── Text content
-│   └── .accordion__icon (24px, text-muted, transition rotate)
-└── .accordion__content (max-height: 0, transition max-height-base, will-change)
-    └── .accordion__content-inner (p-0-lg-lg, text-secondary, line-height-1.7)
-        ├── Paragraphs
-        └── ul (grid 1-col <640px, 2-col ≥640px, gap-sm)
-            └── li (flex, gap-sm, ::before checkmark success)
-```
-
-**Behavior:**
-- Single-open: clicking one closes others
-- Icon rotates 180deg on open
-- `max-height` animated to `scrollHeight`
-
-### Contact Method (`.contact-method`)
-
-**Structure:**
-```
-.contact-method (flex, gap-md, p-md, surface, border, radius-lg, hover: border brand-light + shadow-md)
-├── .contact-method__icon (48px, radius-md, bg-alt, flex-center, brand color, 24px SVG)
-└── .contact-method__content (flex-col, gap-xs)
-    ├── .contact-method__label (text-sm, text-muted)
-    └── .contact-method__value (500 weight, text color, hover brand)
-```
-
-### Social Link (`.contact__social-link`, `.footer__social-link`)
-
-**Variants:**
-| Context | Size | Background | Hover |
-|---------|------|------------|-------|
-| Contact section | 48px | surface, border | brand bg, white icon, translateY(-2px) |
-| Footer | 40px | rgba(255,255,255,0.1) | brand bg, white icon |
-
-**Common:** radius-full, flex-center, transition-base
-
----
-
-## 4. Layout Components
-
-### Container (`.container`)
-```css
-width: 100%;
-max-width: var(--container-max);  /* 1200px */
-margin: 0 auto;
-padding: 0 var(--container-padding);  /* 20px */
-```
-
-### Section (`.section`)
-```css
-padding: var(--space-3xl) 0;  /* 64px vertical */
-```
-- `.section--alt` → background: `var(--bg-alt)`
-
-### Section Header (`.section__header`)
-```css
-text-align: center;
-max-width: 700px;
-margin: 0 auto var(--space-2xl);
-```
-Contains: `.section__tag` (badge), `.section__title` (h2), `.section__description` (lg, secondary)
-
-### Grid Utilities
-| Pattern | Classes | Breakpoints |
-|---------|---------|-------------|
-| Services | `.services` | 1-col <640, 2-col 640-1024, 4-col ≥1024 |
-| Team | `.team` | 1-col <640, 2-col ≥640 |
-| Footer | `.footer__grid` | 1-col <640, 2fr + 3×1fr ≥640 |
-| Contact | `.contact` | 1-col <768, 2-col ≥768 |
-| About | `.about` | 1-col <768, 2-col ≥768 |
-| Hero | `.hero__content` | 1-col centered <768, 2-col 1fr 1fr ≥768 |
-
----
-
-## 5. Page Sections (public/index.html)
-
-### Hero (`.hero`)
-```
-.hero (relative, p-3xl, overflow-hidden)
-├── .hero__bg (abs, inset-0, z--1, gradient bg-alt→bg)
-├── .hero__bg-pattern (abs, inset-0, SVG pattern, opacity-0.5)
-└── .hero__content (grid, gap-xl, text-center → 2-col left-align ≥768)
-    ├── .hero__text (max-w-600)
-    │   ├── .hero__badge (inline-flex, bg-alt, brand, radius-full, text-sm 600)
-    │   ├── .hero__title (text-4xl, lh-1.1, span brand color)
-    │   ├── .hero__description (text-lg, text-secondary, max-w-520)
-    │   ├── .hero__actions (flex-col → row wrap ≥480, gap-md, center)
-    │   │   ├── .btn--primary--lg (scroll to contact)
-    │   │   └── .btn--secondary--lg (scroll to services)
-    │   └── .hero__stats (grid 2-col <768, 4-col ≥768, gap-md, mt-xl, pt-xl, border-top)
-    │       └── .stat (text-center)
-    │           ├── .stat__value (text-3xl, 700, brand, lh-1)
-    │           └── .stat__label (text-sm, text-muted, mt-xs)
-    └── .hero__visual (relative)
-        └── .hero__image (radius-xl, shadow-xl, picture: avif/webp/svg, eager load)
-```
-
-### Services (`#services`)
-```
-.section
-└── .container
-    ├── .section__header (tag, h2#services-title, description)
-    └── .services (grid)
-        └── 4× .service-card
-```
-
-### About (`#about`)
-```
-.section.section--alt
-└── .container
-    ├── .about (grid, gap-2xl, align-center → 2-col ≥768)
-    │   ├── .about__content
-    │   │   ├── .section__tag + h2#about-title + .about__text (lg, secondary)
-    │   │   └── .about__credentials (flex-wrap, gap-md)
-    │   │       └── 4× .credential (inline-flex, gap-sm, p-sm-md, bg-alt, radius-full, text-sm 500, secondary, icon brand)
-    │   └── .about__image (relative, radius-xl, overflow-hidden, shadow-xl)
-    │       ├── picture (avif/webp/svg, 100%, aspect-ratio: 4/3, cover)
-    │       └── .about__experience (abs, bottom/left/right-lg, surface, p-lg, radius-lg, shadow-lg, flex, gap-md)
-    │           ├── .about__experience-number (text-4xl, 700, brand, lh-1)
-    │           └── .about__experience-text (text-secondary)
-    └── .team (mt-3xl, grid)
-        ├── .section__header (h3)
-        └── 2× .team-card
-```
-
-### Countries/FAQ (`#countries`)
-```
-.section
-└── .container
-    ├── .section__header (tag, h2#countries-title, description)
-    └── .accordion (max-w-800, mx-auto, flex-col, gap-md)
-        └── 5× .accordion__item
-            ├── UK (🇬🇧)
-            ├── USA (🇺🇸)
-            ├── Canada (🇨🇦)
-            ├── Singapore (🇸🇬)
-            └── Schengen/EU (🇪🇺)
-```
-
-### Contact (`#contact`)
-```
-.section.section--alt
-└── .container
-    ├── .section__header (tag, h2#contact-title, description, text-left, max-w-none)
-    └── .contact (grid, gap-2xl → 2-col align-start ≥768)
-        ├── .contact__info (grid, gap-lg)
-        │   ├── .contact__title (text-3xl)
-        │   ├── .contact__description (lg, secondary)
-        │   ├── .contact__methods (flex-col, gap-md)
-        │   │   ├── .contact-method (email)
-        │   │   └── .contact-method (Telegram)
-        │   └── .contact__social (flex, gap-md, mt-md)
-        │       └── 3× .contact__social-link (Telegram, LinkedIn×2)
-        └── .contact-form (surface, border, radius-xl, p-xl)
-            ├── h3.contact-form__title (text-2xl, mb-lg)
-            ├── .form-group[data-field="name"]
-            │   ├── label (form-label + required)
-            │   ├── input#name (form-input, required, autocomplete=name, maxlength=100, placeholder, aria-describedby=name-hint)
-            │   ├── p#name-hint (form-hint)
-            │   └── p#name-error (form-error, aria-live=polite)
-            ├── .form-group[data-field="contact"]
-            │   ├── label (form-label + required)
-            │   ├── input#contact (form-input, required, autocomplete=tel, maxlength=200, placeholder, aria-describedby=contact-hint)
-            │   ├── p#contact-hint (form-hint)
-            │   └── p#contact-error (form-error, aria-live=polite)
-            ├── .form-group[data-field="message"]
-            │   ├── label (form-label, no required)
-            │   ├── textarea#message (form-textarea, maxlength=2000, placeholder, aria-describedby=message-hint)
-            │   ├── p#message-hint (form-hint)
-            │   └── p#message-error (form-error, aria-live=polite)
-            ├── .form-honeypot (abs, left:-9999px, 1px)
-            │   └── label#website (tabindex=-1, autocomplete=off)
-            ├── #form-status (role=status, aria-live=polite)
-            └── .btn--primary--lg.form-submit (full width, mt-md)
-```
-
----
-
-## 6. JavaScript Modules (public/js/main.js)
-
-All code wrapped in IIFE: `(() => { 'use strict'; ... })();`
-
-### Module: Mobile Menu
-| Function | Purpose |
-|----------|---------|
-| `openMenu()` | Adds `.mobile-menu--open`, locks body scroll, sets `aria-expanded=true` |
-| `closeMenu()` | Removes class, unlocks scroll, sets `aria-expanded=false` |
-| Event listeners | Button click, close click, link clicks, backdrop click, Escape key |
-
-### Module: Accordion
-| Function | Purpose |
-|----------|---------|
-| Click handler on `.accordion__trigger` | Single-open toggle, animates `max-height` to `scrollHeight` |
-
-### Module: Smooth Scroll
-| Function | Purpose |
-|----------|---------|
-| Anchor click handler | Prevents default, calculates target position minus header height, smooth scrolls |
-| Hash on load handler | Waits 100ms for layout, then smooth scrolls to hash target |
-
-### Module: Active Nav on Scroll
-| Function | Purpose |
-|----------|---------|
-| `updateActiveNav()` | Checks scroll position vs section positions, toggles `.header__nav-link--active` / `.mobile-menu__link--active` |
-| Scroll listener | RAF-throttled (`requestAnimationFrame` + `cancelAnimationFrame`) |
-
-### Module: Contact Form
-| Function | Purpose |
-|----------|---------|
-| `validatePhone(phone)` | Checks UA patterns (+380, 380, 0) after cleaning |
-| `formatPhone(phone)` | Normalizes to `+380XXXXXXXXX` |
-| `validateForm(formData)` | Returns error object {field: message} |
-| `showFieldError(field, message)` | Adds `.form-group--error`, sets error text, `aria-invalid`, `aria-describedby` |
-| `clearFieldError(field)` | Removes error class, restores `aria-describedby` to hint |
-| `clearAllErrors()` | Clears name, contact, message |
-| `showSuccess(message)` | Shows `.form-success--visible`, resets form |
-| `showError(message)` | Shows error in `#form-status` (role=alert) |
-| `setLoading(boolean)` | Disables button, shows spinner SVG + "Надсилаю...", injects keyframes style |
-| `blur` listener | Validates single field on blur |
-| `input` listener | Clears error immediately on typing |
-| `submit` handler | Prevents default, validates, formats phone, adds metadata, fetches `/api/contact`, redirects to `/thank-you.html` on success |
-
-### Module: Lazy Loading Images
-| Function | Purpose |
-|----------|---------|
-| `IntersectionObserver` | Observes `img[data-src]`, sets `src`/`srcset` on intersect (50px rootMargin), unobserves |
-
-### Module: Hero Preload
-| Function | Purpose |
-|----------|---------|
-| Desktop only (≥768px) | Creates `<link rel="preload" as="image">` for hero image |
-
----
-
-## 7. Page-Level Components (Other HTML Files)
-
-### Privacy Page (`privacy.html`)
-- Same header/footer as index
-- Main: `.section` with max-w-800, legal content (h1, date, h2/h3 sections, ul lists)
-- `noindex, follow` robots
-- Cloudflare Analytics beacon
-
-### Terms Page (`terms.html`)
-- Identical structure to privacy.html
-- Content: 10 sections (acceptance, services, pricing, liability, cancellation, IP, restrictions, changes, law, contacts)
-
-### 404 Page (`404.html`)
-- Same header/footer
-- Main: `.error-page` (min-h-60vh, flex-center, text-center)
-- `.error-page__code` (clamp 6rem-12rem, brand color)
-- `.error-page__title` + `.error-page__description` + `.error-page__actions` (2 buttons)
-- `noindex, nofollow`
-
-### Thank You Page (`thank-you.html`)
-- Same header/footer
-- Main: `.thank-you` (min-h-60vh, flex-center, text-center)
-- `.thank-you__card` with icon (80px, radius-full, bg-alt, success color, checkmark SVG)
-- Title + message + actions (2 buttons) + contact methods (email + Telegram links)
-- Inline script: Cloudflare Analytics `track('form_submit', {success: true})`
-- `noindex`
-
----
-
-## 8. Image Assets Inventory
-
-| File | Purpose | Formats | Dimensions |
-|------|---------|---------|------------|
-| `logo-white.svg` | Primary logo (header, footer) | SVG | 44×44 (header), 40×40 (footer) |
-| `logo-teal-192.png` | PWA icon (legacy) | PNG | 192×192 |
-| `logo-teal-512.png` | PWA icon (legacy) | PNG | 512×512 |
-| `apple-touch-icon.svg` | iOS home screen | SVG | — |
-| `icon-192.svg` | PWA manifest icon | SVG | 192×192 |
-| `icon-512.svg` | PWA manifest icon | SVG | 512×512 |
-| `og-home.svg` | Open Graph social preview | SVG | 1200×630 (recommended) |
-| `hero-consultation.*` | Hero illustration | SVG, WebP, AVIF, JPG | 560×420 |
-| `iryna.*` | Team photo: Iryna | SVG, WebP, AVIF, JPG | 280×280 |
-| `anna.*` | Team photo: Anna | SVG, WebP, AVIF, JPG | 280×280 |
-| `iryna-anna.*` | Team duo photo | SVG, WebP, AVIF, JPG | 560×420 |
-
-**Format Strategy:** `<picture>` with `source type="image/avif"`, `source type="image/webp"`, fallback `img src=".svg"`. All images have explicit `width`/`height` for CLS prevention.
-
----
-
-## 9. Configuration Components
-
-### `_headers` — Security & Caching Rules
-- Global security headers (CSP, X-Frame-Options, etc.)
-- Per-path caching rules (immutable for assets, no-cache for HTML/API)
-- CORS for `/api/*`
-
-### `manifest.json` — PWA Manifest
-- Name, short_name, description
-- Display: standalone
-- Theme color: `--brand-primary`
-- Icons: SVG maskable (192, 512)
-- Categories: travel, business
-
-### `sitemap.xml` — SEO Sitemap
-- 7 URLs with hreflang="uk"
-- changefreq: weekly/monthly/yearly
-- priority: 1.0 → 0.2
-
-### `robots.txt` — Crawler Directives
-- Allow all
-- Sitemap reference
-- Commented disallows for /api/, /_headers, /_redirects
-
-### `wrangler.jsonc` — Worker Config
-- name: `terrakot-in-ua` (immutable)
-- main: `./src/index.js`
-- assets: `./public` with `run_worker_first: ["/api/*"]`
-- route: `terrakot.in.ua` custom domain
-
----
-
-## 10. Component Dependencies Graph
-
-```
-Design Tokens (:root)
-    │
-    ├── Base Elements (btn, form controls, links, typography)
-    │       │
-    │       ├── Composite Components
-    │       │       ├── Header → uses btn, logo
-    │       │       ├── Mobile Menu → uses btn, nav links
-    │       │       ├── Service Card → uses btn, icon, typography
-    │       │       ├── Team Card → uses typography, image
-    │       │       ├── Accordion → uses typography, transitions
-    │       │       ├── Contact Method → uses icon, typography
-    │       │       └── Social Link → uses icon, transitions
-    │       │
-    │       ├── Layout Components
-    │       │       ├── Container
-    │       │       ├── Section
-    │       │       ├── Section Header
-    │       │       └── Grid Systems
-    │       │
-    │       └── Page Sections (compose layout + composites)
-    │               ├── Hero → uses btn, stats, image
-    │               ├── Services → uses Service Card grid
-    │               ├── About → uses credentials, Team Card grid
-    │               ├── Countries → uses Accordion
-    │               └── Contact → uses Contact Method, Social Link, Form Controls
-    │
-    └── JavaScript Modules (enhance composites)
-            ├── Mobile Menu → enhances .mobile-menu
-            ├── Accordion → enhances .accordion__item
-            ├── Smooth Scroll → enhances anchor links
-            ├── Active Nav → enhances header/mobile nav links
-            ├── Contact Form → enhances .contact-form
-            ├── Lazy Loading → enhances img[data-src]
-            └── Hero Preload → enhances .hero__image
-```
+### Config
+| File | Purpose |
+|------|---------|
+| `wrangler.jsonc` | Worker config |
+| `package.json` | NPM config |
+| `public/manifest.json` | PWA manifest |
