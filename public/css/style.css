@@ -192,7 +192,9 @@ p { margin-bottom: var(--space-md); }
 
 /* Explicit dark mode button fixes - ensure text stays visible on hover */
 [data-theme="dark"] .btn--primary:hover,
-[data-theme="dark"] .btn--primary:focus-visible,
+[data-theme="dark"] .btn--primary:focus-visible {
+  color: var(--brand-white);
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .btn--primary:hover,
   :root:not([data-theme="light"]) .btn--primary:focus-visible {
@@ -571,7 +573,12 @@ p { margin-bottom: var(--space-md); }
 .contact__social-link i { font-size: 1.2rem; }
 
 /* Dark mode: ensure contact social icons are visible */
-[data-theme="dark"] .contact__social-link,
+[data-theme="dark"] .contact__social-link {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--brand-primary);
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .contact__social-link {
     background: var(--surface);
