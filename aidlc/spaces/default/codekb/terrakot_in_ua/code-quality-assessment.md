@@ -1,311 +1,204 @@
-# Code Quality Assessment — TerraKot
+# Code Quality Assessment
 
-## Executive Summary
+## Test Coverage
 
-**Overall Rating: A- (High Quality)**
+### Test Suite Overview
+- **Test Runner**: Node.js built-in (`node --test`)
+- **Test Files**: 10 files in `test/`
+- **Test Helpers**: `test-helpers.js` (JSDOM, assertions, file utilities)
+- **Coverage Tooling**: None configured (no `c8`, `istanbul`, or similar)
 
-The TerraKot codebase is a well-architected, production-ready static site + API worker with excellent attention to performance, security, accessibility, and maintainability. The zero-dependency approach eliminates supply chain risk and build complexity. Minor areas for improvement exist in test coverage, distributed rate limiting, and code organization as the project scales.
+### Test Categories
+| Test File | Scope | Type |
+|-----------|-------|------|
+| `theme-system.test.js` | CSS variables, dark mode, hardcoded colors, transitions | Static analysis (CSS parsing) |
+| `accordion-flags.test.js` | Flag emojis, font stack, line-height, layout shift | Static analysis (HTML/CSS parsing) |
+| `hero-variants.test.js` | SVG existence, dimensions, file size, brand colors, vector-only | Static analysis (SVG parsing) |
+| `telegram-icon.test.js` | SVG structure, `fill="currentColor"`, stroke-width, aria-labels | Static analysis (SVG/HTML parsing) |
+| `workshop-page.test.js` | Page structure, meta tags, hero, sections, form, JS config, sitemap | Static analysis (HTML/JS parsing) |
+| `russian-audit.test.js` | Russian text detection in user-visible content | Static analysis (HTML/JS parsing) |
+| `logo-update.test.js` | Logo updates | Not reviewed |
+| `team-removal.test.js` | Team member removal | Not reviewed |
+| `experts-text.test.js` | Expert text content | Not reviewed |
+| `privacy-fixes.test.js` | Privacy page fixes | Not reviewed |
 
----
+### Coverage Gaps
+| Area | Status | Notes |
+|------|--------|-------|
+| **Worker logic** (`src/index.js`) | ❌ No tests | Validation, rate limiting, Telegram integration untested |
+| **Client JS runtime behavior** | ❌ No tests | Theme toggle, form submission, accordion interaction untested in browser |
+| **Integration (Worker + Client)** | ❌ No tests | End-to-end form flow untested |
+| **Visual regression** | ❌ No tests | No screenshot testing |
+| **Accessibility (a11y)** | ⚠️ Partial | ARIA tested in telegram-icon; no axe/lighthouse CI |
+| **Performance budgets** | ❌ No tests | No Lighthouse CI, no bundle size limits |
+| **Cross-browser** | ❌ No tests | Single environment (JSDOM) |
 
-## Assessment Dimensions
-
-### 1. Architecture & Design (A+)
-
-| Criterion | Score | Notes |
-|-----------|-------|-------|
-| **Separation of Concerns** | ✅ Excellent | Worker (API) + Static Assets + Client JS cleanly separated |
-| **Scalability** | ✅ Good | Cloudflare edge scales automatically; stateless Worker |
-| **Resilience** | ✅ Good | Graceful degradation (CSS-only fallbacks), proper error handling |
-| **Security by Design** | ✅ Excellent | CSP, honeypot, rate limiting, secrets isolation, no cookies |
-| **Performance by Design** | ✅ Excellent | Immutable caching, modern formats, lazy loading, preload hints |
-
-**Strengths:**
-- `run_worker_first: ["/api/*"]` pattern cleanly separates API from static
-- In-memory rate limiting appropriate for free-tier spam protection
-- Honeypot + server validation defense-in-depth
-- Secrets never in code, never client-accessible
-
-### 2. Code Quality (A)
-
-#### Worker (`src/index.js`) — 195 lines
-
-| Aspect | Assessment |
-|--------|------------|
-| **Structure** | Clean: entry point → helpers → main handler |
-| **Error Handling** | Comprehensive: try/catch on JSON parse, validation errors with specific messages, Telegram errors logged + user-friendly response |
-| **Validation** | Server-side mirrors client-side; honeypot checked first (fast fail) |
-| **Rate Limiting** | Functional but per-isolate (see Limitations) |
-| **Input Sanitization** | `trim()`, `slice(maxLength)` on all fields |
-| **Logging** | `console.error` for secrets missing, Telegram failures — appropriate |
-| **Type Safety** | JSDoc comments absent; vanilla JS |
-
-**Minor Issues:**
-- Rate limit store is `Map` in module scope — resets per isolate, not distributed
-- No request ID / correlation ID for debugging
-- Magic numbers (5 req/min, 60s window) could be constants at top
-
-#### CSS (`public/css/style.css`) — 389 lines
-
-| Aspect | Assessment |
-|--------|------------|
-| **Organization** | Logical: tokens → reset → base → components → sections → utilities |
-| **Design Tokens** | Comprehensive CSS custom properties for all values |
-| **Dark Mode** | Proper `@media (prefers-color-scheme: dark)` overrides |
-| **Responsive** | Mobile-first, fluid typography via `clamp()`, breakpoint-based grids |
-| **Performance** | No `@import`, single file, minimal specificity |
-| **Accessibility** | Focus-visible styles, reduced motion not addressed, contrast tokens |
-| **Maintainability** | Consistent naming (BEM-ish), no magic numbers |
-
-**Minor Issues:**
-- Large single file — could split into partials if team grows (but no build step)
-- Some duplicate patterns (e.g., SVG icon sizing repeated)
-- `will-change` on accordion content — good optimization
-
-#### Client JS (`public/js/main.js`) — 384 lines
-
-| Aspect | Assessment |
-|--------|------------|
-| **Module Pattern** | IIFE with `'use strict'` — clean encapsulation |
-| **Event Delegation** | Used appropriately (form inputs, accordion triggers) |
-| **Performance** | RAF-throttled scroll, IntersectionObserver for lazy loading |
-| **Accessibility** | Excellent: `aria-invalid`, `aria-describedby`, `aria-live`, focus management |
-| **Validation** | Client mirrors server; real-time (blur + input) UX |
-| **Error Handling** | Try/catch on fetch, network error fallback, user-friendly messages |
-| **Progressive Enhancement** | CSS-only fallbacks for menu/accordion |
-
-**Minor Issues:**
-- Spinner CSS injected dynamically — could be in stylesheet
-- `formatPhone`/`validatePhone` duplicated from server (DRY violation)
-- No TypeScript / JSDoc for complex functions
-- `cloudflareAnalytics` global assumed — no feature detection
-
-#### HTML (`public/index.html`) — 620 lines
-
-| Aspect | Assessment |
-|--------|------------|
-| **Semantics** | Excellent: proper heading hierarchy, landmarks, article/section usage |
-| **SEO** | Complete: meta, OG, Twitter, JSON-LD (LocalBusiness + Service graph), canonical |
-| **Performance** | Resource hints, explicit image dimensions, modern formats via `<picture>` |
-| **Accessibility** | ARIA labels, roles, live regions, autocomplete, required indicators |
-| **PWA** | Manifest linked, icons defined, theme color |
-| **Maintainability** | Inline SVG icons (no requests), but large file — could use partials |
-
-**Minor Issues:**
-- Header/footer/navigation duplicated across 5 HTML pages (no templating)
-- Cloudflare Analytics token placeholder not replaced
-- Large inline JSON-LD — could be extracted
+### Test Quality Observations
+- Tests are **static analysis only** — they parse files and assert on content, not runtime behavior
+- JSDOM used but **no scripts executed** (`runScripts: 'outside-only'`)
+- Good coverage of **structural requirements** (meta tags, form fields, SVG properties)
+- **Russian audit** is comprehensive heuristic-based scanning
+- No **mutation testing**, **property-based testing**, or **contract testing**
 
 ---
 
-### 3. Security (A)
+## Linting & Formatting
 
-| Control | Implementation | Score |
-|---------|----------------|-------|
-| **HTTPS/TLS** | Cloudflare Universal SSL + HSTS | ✅ |
-| **CSP** | Strict, allows only self + telegram.org + cloudflare.com | ✅ |
-| **X-Frame-Options** | DENY | ✅ |
-| **X-Content-Type-Options** | nosniff | ✅ |
-| **Referrer-Policy** | strict-origin-when-cross-origin | ✅ |
-| **Permissions-Policy** | Camera/mic/geo disabled | ✅ |
-| **Rate Limiting** | 5 req/min/IP (per isolate) | ⚠️ Not distributed |
-| **Honeypot** | Hidden `website` field | ✅ |
-| **Input Validation** | Server + client, length/format | ✅ |
-| **Secrets Management** | Env vars only, never in code/client | ✅ |
-| **No Cookies/Trackers** | v1 has zero (analytics optional) | ✅ |
-| **CORS** | Restricted to own domain | ✅ |
+### Configuration
+| Tool | Config File | Status |
+|------|-------------|--------|
+| **ESLint** | None found | ❌ Not configured |
+| **Prettier** | None found | ❌ Not configured |
+| **Stylelint** | None found | ❌ Not configured |
+| **HTMLHint** | None found | ❌ Not configured |
 
-**Gap:** Rate limiting not distributed across isolates — a determined attacker could bypass by hitting different edge nodes. Acceptable for v1 spam protection.
-
----
-
-### 4. Accessibility (WCAG 2.1 AA) (A-)
-
-| Criterion | Status | Notes |
-|-----------|--------|-------|
-| **1.1.1 Non-text Content** | ✅ | All images have alt, SVG icons `aria-hidden`, decorative backgrounds |
-| **1.3.1 Info & Relationships** | ✅ | Semantic HTML, proper heading hierarchy, form labels |
-| **1.4.3 Contrast (Minimum)** | ✅ | Design tokens support 4.5:1 in both themes |
-| **1.4.4 Resize Text** | ✅ | Fluid `clamp()` typography, relative units |
-| **2.1.1 Keyboard** | ✅ | All interactive elements reachable, Escape closes menu |
-| **2.1.2 No Keyboard Trap** | ✅ | Modal menu closable via Escape/backdrop |
-| **2.4.3 Focus Order** | ✅ | Logical tab order, visible focus rings |
-| **2.4.7 Focus Visible** | ✅ | `focus-visible` styles on all interactive elements |
-| **3.2.1 On Focus** | ✅ | No unexpected changes on focus |
-| **3.3.1 Error Identification** | ✅ | Inline errors with `aria-live`, `aria-invalid` |
-| **3.3.2 Labels/Instructions** | ✅ | Labels, hints, required indicators, autocomplete |
-| **4.1.2 Name/Role/Value** | ✅ | Native elements + ARIA where needed |
-
-**Minor Gaps:**
-- `prefers-reduced-motion` not respected (transitions always animate)
-- Skip link not provided (mitigated by simple structure)
-- `lang="uk"` set but no language switching
+### Code Style Consistency
+| Aspect | Consistency | Notes |
+|--------|-------------|-------|
+| **Indentation** | ✅ Good | 2 spaces throughout |
+| **Quotes** | ⚠️ Mixed | Single in JS, double in HTML attributes |
+| **Semicolons** | ✅ Consistent | Used in JS |
+| **Naming** | ✅ Good | camelCase (JS), kebab-case (CSS, files) |
+| **CSS Organization** | ⚠️ Monolithic | Single 640+ line file, no component splitting |
+| **JS Organization** | ⚠️ Duplicated | Theme toggle logic in both `main.js` and `uk-workshop.js` |
 
 ---
 
-### 5. Performance (A)
+## CI/CD
 
-| Metric | Target | Implementation |
-|--------|--------|----------------|
-| **Lighthouse Mobile** | ≥90 all categories | Mobile-first, minimal JS/CSS, optimized images |
-| **FCP/LCP** | <2.5s | Hero preload, eager hero load, critical CSS inline (single file) |
-| **CLS** | <0.1 | Explicit image dimensions, aspect-ratio, font-display not needed (system fonts) |
-| **TBT** | <200ms | No main-thread blocking JS, deferred script |
-| **Cache Hit Rate** | High | 1-year immutable for assets, edge CDN |
+### Current State
+| Pipeline | Status | Notes |
+|----------|--------|-------|
+| **GitHub Actions / GitLab CI** | ❌ Not configured | No CI files found |
+| **Cloudflare Auto-deploy** | ✅ Active | Triggers on `git push` to main |
+| **Pre-deploy Checks** | ❌ None | No lint, test, or type check before deploy |
+| **Post-deploy Smoke Tests** | ❌ None | No verification after deploy |
 
-**Optimizations Present:**
-- ✅ Brotli/Gzip (Cloudflare auto)
-- ✅ HTTP/2 + HTTP/3
-- ✅ Global CDN (200+ PoPs)
-- ✅ Immutable asset caching (1 year)
-- ✅ Modern image formats (AVIF/WebP/SVG)
-- ✅ Lazy loading (IntersectionObserver)
-- ✅ Resource hints (preconnect/dns-prefetch)
-- ✅ Hero preload (desktop)
-- ✅ Inline SVG icons (zero requests)
-- ✅ System font stack (zero font requests)
-- ✅ Single CSS/JS file (minimal requests)
+### Deployment Flow
+```
+git push → Cloudflare detects changes → Build (no-op) → Deploy → Live
+```
+**Risk**: Broken code deploys directly to production with no gate.
 
 ---
 
-### 6. SEO (A)
+## Documentation Quality
 
-| Feature | Implementation |
-|---------|----------------|
-| **Meta Tags** | Title, description, canonical, robots, viewport, theme-color |
-| **Open Graph** | Complete: type, title, description, image, url |
-| **Twitter Cards** | summary_large_image |
-| **JSON-LD** | LocalBusiness + 4 Service objects in @graph |
-| **Sitemap** | 7 URLs, hreflang, changefreq, priority |
-| **Robots.txt** | Allow all, sitemap reference |
-| **Structured Data** | Rich Results Test compatible |
-| **Semantic HTML** | Proper heading hierarchy, landmarks |
-| **Performance** | Core Web Vitals optimized |
-
----
-
-### 7. Maintainability (B+)
-
-| Factor | Assessment |
-|--------|------------|
-| **Code Organization** | Good separation (Worker/CSS/JS/HTML), but single-file per type |
-| **Duplication** | Header/footer/nav duplicated across 5 HTML pages |
-| **DRY Violations** | Phone validation duplicated (client/server), spinner CSS in JS |
-| **Documentation** | Excellent README, CONTENT_EDITING.md, TELEGRAM_SETUP.md |
-| **Config Management** | Single `wrangler.jsonc`, `_headers` for security/caching |
-| **Secrets** | Properly isolated, documented |
-| **No Build Step** | Maximum simplicity, but no templating/partials |
-| **Type Safety** | None (vanilla JS) — acceptable for size |
-
-**Risk:** As content grows, HTML duplication becomes maintenance burden. Consider:
-- Static site generator (Eleventy, Astro) — adds build step
-- Decap CMS — Git-based, no build step required
-- Client-side templating — adds complexity
+| Document | Status | Quality |
+|----------|--------|---------|
+| `README.md` | ✅ Exists | Good: setup, deploy, secrets, Telegram setup |
+| `TELEGRAM_SETUP.md` | ✅ Exists | Detailed: bot creation, chat ID retrieval |
+| `CONTENT_EDITING.md` | ✅ Exists | Guide for non-technical content updates |
+| `CHANGES.md` | ✅ Exists | Chronological change log |
+| `AI_DLC_INCEPTION.md` | ✅ Exists | Project inception document |
+| `wrangler.jsonc` comments | ✅ Inline | Explains routing, assets, secrets |
+| `src/index.js` header | ✅ Inline | Documents endpoints, secrets |
+| `package.json` scripts | ✅ Documented | `build`, `deploy`, `test` commands |
+| **API Docs** | ❌ Missing | No OpenAPI/Swagger for `/api/contact` |
+| **Architecture Docs** | ❌ Missing | No ADR, no system diagram in repo |
+| **Component Docs** | ❌ Missing | No Storybook, no component catalog |
 
 ---
 
-### 8. Testing (D — Major Gap)
+## Technical Debt
 
-| Test Type | Status | Notes |
-|-----------|--------|-------|
-| **Unit Tests** | ❌ None | No test framework, no test files |
-| **Integration Tests** | ❌ None | No API testing |
-| **E2E Tests** | ❌ None | No Playwright/Cypress |
-| **Visual Regression** | ❌ None | |
-| **Accessibility Tests** | ❌ None | No axe-core integration |
-| **Performance Tests** | ❌ None | No Lighthouse CI |
-| **Manual Testing** | ✅ Documented | Local dev + production smoke test |
+### High Priority
+| Issue | Location | Impact | Effort |
+|-------|----------|--------|--------|
+| **No CI pipeline** | — | Broken code reaches production | Medium |
+| **Worker untested** | `src/index.js` | Validation/Telegram failures silent | Medium |
+| **HTML duplication** | 5 pages | Header/footer changes = 5 edits | Low (add templating) |
+| **JS duplication** | `main.js` + `uk-workshop.js` | Theme toggle logic ×2 | Low (extract module) |
 
-**Critical Gap:** Zero automated tests. For a production business site handling leads, this is a significant risk.
+### Medium Priority
+| Issue | Location | Impact | Effort |
+|-------|----------|--------|--------|
+| **No linting/formatting** | All code | Inconsistent style over time | Low (add ESLint/Prettier) |
+| **Monolithic CSS** | `style.css` | Hard to maintain, unused styles | Medium (split + purge) |
+| **No minification** | CSS/JS/HTML | Larger payloads | Low (add build step) |
+| **No CSP headers** | Worker/Pages | XSS risk higher | Low (add headers) |
+| **Inline SVG duplication** | 5 pages (footer social) | Icon changes = 5 edits | Low (componentize) |
 
-**Recommended Minimum:**
-- Unit tests for `validateContact`, `checkRateLimit`, `validateForm`
-- Integration test for `/api/contact` (happy path + validation errors + rate limit)
-- E2E smoke test: form submit → thank-you page
-- Accessibility audit in CI
-
----
-
-## Technical Debt Inventory
-
-| ID | Component | Issue | Severity | Effort | Recommendation |
-|----|-----------|-------|----------|--------|----------------|
-| TD-001 | `src/index.js` | Rate limit per-isolate, not distributed | Medium | Medium | Use Durable Objects for shared rate limit |
-| TD-002 | `src/index.js` + `main.js` | Phone validation duplicated | Low | Low | Shared validation module (requires build step) or accept duplication |
-| TD-003 | `main.js` | Spinner CSS injected at runtime | Low | Low | Move to `style.css` with `.spinner` class |
-| TD-004 | `index.html` et al. | Header/footer/nav duplicated 5× | Medium | Medium | Decap CMS or SSG with partials |
-| TD-005 | `index.html` | Large inline JSON-LD | Low | Low | Extract to separate file, fetch/inline at build |
-| TD-006 | All | Zero automated tests | **High** | Medium | Add Vitest + Playwright |
-| TD-007 | `main.js` | `cloudflareAnalytics` global assumed | Low | Low | Feature detection: `if (window.cloudflareAnalytics)` |
-| TD-008 | CSS | Large single file (389 lines) | Low | Low | Acceptable for now; split if team grows |
-| TD-009 | Worker | No request correlation IDs | Low | Low | Add `crypto.randomUUID()` for logging |
-| TD-010 | HTML | Analytics token placeholder | Low | Low | Replace with real token or remove |
+### Low Priority
+| Issue | Location | Impact | Effort |
+|-------|----------|--------|--------|
+| **No TypeScript** | JS files | No type safety | High (migration) |
+| **No image optimization pipeline** | `images/` | Manual AVIF/WebP creation | Medium |
+| **No dependency scanning** | `package.json` | Supply chain risk (low — only 2 deps) | Low |
+| **No error tracking** | Worker | Silent failures in production | Medium (add Sentry) |
 
 ---
 
-## Code Style & Conventions
+## Security Assessment
 
-### JavaScript
-- **ES2022+** — `const/let`, arrows, `async/await`, destructuring, template literals
-- **IIFE Module** — Single global scope pollution
-- **Naming** — camelCase variables/functions, PascalCase constructors (none used)
-- **Error Handling** — Try/catch on async boundaries, early returns
-- **Comments** — Minimal, self-documenting code preferred
-
-### CSS
-- **BEM-ish** — `.block__element--modifier`
-- **Custom Properties** — All values tokenized
-- **Mobile-First** — Min-width breakpoints
-- **Logical Properties** — Not used (physical `left/right` in a few places)
-- **No `!important`** — Clean specificity management
-
-### HTML
-- **Semantic Elements** — Consistent usage
-- **Accessibility Attributes** — ARIA where native insufficient
-- **Resource Hints** — Preconnect for critical third-party
-- **Image Optimization** — `<picture>` with formats, explicit dimensions
+| Control | Status | Notes |
+|---------|--------|-------|
+| **Secrets in code** | ✅ None | `.dev.vars` gitignored, secrets in Cloudflare dashboard |
+| **Rate limiting** | ✅ Implemented | 5 req/min/IP in Worker |
+| **Honeypot** | ✅ Implemented | `website` field on both forms |
+| **Input validation** | ✅ Both sides | Client + server validation |
+| **HTTPS enforced** | ✅ Cloudflare | Custom domain + automatic TLS |
+| **CSP** | ❌ Missing | No Content-Security-Policy header |
+| **CORS** | ✅ Same-origin | Worker only called from own pages |
+| **Dependency vulnerabilities** | ✅ Low risk | Only 2 dev deps, both popular/maintained |
+| **Secrets rotation** | ⚠️ Manual | No automated rotation process |
 
 ---
 
-## Comparison to Industry Benchmarks
+## Performance Assessment
 
-| Benchmark | TerraKot | Typical React SPA | Typical WordPress |
-|-----------|----------|-------------------|-------------------|
-| **Dependencies** | 0 | 200+ | 20+ (plugins) |
-| **Build Step** | None | Complex | None (but PHP runtime) |
-| **Bundle Size (JS)** | 12 KB | 150-500 KB | 100-300 KB |
-| **CSS Size** | 14 KB | 50-200 KB | 100-500 KB |
-| **Time to Interactive** | ~1s | 3-8s | 2-5s |
-| **Security Surface** | Minimal | Large | Large |
-| **Deploy Complexity** | `git push` | CI/CD pipeline | FTP/SSH + DB |
-| **Hosting Cost** | $0 | $5-50+/mo | $5-30+/mo |
-| **Maintenance Burden** | Near-zero | Ongoing | Ongoing |
-
----
-
-## Recommendations by Priority
-
-### P0 — Critical (Do Before Scale)
-1. **Add automated tests** — Unit + integration for API, E2E for form flow
-2. **Replace analytics placeholder** — Configure Cloudflare Web Analytics or remove beacon
-
-### P1 — High (Next Sprint)
-3. **Distributed rate limiting** — Durable Objects for production hardening
-4. **HTML templating solution** — Decap CMS (no build) or Eleventy (build) to eliminate duplication
-
-### P2 — Medium (Technical Debt)
-5. **Extract shared validation** — Single source of truth for phone/email rules
-6. **Move spinner to CSS** — Remove runtime style injection
-7. **Add request IDs** — Correlation for debugging
-8. **Respect `prefers-reduced-motion`** — Accessibility polish
-
-### P3 — Low (Nice to Have)
-9. **TypeScript adoption** — If team grows beyond 1-2 developers
-10. **Lighthouse CI** — Automated performance regression detection
-11. **Visual regression testing** — If design system expands
+| Metric | Current | Target | Notes |
+|--------|---------|--------|-------|
+| **HTML Size** | ~15-25 KB | < 30 KB | ✅ Good |
+| **CSS Size** | ~25 KB (unminified) | < 20 KB minified | ⚠️ Add minification |
+| **JS Size** | ~20 KB total (unminified) | < 15 KB minified | ⚠️ Add minification |
+| **Image Optimization** | Manual AVIF/WebP | Automated pipeline | ⚠️ Manual only |
+| **Font Loading** | System fonts only | — | ✅ Optimal |
+| **Third-party Requests** | FontAwesome (CSS), CF Analytics (JS) | Minimize | ⚠️ 2 external |
+| **Cache Headers** | Cloudflare auto | — | ✅ Handled by platform |
+| **Worker Cold Start** | ~0ms (V8 isolates) | — | ✅ Optimal |
 
 ---
 
-## Conclusion
+## Accessibility Assessment
 
-The TerraKot codebase is **production-ready and well-engineered** for its scope. The zero-dependency, zero-build architecture is a significant strength for a small business site. The primary risk is **lack of automated testing** — a single regression in the contact form could silently lose leads. Addressing the P0 items would bring the codebase to enterprise-grade reliability while preserving its simplicity.
+| Criterion | Status | Evidence |
+|-----------|--------|----------|
+| **Semantic HTML** | ✅ Good | `header`, `main`, `footer`, `section`, `article`, `nav` |
+| **ARIA Labels** | ✅ Good | Buttons, forms, navigation, social links |
+| **Focus Visible** | ✅ Good | `:focus-visible` styles in CSS |
+| **Color Contrast** | ⚠️ Partial | Dark mode overrides exist; not systematically tested |
+| **Keyboard Navigation** | ✅ Good | All interactive elements reachable |
+| **Screen Reader** | ⚠️ Partial | `aria-live` on form status, `visually-hidden` labels |
+| **Language Declaration** | ✅ Good | `lang="uk"` on all pages |
+| **Alt Text** | ✅ Good | Images have `alt` (empty for decorative) |
+
+---
+
+## Maintainability Scorecard
+
+| Dimension | Score (1-5) | Notes |
+|-----------|-------------|-------|
+| **Testability** | 2 | Worker untested; client JS not testable in isolation |
+| **Modularity** | 2 | Monolithic CSS, duplicated JS, no build system |
+| **Deployability** | 3 | Simple but no safety gates |
+| **Observability** | 1 | No logging, metrics, error tracking |
+| **Security** | 4 | Good practices, missing CSP |
+| **Performance** | 4 | Lightweight, no framework overhead |
+| **Documentation** | 3 | Good user docs, missing technical docs |
+| **Overall** | **2.7** | Functional but lacks engineering guardrails |
+
+---
+
+## Recommendations (Priority Order)
+
+1. **Add CI Pipeline** — GitHub Actions: `npm test` + lint on every push/PR
+2. **Test Worker** — Add integration tests for `src/index.js` (validation, rate limit, Telegram)
+3. **Extract Shared JS** — Move theme toggle to shared module, import in both files
+4. **Add Linting** — ESLint + Prettier + Stylelint with CI enforcement
+5. **Add CSP Header** — In Worker response for `/api/contact` and via `_headers` for static
+6. **Minify Assets** — Add build step (esbuild, cssnano, html-minifier) or Cloudflare Auto-Minify
+7. **Componentize HTML** — Use templating (Nunjucks, 11ty, or Cloudflare Workers HTMLRewriter)
+8. **Add Error Tracking** — Sentry or Cloudflare Workers Tail + Logpush
+9. **Automate Image Optimization** — Sharp or Cloudflare Images
+10. **Accessibility Audit** — axe-core in CI, Lighthouse CI

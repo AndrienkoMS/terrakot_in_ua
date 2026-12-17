@@ -1,323 +1,220 @@
-# API Documentation — TerraKot
+# API Documentation
 
-## Overview
+## External APIs
 
-The TerraKot API is a single-endpoint REST API hosted on Cloudflare Workers. It handles contact form submissions with validation, rate limiting, and Telegram notification delivery.
+### Telegram Bot API
+**Base URL**: `https://api.telegram.org/bot<TELEGRAM_BOT_TOKEN>/`
 
-**Base URL:** `https://terrakot.in.ua/api`
-**Protocol:** HTTPS only
-**Content-Type:** `application/json`
-**Authentication:** None (public endpoint with honeypot + rate limiting)
+**Endpoints Used**:
+- `POST /sendMessage` — Send form submissions to Telegram group
 
-## Endpoints
+**Authentication**: Bot token in URL path (set via Cloudflare secret `TELEGRAM_BOT_TOKEN`)
 
-### POST /api/contact
-
-Submit a contact form inquiry. Validates input, checks honeypot, enforces rate limits, and forwards to Telegram.
-
-#### Request
-
-**Headers:**
-```
-Content-Type: application/json
-```
-
-**Body:**
+**Request Format** (Contact Form):
 ```json
 {
-  "name": "string (required, 2-100 chars)",
-  "contact": "string (required, email or Ukrainian phone)",
-  "message": "string (optional, max 2000 chars)",
-  "website": "string (honeypot - must be empty)",
-  "referrer": "string (auto-added by client)",
-  "timestamp": "ISO8601 string (auto-added by client)",
-  "page": "string (auto-added by client)"
-}
-```
-
-**Field Details:**
-
-| Field | Required | Type | Constraints | Validation |
-|-------|----------|------|-------------|------------|
-| `name` | Yes | string | 2-100 chars, trimmed | Min 2 chars, max 100 |
-| `contact` | Yes | string | Email or UA phone, max 200 chars | Email regex OR Ukrainian phone patterns |
-| `message` | No | string | Max 2000 chars | Length check only |
-| `website` | No (honeypot) | string | Must be empty | If filled → silent 200 OK (bot trap) |
-| `referrer` | Auto | string | `document.referrer` or `"direct"` | Pass-through |
-| `timestamp` | Auto | string | `new Date().toISOString()` | Pass-through |
-| `page` | Auto | string | `window.location.pathname` | Pass-through |
-
-#### Ukrainian Phone Formats Accepted
-
-| Format | Example | Regex |
-|--------|---------|-------|
-| International | `+380 50 123 45 67` | `^\+380\d{9}$` |
-| Without + | `380501234567` | `^380\d{9}$` |
-| National | `050 123 45 67` | `^0\d{9}$` |
-
-*Spaces, dashes, parentheses are stripped before validation.*
-
-#### Email Format
-
-Standard RFC-compliant: `^[^\s@]+@[^\s@]+\.[^\s@]+$`
-
-#### Responses
-
-##### Success (200 OK)
-```json
-{
-  "ok": true
-}
-```
-
-**Headers:**
-```
-X-RateLimit-Limit: 5
-X-RateLimit-Remaining: 4
-X-RateLimit-Reset: 1703000000
-Content-Type: application/json
-```
-
-##### Validation Error (400 Bad Request)
-```json
-{
-  "ok": false,
-  "error: "Вкажіть ваше ім'я"
-}
-```
-
-**Possible error messages (Ukrainian):**
-- `"Вкажіть ваше ім'я"` — name missing
-- `"Ім'я занадто коротке"` — name < 2 chars
-- `"Вкажіть телефон або email"` — contact missing
-- `"Невірний формат email"` — email regex failed
-- `"Невірний формат телефону (наприклад: +380 50 123 45 67)"` — phone pattern failed
-- `"Вкажіть повідомлення"` — message missing (server requires it despite client optional)
-- `"Невірний формат запиту"` — invalid JSON
-
-##### Rate Limited (429 Too Many Requests)
-```json
-{
-  "ok": false,
-  "error: "Забагато запитів. Спробуйте пізніше."
-}
-```
-
-**Headers:**
-```
-Retry-After: 45
-X-RateLimit-Limit: 5
-X-RateLimit-Remaining: 0
-X-RateLimit-Reset: 1703000000
-Content-Type: application/json
-```
-
-##### Server Error (500 Internal Server Error)
-```json
-{
-  "ok": false,
-  "error: "Форма тимчасово недоступна"
-}
-```
-*Cause: Missing `TELEGRAM_BOT_TOKEN` or `TELEGRAM_CHAT_ID` secrets.*
-
-##### Bad Gateway (502 Bad Gateway)
-```json
-{
-  "ok": false,
-  "error: "Не вдалося надіслати повідомлення"
-}
-```
-*Cause: Telegram API returned non-2xx response.*
-
-##### Method Not Allowed (405)
-```
-Method Not Allowed
-```
-*Non-POST requests to /api/contact.*
-
-## Rate Limiting
-
-**Algorithm:** Sliding window (1 minute), in-memory per Worker isolate
-**Limit:** 5 requests per minute per IP
-**Identification:** `CF-Connecting-IP` header (Cloudflare-provided real IP)
-**Fallback:** `'unknown'` if header missing (all unknown IPs share bucket)
-
-**Headers on all responses:**
-| Header | Description |
-|--------|-------------|
-| `X-RateLimit-Limit` | Maximum requests per window (always `5`) |
-| `X-RateLimit-Remaining` | Requests remaining in current window |
-| `X-RateLimit-Reset` | Unix timestamp (seconds) when window resets |
-
-**On 429:** Additional `Retry-After` header with seconds until reset.
-
-**Limitations:**
-- Per-isolate storage (not shared across Cloudflare edge nodes)
-- Resets on isolate restart/deploy
-- Sufficient for basic spam protection; not distributed
-
-## Telegram Integration
-
-### Message Format
-```
-📩 Нове повідомлення з terrakot.in.ua
-
-👤 Ім'я: {name}
-📞 Контакт: {contact}
-
-💬 {message}
-```
-
-### Bot API Call
-```
-POST https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage
-Content-Type: application/json
-
-{
-  "chat_id": "{TELEGRAM_CHAT_ID}",
-  "text": "{formatted_message}",
+  "chat_id": "<TELEGRAM_CHAT_ID>",
+  "text": "📩 Нове повідомлення з terrakot.in.ua\n\n👤 Ім'я: {name}\n📞 Контакт: {contact}\n\n💬 {message}",
   "disable_web_page_preview": true
 }
 ```
 
-### Required Secrets (Cloudflare Dashboard)
-| Secret | Source | Format |
-|--------|--------|--------|
-| `TELEGRAM_BOT_TOKEN` | @BotFather | `123456789:AAH...` |
-| `TELEGRAM_CHAT_ID` | Group ID | `-1001234567890` (negative) |
-
-### Getting Chat ID
-1. Add bot to target group
-2. Send `/start@YourBotUsername` in group
-3. Visit `https://api.telegram.org/bot<TOKEN>/getUpdates`
-4. Find `"chat":{"id":-100...}`
-
-## Client-Side Integration (public/js/main.js)
-
-### Submission Flow
-```javascript
-const formData = new FormData(contactForm);
-// Auto-add metadata
-formData.set('referrer', document.referrer || 'direct');
-formData.set('timestamp', new Date().toISOString());
-formData.set('page', window.location.pathname);
-
-// Phone normalization (client-side)
-if (contact && !contact.includes('@')) {
-  formData.set('contact', formatPhone(contact)); // +380XXXXXXXXX
-}
-
-const res = await fetch('/api/contact', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify(Object.fromEntries(formData.entries()))
-});
-
-const data = await res.json();
-
-if (data.ok) {
-  window.location.href = '/thank-you.html';  // Redirect on success
-} else {
-  showError(data.error);  // Inline error display
-}
-```
-
-### Client-Side Validation (Mirror of Server)
-
-**validateForm()** checks:
-- name: required, 2-100 chars
-- contact: required, email regex OR Ukrainian phone patterns
-- message: optional, max 2000 chars
-
-**Real-time UX:**
-- `blur` event → validate single field, show inline error
-- `input` event → clear error immediately on correction
-- ARIA attributes: `aria-invalid`, `aria-describedby` pointing to error/hint
-- Loading spinner on submit with disabled button
-
-## Error Handling Strategy
-
-### Server-Side (Worker)
-| Scenario | HTTP Status | User Message | Logging |
-|----------|-------------|--------------|---------|
-| Invalid JSON | 400 | "Невірний формат запиту" | — |
-| Honeypot filled | 200 | (silent success) | — |
-| Name missing/short | 400 | Field-specific | — |
-| Contact invalid | 400 | Field-specific | — |
-| Message missing | 400 | "Вкажіть повідомлення" | — |
-| Missing secrets | 500 | "Форма тимчасово недоступна" | `console.error` |
-| Telegram API error | 502 | "Не вдалося надіслати повідомлення" | `console.error` + response body |
-| Rate limited | 429 | "Забагато запитів. Спробуйте пізніше." | — |
-
-### Client-Side (main.js)
-- All errors displayed in `#form-status` (role="alert" for errors, role="status" for success)
-- Field errors shown inline with `aria-live="polite"`
-- Success → redirect to `/thank-you.html` (prevents resubmission on refresh)
-- Network errors caught → friendly "Помилка мережі" message
-
-## CORS Configuration
-
-**From _headers:**
-```
-/api/*
-  Access-Control-Allow-Origin: https://terrakot.in.ua
-  Access-Control-Allow-Methods: POST, OPTIONS
-  Access-Control-Allow-Headers: Content-Type
-```
-
-**Note:** Same-origin by design (form on same domain). CORS headers allow potential future cross-origin use.
-
-## Security Considerations
-
-1. **Honeypot** — Hidden `website` field traps bots (CSS `position: absolute; left: -9999px`)
-2. **Rate limiting** — 5 req/min/IP mitigates spam/abuse
-3. **Input sanitization** — `trim()`, `slice(maxLength)` on all fields
-4. **No sensitive data in logs** — Only errors logged; form data not logged
-5. **Secrets in environment** — Bot token & chat ID never in code or client
-6. **CSP** — Restricts `connect-src` to `self` + `api.telegram.org` + `api.cloudflare.com`
-7. **HTTPS only** — Cloudflare enforces TLS
-8. **X-Frame-Options: DENY** — Prevents clickjacking
-
-## Future API Extensions (Not Implemented)
-
-| Endpoint | Purpose | Status |
-|----------|---------|--------|
-| `GET /api/health` | Health check for monitoring | Planned |
-| `POST /api/contact` with Turnstile | Cloudflare Turnstile verification | Evaluating |
-| `GET /api/services` | Machine-readable services list | Not needed (static) |
-| Webhook endpoints | Telegram bot commands | Not needed |
-
-## Testing the API
-
-### Local Development
-```bash
-cd terrakot_in_ua
-cp .dev.vars.example .dev.vars  # Fill real values
-npx wrangler dev
-# Test at http://localhost:8787/api/contact
-```
-
-### cURL Example
-```bash
-curl -X POST http://localhost:8787/api/contact \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "Тест Користувач",
-    "contact": "+380501234567",
-    "message": "Тестове повідомлення",
-    "website": ""
-  }'
-```
-
-### Expected Success Response
+**Request Format** (Workshop Registration):
 ```json
-{"ok":true}
+{
+  "chat_id": "<TELEGRAM_CHAT_ID>",
+  "text": "🇬🇧 <b>Реєстрація на воркшоп UK VISA</b>\n\n📋 <b>Воркшоп:</b> {title}\n📅 <b>Дата:</b> {date}\n🕖 <b>Час:</b> {time}\n💰 <b>Вартість:</b> {price}\n\n👤 <b>Ім'я:</b> {name}\n📞 <b>Телефон:</b> {phone}\n✈️ <b>Telegram:</b> {telegram}\n\n✅ <b>Згода на обробку даних:</b> Так\n\n#воркшоп #UK #віза #реєстрація",
+  "parse_mode": "HTML",
+  "disable_web_page_preview": true
+}
 ```
 
-### Production Test
+**Response**:
+```json
+// Success
+{ "ok": true, "result": { "message_id": 123, ... } }
+
+// Error
+{ "ok": false, "error_code": 400, "description": "Bad Request: chat not found" }
+```
+
+**Error Handling**: Worker logs error and returns 502 to client.
+
+---
+
+### Cloudflare Web Analytics (Optional)
+**Script**: `https://static.cloudflareinsights.com/beacon.min.js`
+**Token**: `YOUR_CF_ANALYTICS_TOKEN` (placeholder in HTML)
+**Events Tracked**: `form_submit` (success)
+
+---
+
+## Internal API
+
+### POST /api/contact
+**Handler**: `src/index.js` → `handleContact()`
+
+**Content-Type**: `application/json`
+
+**Rate Limit**: 5 requests/minute per IP (CF-Connecting-IP header)
+- Headers on all responses:
+  - `X-RateLimit-Limit: 5`
+  - `X-RateLimit-Remaining: <n>`
+  - `X-RateLimit-Reset: <unix_timestamp>`
+- On 429: `Retry-After: <seconds>`
+
+---
+
+#### Request: Contact Form (`formType: "contact"` or omitted)
+```json
+{
+  "formType": "contact",
+  "name": "Іван Петренко",
+  "contact": "+380 50 123 45 67",
+  "message": "Хочу отримати консультацію з візи до США",
+  "website": "",                    // Honeypot (must be empty)
+  "referrer": "https://google.com", // Added by client JS
+  "timestamp": "2026-12-16T10:30:00.000Z",
+  "page": "/"
+}
+```
+
+**Validation Rules**:
+| Field | Required | Rules |
+|-------|----------|-------|
+| `name` | Yes | 2-100 chars, trimmed |
+| `contact` | Yes | Valid email OR Ukrainian phone (+380, 380, 0 formats) |
+| `message` | No | Max 2000 chars |
+| `website` | No | Must be empty (honeypot) |
+
+**Phone Patterns Accepted**:
+- `+380XXXXXXXXX` (12 digits with +)
+- `380XXXXXXXXX` (11 digits)
+- `0XXXXXXXXX` (10 digits)
+- Spaces, dashes, parentheses ignored
+
+---
+
+#### Request: Workshop Registration (`formType: "workshop"`)
+```json
+{
+  "formType": "workshop",
+  "name": "Іван Петренко",
+  "phone": "+380 50 123 45 67",
+  "telegram": "@username",
+  "consent": true,
+  "workshopTitle": "UK VISA: від анкети до подачі",
+  "workshopDate": "2026-12-22T19:00:00+02:00",
+  "website": ""  // Honeypot
+}
+```
+
+**Validation Rules**:
+| Field | Required | Rules |
+|-------|----------|-------|
+| `name` | Yes | 2-100 chars, letters/spaces/apostrophes/hyphens only |
+| `phone` | Yes | 10-12 digits after cleaning, Ukrainian format |
+| `telegram` | No | `@?[\w.]{5,32}` (normalized to `@username`) |
+| `consent` | Yes | Must be `true` |
+| `website` | No | Must be empty (honeypot) |
+
+---
+
+#### Responses
+
+**Success (200)**:
+```json
+{ "ok": true }
+```
+Plus rate limit headers.
+
+**Client Behavior**: Redirects to `/thank-you.html` (contact) or shows inline success (workshop).
+
+---
+
+**Validation Error (400)**:
+```json
+{ "ok": false, "error": "Вкажіть ваше ім'я" }
+```
+Possible errors:
+- `Вкажіть ваше ім'я` / `Ім'я занадто коротке`
+- `Вкажіть телефон або email` / `Невірний формат email` / `Невірний формат телефону`
+- `Вкажіть повідомлення`
+- `Телефон обов'язковий` / `Введіть коректний український номер телефону`
+- `Невірний формат Telegram username`
+- `Необхідно погодитися з обробкою персональних даних`
+
+---
+
+**Rate Limited (429)**:
+```json
+{ "ok": false, "error": "Забагато запитів. Спробуйте пізніше." }
+```
+Headers: `Retry-After`, `X-RateLimit-Limit: 5`, `X-RateLimit-Remaining: 0`, `X-RateLimit-Reset`
+
+---
+
+**Server Error (500)**:
+```json
+{ "ok": false, "error": "Форма тимчасово недоступна" }
+```
+Cause: Missing `TELEGRAM_BOT_TOKEN` or `TELEGRAM_CHAT_ID` secrets.
+
+---
+
+**Telegram Error (502)**:
+```json
+{ "ok": false, "error": "Не вдалося надіслати повідомлення" }
+```
+Cause: Telegram API returned non-2xx.
+
+---
+
+**Method Not Allowed (405)**:
+```
+Method Not Allowed
+```
+Cause: Non-POST request to `/api/contact`.
+
+---
+
+**Bad Request (400)**:
+```json
+{ "ok": false, "error": "Невірний формат запиту" }
+```
+Cause: Invalid JSON body.
+
+---
+
+## Static Asset Routing
+All non-`/api/*` paths served via `env.ASSETS.fetch(request)` from `./public/`:
+- `GET /` → `public/index.html`
+- `GET /uk-visa-workshop.html` → `public/uk-visa-workshop.html`
+- `GET /css/style.css` → `public/css/style.css`
+- `GET /js/main.js` → `public/js/main.js`
+- `GET /images/*` → `public/images/*`
+- etc.
+
+**Headers**: Cloudflare sets cache headers automatically for static assets.
+
+---
+
+## Secrets Configuration
+Set in Cloudflare Dashboard → Settings → Variables and Secrets:
+
+| Secret | Description | Example |
+|--------|-------------|---------|
+| `TELEGRAM_BOT_TOKEN` | From @BotFather | `123456789:AAH...` |
+| `TELEGRAM_CHAT_ID` | Group ID (negative) | `-1001234567890` |
+
+**Never** commit to git or include in `wrangler.jsonc`.
+
+---
+
+## Local Development
 ```bash
-curl -X POST https://terrakot.in.ua/api/contact \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Test","contact":"test@example.com","message":"Test","website":""}'
+cp .dev.vars.example .dev.vars
+# Edit .dev.vars with real values
+npx wrangler dev
+# Site at http://localhost:8787
 ```

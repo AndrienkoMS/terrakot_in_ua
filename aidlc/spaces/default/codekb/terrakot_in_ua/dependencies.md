@@ -1,206 +1,187 @@
-# Dependencies — TerraKot
+# Dependencies
 
-## Summary
+## External Dependencies (npm)
 
-**Zero runtime dependencies.** The project has no `package.json`, no `node_modules`, and no external npm packages. All code is self-contained vanilla JavaScript, CSS, and HTML.
+### Dev Dependencies (package.json)
+| Package | Version | Purpose | License |
+|---------|---------|---------|---------|
+| `wrangler` | ^4 | Cloudflare Workers CLI (deploy, dev, secrets, tail) | MIT |
+| `jsdom` | ^24.0.0 | DOM implementation for Node.js tests | MIT |
+
+**Total production dependencies: 0** — No runtime npm packages in production.
 
 ---
 
-## Runtime Dependencies
+## External Services / APIs
 
-### None (Zero)
+| Service | Purpose | Authentication | Cost |
+|---------|---------|----------------|------|
+| **Cloudflare Workers/Pages** | Hosting, edge compute, static assets | Account login | Free tier |
+| **Cloudflare DNS** | Custom domain `terrakot.in.ua` | Account login | Free |
+| **Telegram Bot API** | Form submission notifications | Bot token (secret) | Free |
+| **Cloudflare Web Analytics** | Optional page analytics | Token (placeholder) | Free |
+| **FontAwesome (CDN)** | Social icons (Telegram, LinkedIn) | None (public CDN) | Free |
+| **cdnjs.cloudflare.com** | FontAwesome CSS delivery | None | Free |
 
-| Category | Dependencies |
-|----------|--------------|
-| **npm packages** | None |
-| **CDN scripts (runtime)** | Cloudflare Web Analytics beacon (optional, placeholder token) |
-| **External APIs** | Telegram Bot API (`api.telegram.org`) — called server-side only |
-| **Web APIs (browser)** | `fetch`, `IntersectionObserver`, `requestAnimationFrame`, `FormData`, `URL`, `Map` — all native |
+---
 
-### Cloudflare Web Analytics (Optional)
-```html
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" 
-        data-cf-beacon='{"token": "YOUR_CF_ANALYTICS_TOKEN"}'></script>
+## Internal Cross-Package Dependencies
+
+This is a **single-package monorepo** — no internal packages. All code lives in one repository.
+
+### File-Level Dependencies
+
 ```
-- **Status:** Placeholder token (`YOUR_CF_ANALYTICS_TOKEN`) — not yet configured
-- **Load:** Deferred, async, non-blocking
-- **Privacy:** No cookies, GDPR-compliant, no personal data collected
-- **Fallback:** If token not configured, beacon loads but sends no data
+wrangler.jsonc
+  ├── main: "./src/index.js"
+  └── assets.directory: "./public"
 
----
+src/index.js
+  ├── env.TELEGRAM_BOT_TOKEN (secret)
+  ├── env.TELEGRAM_CHAT_ID (secret)
+  └── env.ASSETS (binding from wrangler.jsonc)
 
-## Development Dependencies
+public/*.html
+  ├── <link rel="stylesheet" href="/css/style.css">
+  ├── <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  ├── <script defer src="/js/main.js">
+  └── (workshop only) <script defer src="/js/uk-workshop.js">
 
-### Wrangler CLI (Global/NPX)
-```bash
-npx wrangler dev          # Local development server
-npx wrangler deploy       # Deploy to Cloudflare
-npx wrangler secret put   # Set production secrets
+public/js/main.js
+  ├── DOM: #theme-toggle, .header__menu-btn, .mobile-menu, .accordion__trigger
+  ├── DOM: #contact-form, #form-status, #submit-btn
+  ├── localStorage: 'theme'
+  ├── fetch: '/api/contact' (POST)
+  └── window.cloudflareAnalytics (optional)
+
+public/js/uk-workshop.js
+  ├── DOM: #theme-toggle (duplicate logic)
+  ├── DOM: #workshop-form, #workshop-form-status, #workshop-submit-btn
+  ├── DOM: #workshop-name, #workshop-phone, #workshop-telegram, #workshop-consent, #workshop-website
+  ├── localStorage: 'theme' (duplicate logic)
+  ├── fetch: '/api/contact' (POST, formType: "workshop")
+  └── window.WORKSHOP_CONFIG (debug export)
+
+public/css/style.css
+  ├── :root design tokens (colors, spacing, typography, shadows)
+  ├── [data-theme="dark"] overrides
+  ├── @media (prefers-color-scheme: dark) fallback
+  └── All component styles (header, hero, services, accordion, forms, footer, etc.)
 ```
 
-- **Installation:** `npm install -g wrangler` or use `npx` (no project install)
-- **Version:** Latest compatible with `compatibility_date: "2024-12-01"`
-- **Node.js Requirement:** Node 18+ (LTS recommended)
-- **Not in project:** No `package.json`, no `devDependencies`
+---
 
-### Git
-- **Required:** For version control and Cloudflare Pages integration
-- **Version:** Git 2.x+
+## Runtime Dependencies (Browser)
+
+| API | Used By | Polyfill Needed |
+|-----|---------|-----------------|
+| `fetch` | `main.js`, `uk-workshop.js`, `src/index.js` | No (modern browsers + Workers) |
+| `localStorage` | `main.js`, `uk-workshop.js` | No |
+| `IntersectionObserver` | `main.js` (lazy loading) | No (IE not supported) |
+| `matchMedia` | `main.js`, `uk-workshop.js` (theme) | No |
+| `CSS Custom Properties` | `style.css` | No |
+| `CSS Grid / Flexbox` | `style.css` | No |
+| `requestAnimationFrame` | `main.js` (scroll handler) | No |
+| `FormData` | `main.js`, `uk-workshop.js` | No |
+| `URL / URLSearchParams` | `src/index.js` | No |
 
 ---
 
-## Platform Dependencies (Cloudflare)
+## Asset Dependencies
 
-| Service | Dependency Type | Notes |
-|---------|-----------------|-------|
-| **Cloudflare Workers** | Runtime platform | Executes `src/index.js` at edge |
-| **Cloudflare Pages / KV** | Asset hosting | Serves `public/` via `env.ASSETS` binding |
-| **Cloudflare DNS** | Domain routing | `terrakot.in.ua` → Worker |
-| **Cloudflare SSL/TLS** | Security | Universal SSL, automatic certificates |
+### Images Referenced in HTML/CSS
+| Asset | Referenced By | Format |
+|-------|---------------|--------|
+| `/images/logo.svg` | All pages (header/footer logo) | SVG |
+| `/images/hero-variant-1.svg` | `index.html` (hero image) | SVG |
+| `/images/telegram-icon.svg` | Footer/contact social links (5 pages) | SVG |
+| `/images/icon-192.svg` | `manifest.json` (PWA) | SVG |
+| `/images/icon-512.svg` | `manifest.json` (PWA) | SVG |
+| `/images/og-home.png` | `index.html` (og:image) | PNG |
+| `/images/og-workshop.png` | `uk-visa-workshop.html` (og:image) | PNG |
+| `images/terrakot_white_80x80.jpg` | Legal pages (favicon/apple-touch-icon) | JPG |
+| `images/iryna-anna.svg` | `index.html` (about image) | SVG (+ AVIF/WebP/JPG sources) |
 
----
-
-## External Service Dependencies
-
-### Telegram Bot API
-| Aspect | Detail |
-|--------|--------|
-| **Endpoint** | `https://api.telegram.org/bot{TOKEN}/sendMessage` |
-| **Protocol** | HTTPS, JSON over POST |
-| **Authentication** | Bot token in URL path (secret) |
-| **Required Secrets** | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` |
-| **Reliability** | High (Telegram infrastructure) |
-| **Rate Limits** | 30 messages/second per bot (far above expected usage) |
-| **Fallback** | None in v1 — form shows error if Telegram unavailable |
+### Fonts
+| Font | Source | Fallback |
+|------|--------|----------|
+| System UI stack | OS-native | `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif` |
+| Monospace | OS-native | `ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace` |
 
 ---
 
-## Browser API Dependencies (Client-Side)
+## Development-Only Dependencies
 
-| API | Used In | Fallback |
-|-----|---------|----------|
-| `fetch` | `main.js` form submit | None (modern browsers) |
-| `FormData` | `main.js` form serialization | None |
-| `URL` | `src/index.js` pathname parsing | None |
-| `Map` | `src/index.js` rate limit store | None |
-| `IntersectionObserver` | `main.js` lazy loading | None (images load eagerly if unsupported) |
-| `requestAnimationFrame` | `main.js` scroll throttling | `setTimeout` fallback not implemented |
-| `crypto.subtle` | Not used | — |
-| `localStorage`/`sessionStorage` | Not used | — |
-| `Cookies` | Not used | — |
-
-**Minimum Browser Versions:** Chrome 90+, Firefox 88+, Safari 15+, Edge 90+
-
----
-
-## Asset Dependencies (Self-Hosted)
-
-All assets in `public/` are self-contained:
-
-| Asset Type | Files | External References |
-|------------|-------|---------------------|
-| **Fonts** | None (system UI stack) | None |
-| **Icons** | Inline SVG in HTML/CSS | None |
-| **Images** | `public/images/*` (SVG, WebP, AVIF, JPG) | None |
-| **CSS** | `public/css/style.css` | None |
-| **JS** | `public/js/main.js` | None |
-
-**No Google Fonts, no Font Awesome, no external CDN for assets.**
+| Tool | Purpose | Installation |
+|------|---------|--------------|
+| `node` | Test runner (`node --test`) | System |
+| `npm` | Package manager | System |
+| `wrangler` | Local dev (`wrangler dev`), deploy | `npm install` |
+| `jsdom` | Test DOM simulation | `npm install` |
+| `PowerShell` | Deploy script (`deploy.ps1`) | Windows built-in |
 
 ---
 
 ## Dependency Graph
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    TerraKot Application                      │
-├─────────────────────────────────────────────────────────────┤
-│                                                              │
-│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐  │
-│  │  HTML Pages  │    │   CSS File   │    │   JS File    │  │
-│  │  (public/*.  │    │  (style.css) │    │  (main.js)   │  │
-│  │   html)      │    │              │    │              │  │
-│  └──────┬───────┘    └──────┬───────┘    └──────┬───────┘  │
-│         │                   │                   │          │
-│         └───────────────────┼───────────────────┘          │
-│                             ▼                               │
-│                    ┌──────────────┐                         │
-│                    │ Cloudflare   │                         │
-│                    │ Workers/Pages│                         │
-│                    │   Platform   │                         │
-│                    └──────┬───────┘                         │
-│                           │                                 │
-│              ┌────────────┼────────────┐                    │
-│              ▼            ▼            ▼                    │
-│       ┌──────────┐  ┌──────────┐  ┌──────────┐             │
-│       │  KV/     │  │  Worker  │  │  DNS/SSL │             │
-│       │  Assets  │  │  Runtime │  │  /CDN    │             │
-│       └──────────┘  └────┬─────┘  └──────────┘             │
-│                           │                                 │
-│                    ┌──────┴──────┐                          │
-│                    │ Telegram    │                          │
-│                    │ Bot API     │                          │
-│                    └─────────────┘                          │
-│                                                              │
-└─────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────┐
+│                        Production Runtime                        │
+├─────────────────────────────────────────────────────────────────┤
+│  Cloudflare Workers (V8 Isolates)                               │
+│  ├── src/index.js (Worker)                                      │
+│  │   ├── Telegram Bot API (HTTPS)                               │
+│  │   └── env.ASSETS → public/* (static binding)                 │
+│  │                                                               │
+│  └── public/ (Static Assets)                                    │
+│      ├── *.html                                                 │
+│      │   ├── /css/style.css                                     │
+│      │   ├── https://cdnjs.cloudflare.com/.../font-awesome.css  │
+│      │   ├── /js/main.js                                        │
+│      │   │   ├── localStorage                                   │
+│      │   │   ├── fetch → /api/contact                           │
+│      │   │   └── Browser APIs (IntersectionObserver, etc.)      │
+│      │   └── /js/uk-workshop.js (workshop page only)            │
+│      │       ├── localStorage                                   │
+│      │       └── fetch → /api/contact                           │
+│      ├── /images/*                                              │
+│      └── /manifest.json                                         │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│                        Development Time                          │
+├─────────────────────────────────────────────────────────────────┤
+│  npm                                                            │
+│  ├── wrangler^4  ──→  Cloudflare API (deploy, dev, secrets)     │
+│  └── jsdom^24    ──→  Node.js test runner (node --test)         │
+│                                                                  │
+│  test/*.test.js                                                 │
+│  ├── test-helpers.js (JSDOM, assertions, file utils)            │
+│  └── Node.js built-in: test, assert, fs, path                   │
+└─────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## Supply Chain Security
+## Vulnerability / Maintenance Notes
 
-| Risk | Mitigation |
-|------|------------|
-| **Malicious npm package** | No npm packages used |
-| **Dependency confusion** | No dependencies |
-| **CDN compromise (analytics)** | Optional, deferred, placeholder token, subresource integrity not used but low risk |
-| **Telegram API MITM** | HTTPS enforced, Cloudflare validates certs |
-| **Worker code injection** | Only deployed from git main branch via Cloudflare |
-
----
-
-## Version Pinning
-
-No versions to pin — zero dependencies.
-
-If Wrangler version matters for deployment:
-```bash
-# Pin Wrangler version in CI if needed
-npx wrangler@3.x deploy
-```
-Current `compatibility_date: "2024-12-01"` in `wrangler.jsonc` locks Worker runtime behavior.
+- **Zero production npm dependencies** → No supply chain risk for runtime
+- **wrangler ^4** — Auto-updates on `npm install`; pin to specific version for reproducible deploys if needed
+- **jsdom ^24** — Dev dependency only; test environment only
+- **FontAwesome 6.5.1** — Pinned via integrity hash in HTML; CDN hosted
+- **Telegram Bot API** — Stable, versioned via URL path; no SDK dependency
+- **Cloudflare Workers runtime** — Managed by Cloudflare; compatibility_date pins behavior
 
 ---
 
 ## License Compliance
 
-All code is original or uses platform-native APIs. No third-party libraries with license obligations.
+| Dependency | License | Compliant |
+|------------|---------|-----------|
+| wrangler | MIT | Yes |
+| jsdom | MIT | Yes |
+| FontAwesome 6.5.1 | Free (CC BY 4.0 / SIL OFL 1.1) | Yes (CDN, no modification) |
+| Telegram Bot API | Proprietary (free tier) | Yes (standard usage) |
+| Cloudflare Workers | Proprietary (free tier) | Yes (standard usage) |
 
-| Component | License |
-|-----------|---------|
-| `src/index.js` | Original (MIT-equivalent) |
-| `public/css/style.css` | Original |
-| `public/js/main.js` | Original |
-| `public/*.html` | Original |
-| `public/images/*` | Original / Client-provided |
-| Cloudflare Workers | Platform ToS |
-| Telegram Bot API | Platform ToS |
-
----
-
-## Adding Dependencies (If Ever Needed)
-
-**Strongly discouraged.** If absolutely necessary:
-
-1. **Create `package.json`** with minimal deps
-2. **Add build step** (esbuild/rollup) to bundle
-3. **Update `wrangler.jsonc`** build command
-4. **Document why** zero-dep constraint was broken
-5. **Run `npm audit`** on every deploy
-
-**Current stance:** The zero-dependency architecture is a feature, not a limitation. It ensures:
-- Zero supply chain risk
-- Zero build time
-- Zero bundle size overhead
-- Maximum portability
-- Simplest possible mental model
+**No copyleft licenses in dependency chain.**

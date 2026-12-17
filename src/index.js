@@ -89,6 +89,32 @@ function validateWorkshopPhone(phone) {
   return { valid: true };
 }
 
+function validateTelegramContact(telegram) {
+  if (!telegram || !telegram.trim()) {
+    return { valid: true }; // optional
+  }
+  const trimmed = telegram.trim();
+  // Allow @username, username, or email (RFC 5321 max 254 chars)
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
+  const isUsername = /^@?[\w.]{5,32}$/.test(trimmed);
+  if (!isEmail && !isUsername) {
+    return { valid: false, error: "Telegram username (наприклад: @username) або email" };
+  }
+  if (trimmed.length > 254) {
+    return { valid: false, error: "Занадто довгий Telegram/email (макс. 254 символи)" };
+  }
+  return { valid: true };
+}
+
+function htmlEscape(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 async function handleContact(request, env) {
   if (request.method !== "POST") {
     return new Response("Method Not Allowed", { status: 405 });
@@ -180,11 +206,16 @@ async function handleContactForm(data, env, rateLimit) {
     );
   }
 
+  // Escape for HTML safety in Telegram
+  const safeName = htmlEscape(name);
+  const safeContact = htmlEscape(contact);
+  const safeMessage = htmlEscape(message);
+
   const text =
     `📩 Нове повідомлення з terrakot.in.ua\n\n` +
-    `👤 Ім'я: ${name}\n` +
-    `📞 Контакт: ${contact}\n\n` +
-    `💬 ${message}`;
+    `👤 Ім'я: ${safeName}\n` +
+    `📞 Контакт: ${safeContact}\n\n` +
+    `💬 ${safeMessage}`;
 
   const tg = await fetch(
     `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
@@ -219,7 +250,7 @@ async function handleContactForm(data, env, rateLimit) {
 async function handleWorkshopRegistration(data, env, rateLimit) {
   const name = String(data.name || "").trim().slice(0, 100);
   const phone = String(data.phone || "").trim().slice(0, 50);
-  const telegram = String(data.telegram || "").trim().slice(0, 50);
+  const telegram = String(data.telegram || "").trim().slice(0, 254);
   const consent = Boolean(data.consent);
   const workshopTitle = String(data.workshopTitle || "").trim().slice(0, 200);
   const workshopDate = String(data.workshopDate || "").trim();
@@ -247,10 +278,11 @@ async function handleWorkshopRegistration(data, env, rateLimit) {
     );
   }
 
-  // Telegram is optional, but if provided, validate format
-  if (telegram && !/^@?[\w.]{5,32}$/.test(telegram)) {
+  // Telegram is optional, but if provided, validate format (username or email)
+  const telegramValidation = validateTelegramContact(telegram);
+  if (!telegramValidation.valid) {
     return Response.json(
-      { ok: false, error: "Невірний формат Telegram username" },
+      { ok: false, error: telegramValidation.error },
       { status: 400 }
     );
   }
@@ -270,21 +302,28 @@ async function handleWorkshopRegistration(data, env, rateLimit) {
     );
   }
 
-  // Build workshop registration message
+  // Build workshop registration message (matching frontend format)
+  const safeName = htmlEscape(name);
+  const safePhone = htmlEscape(phone);
+  const safeTelegram = htmlEscape(telegram);
+  const safeWorkshopTitle = htmlEscape(workshopTitle || 'UK VISA: від анкети до подачі');
+
   const lines = [
     '🇬🇧 <b>Реєстрація на воркшоп UK VISA</b>',
     '',
-    `📋 <b>Воркшоп:</b> ${workshopTitle || 'UK VISA: від анкети до подачі'}`,
+    `📋 <b>Воркшоп:</b> ${safeWorkshopTitle}`,
     `📅 <b>Дата:</b> ${workshopDate ? new Date(workshopDate).toLocaleString('uk-UA', { timeZone: 'Europe/Kyiv' }) : '22 грудня 2026 (понеділок)'}`,
-    `🕖 <b>Час:</b> 19:00–20:30 (Київ)`,
-    `💰 <b>Вартість:</b> $20 у гривневому еквіваленті за курсом НБУ на день оплати`,
+    `🕖 <b>Час:</b> 19:00–20:00 (Київ)`,
+    `⏱ <b>Тривалість:</b> 1 година`,
+    `📍 <b>Формат:</b> Google Meet (онлайн)`,
+    `💰 <b>Вартість:</b> 900 UAH`,
     '',
-    `👤 <b>Ім'я:</b> ${name}`,
-    `📞 <b>Телефон:</b> ${phone}`,
+    `👤 <b>Ім'я:</b> ${safeName}`,
+    `📞 <b>Телефон:</b> ${safePhone}`,
   ];
 
   if (telegram) {
-    lines.push(`✈️ <b>Telegram:</b> ${telegram.startsWith('@') ? telegram : '@' + telegram}`);
+    lines.push(`✈️ <b>Telegram / Email:</b> ${safeTelegram}`);
   }
 
   lines.push(
