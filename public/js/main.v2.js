@@ -97,29 +97,45 @@
   // ==========================================
   const accordionTriggers = document.querySelectorAll('.accordion__trigger');
 
+  function getContentHeight(content) {
+    // Temporarily remove max-height to measure actual content height
+    const currentMaxHeight = content.style.maxHeight;
+    content.style.maxHeight = 'none';
+    const height = content.scrollHeight;
+    content.style.maxHeight = currentMaxHeight;
+    return height;
+  }
+
   accordionTriggers.forEach(trigger => {
     trigger.addEventListener('click', () => {
       const item = trigger.closest('.accordion__item');
+      if (!item) return;
+
       const isOpen = item.classList.contains('accordion__item--open');
+      const content = item.querySelector('.accordion__content');
+      if (!content) return;
 
       // Close all others
       document.querySelectorAll('.accordion__item--open').forEach(openItem => {
         if (openItem !== item) {
           openItem.classList.remove('accordion__item--open');
-          const content = openItem.querySelector('.accordion__content');
-          content.style.maxHeight = '0';
+          const openContent = openItem.querySelector('.accordion__content');
+          if (openContent) {
+            openContent.style.maxHeight = '0';
+          }
         }
       });
 
       // Toggle current
       if (isOpen) {
         item.classList.remove('accordion__item--open');
-        const content = item.querySelector('.accordion__content');
         content.style.maxHeight = '0';
+        trigger.setAttribute('aria-expanded', 'false');
       } else {
         item.classList.add('accordion__item--open');
-        const content = item.querySelector('.accordion__content');
-        content.style.maxHeight = content.scrollHeight + 'px';
+        const height = getContentHeight(content);
+        content.style.maxHeight = height + 'px';
+        trigger.setAttribute('aria-expanded', 'true');
       }
     });
   });
