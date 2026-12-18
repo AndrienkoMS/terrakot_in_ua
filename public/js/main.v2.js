@@ -61,7 +61,7 @@
   // ==========================================
   const menuBtn = document.querySelector('.header__menu-btn');
   const mobileMenu = document.querySelector('.mobile-menu');
-  const mobileMenuClose = document.query('.mobile-menu__close');
+  const mobileMenuClose = document.querySelector('.mobile-menu__close');
   const mobileMenuLinks = document.querySelectorAll('.mobile-menu__link');
 
   function openMenu() {
